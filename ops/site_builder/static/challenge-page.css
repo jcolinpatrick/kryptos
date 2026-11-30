@@ -145,6 +145,45 @@
   max-width: none;
 }
 
+/* Later hints: collapsed until the reader opens them (native <details>, no JS) */
+.ch-hint-note {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  margin: var(--sp-5) 0 var(--sp-3);
+}
+
+.ch-hint-reveal > summary {
+  cursor: pointer;
+  margin-bottom: 0;
+  list-style: none;
+  display: flex;
+  /* The global summary style adds a leading chevron; keep the label beside
+     it and push only the Show/Hide text to the right edge. */
+  justify-content: flex-start;
+  gap: var(--sp-3);
+  align-items: center;
+  /* Comfortable tap target on phones and tablets */
+  min-height: 28px;
+}
+
+.ch-hint-reveal > summary::-webkit-details-marker { display: none; }
+
+.ch-hint-reveal > summary:focus-visible {
+  outline: 2px solid var(--accent-warm);
+  outline-offset: 4px;
+}
+
+.ch-hint-toggle { margin-left: auto; }
+
+.ch-hint-toggle::after {
+  content: "Show hint";
+  color: var(--text-tertiary);
+}
+
+.ch-hint-reveal[open] .ch-hint-toggle::after { content: "Hide"; }
+
+.ch-hint-reveal[open] > summary { margin-bottom: var(--sp-2); }
+
 /* --- Verify form --- */
 .ch-verify-section {
   margin-bottom: var(--sp-12);
