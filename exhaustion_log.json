@@ -28,7 +28,8 @@
   "blitz_concealment": {
     "description": "blitz_concealment.py \u2014 Test concealment/stego pre-processing models for K4.",
     "family": "blitz",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K2PT (correct for 147 of 244 letters), K3PT (correct for 43 of 140 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "blitz_constraint_solver": {
     "description": "blitz_constraint_solver.py \u2014 Constraint-based K4 permutation search.",
@@ -108,7 +109,8 @@
   "blitz_grille_mask": {
     "description": "blitz_grille_mask.py \u2014 Systematic Cardan Grille Mask Construction",
     "family": "grille",
-    "status": "exhausted"
+    "status": "exhausted",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 25 of 71 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75. The 'exhausted' status applies only to the parts of this script that did not use the embedded text."
   },
   "blitz_instruction_decoder": {
     "description": "blitz_instruction_decoder.py",
@@ -194,7 +196,8 @@
   "blitz_plaintext_archaeology": {
     "description": "blitz_plaintext_archaeology.py \u2014 Mining K1-K3 plaintext for K4 method instructions.",
     "family": "blitz",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K2PT (correct for 41 of 51 letters), K2PT (correct for 41 of 51 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "blitz_plaintext_archaeology2": {
     "audit_reason": "K1-K3 instructions as key disproved",
@@ -293,7 +296,8 @@
     "audit_reason": "structured trans+sub = NOISE",
     "description": "blitz_tableau_structural.py",
     "family": "tableau",
-    "status": "exhausted"
+    "status": "exhausted",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 25 of 57 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75. The 'exhausted' status applies only to the parts of this script that did not use the embedded text."
   },
   "blitz_variable_cribs": {
     "description": "blitz_variable_cribs.py \u2014 Affine permutation search with variable crib positions",
@@ -304,7 +308,8 @@
     "audit_reason": "tested, spc=-6.95 (noise)",
     "description": "blitz_wildcard.py \u2014 Lateral & creative permutation approaches for K4 Model 2.",
     "family": "blitz",
-    "status": "exhausted"
+    "status": "exhausted",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3CT (correct for 62 of 63 letters), K3CT (correct for 56 of 63 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75. The 'exhausted' status applies only to the parts of this script that did not use the embedded text."
   },
   "blitz_wildcard2": {
     "description": "blitz_wildcard2.py \u2014 Deep Dive Approaches (Part 2)",
@@ -326,7 +331,8 @@
   "blitz_yar_selective": {
     "description": "blitz_yar_selective.py \u2014 Test the YAR Selective Substitution Theory for K4.",
     "family": "blitz",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K123CT (correct for 38 of 62 letters), K2CT (correct for 54 of 62 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "build_experiment_ledger": {
     "description": "Build the canonical experiment ledger from all available sources.",
@@ -572,7 +578,8 @@
   "e_73_null_hypothesis_01": {
     "description": "e_73_null_hypothesis_01.py \u2014 # \u2500\u2500 Metadata \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
     "family": "campaigns",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 34 of 56 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_a1_score_conditioned_null": {
     "best_score": null,
@@ -772,7 +779,8 @@
     "audit_reason": "downgraded: no signal found, not yet run or inconclusive",
     "description": "E-ANTIPODES-03: K3\u2192K4 Method Continuity",
     "family": "k3_continuity",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 34 of 56 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_antipodes_04_sculpture_running_key": {
     "description": "E-ANTIPODES-04: Running Key from Sculpture Text",
@@ -797,7 +805,8 @@
   "e_antipodes_08_stream_context": {
     "description": "E-ANTIPODES-08: K4 in Antipodes Stream Context",
     "family": "antipodes",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K1PT (correct for 50 of 63 letters), K3PT (correct for 34 of 56 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_antipodes_09_layertwo_trim": {
     "description": "E-ANTIPODES-09: \"LAYER TWO\" as Instruction \u2014 Trimmed Stream",
@@ -885,7 +894,8 @@
   "e_audit_07_k3_running_key": {
     "description": "E-AUDIT-07: Exhaustive K3-as-running-key test for K4 decryption.",
     "family": "tableau",
-    "status": "exhausted"
+    "status": "exhausted",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 34 of 48 letters), K3CT (correct for 62 of 63 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75. The 'exhausted' status applies only to the parts of this script that did not use the embedded text. This script's purpose was K3 as a running key, so its own evidence is void; the conclusion is carried by e_crib_75 for the direct frame and the AZ/KA conventions listed there, and by nothing for anything wider."
   },
   "e_audit_08_delimiter_x_extraction": {
     "adversarial_review_date": "2026-05-15",
@@ -984,7 +994,8 @@
     "description": "e_bean_keystream_construct.py",
     "family": "grille",
     "keyspace": "6 variants x multiple interpolation strategies x hill-climbing",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K1PT (correct for 47 of 53 letters), K3PT (correct for 51 of 62 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_bean_keyword_filter": {
     "description": "e_bean_keyword_filter.py",
@@ -1080,13 +1091,15 @@
   "e_bespoke_12_dryad_lookup": {
     "description": "E-BESPOKE-12: 2D DRYAD lookup from K1/K2/K3 plaintext and ciphertext.",
     "family": "exploration",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K1PT (correct for 50 of 63 letters), K3CT (correct for 45 of 62 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_bifid_5x6_ka": {
     "description": "e_bifid_5x6_ka.py \u2014 e_bifid_5x6_ka.py \u2014 Modified Bifid on 5\u00d76 KA Polybius grid.",
     "family": "fractionation",
     "has_result": true,
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K1PT (correct for 50 of 62 letters), K2PT (correct for 42 of 43 letters), K3PT (correct for 38 of 59 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_cable_format_hypotheses": {
     "description": "e_cable_format_hypotheses.py",
@@ -1222,17 +1235,20 @@
   "e_chart_03_misspelling_tableau": {
     "description": "E-CHART-03: Misspelling-Modified Tableau Variants for K4",
     "family": "tableau",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 44 of 84 letters), K2PT (correct for 115 of 193 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_chart_03b_reduced_misspelling": {
     "description": "E-CHART-03b: Reduced Misspelling Set (4-pair) Tableau Variants for K4",
     "family": "tableau",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K2PT (correct for 115 of 193 letters), K3PT (correct for 44 of 84 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_chart_04_morse_pattern": {
     "description": "E-CHART-04: K0 Morse E-group pattern as tableau row selector / key generator.",
     "family": "exploration",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 35 of 50 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_chart_05_antipodes_misspelling": {
     "description": "E-CHART-05: Antipodes-Corrected Misspelling Tableau Modifications",
@@ -1273,7 +1289,8 @@
     "description": "e_cipher_cylinder_03.py",
     "family": "grille",
     "keyspace": "structural + decrypt tests",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K1PT (correct for 50 of 64 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_cipher_cylinder_geometry_01": {
     "best_score": null,
@@ -1499,7 +1516,8 @@
     "description": "e_corpus_keystream_search.py",
     "family": "analysis",
     "keyspace": "all reference texts + wordlists + auto-generated sequences",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K1PT (correct for 50 of 58 letters), K3PT (correct for 163 of 190 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_crib_34_stehle_null": {
     "audit_reason": "CORRECTION. Honest any-lag null gives p=1/205 (lags 1-30) and 1/234 (lags 1-24), against a previously cited p~1/642 \u2014 generous by ~3x. Lag 4 alone would be 1/5,714 but lag 4 was found by inspection, not pre-registered, so that conditioning is unavailable. Real pattern, weak evidence.",
@@ -1802,7 +1820,8 @@
   "e_endyahr_mapping": {
     "description": "E-ENDYAHR-MAPPING: Investigate the ENDYAHR <-> KRYPTOS column relationship.",
     "family": "_uncategorized",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 43 of 70 letters), K3PT (correct for 36 of 71 letters), K3PT (correct for 40 of 72 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_exhaustive_palette_mask_01": {
     "adversarial_review_date": "2026-05-15",
@@ -1845,7 +1864,8 @@
   "e_explorer_04_nonstandard_structures": {
     "description": "E-EXPLORER-04: Non-standard cipher structures.",
     "family": "exploration",
-    "status": "exhausted"
+    "status": "exhausted",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K1PT (correct for 50 of 62 letters), K2PT (correct for 140 of 404 letters), K3PT (correct for 42 of 494 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75. The 'exhausted' status applies only to the parts of this script that did not use the embedded text."
   },
   "e_explorer_05_interleave_followup": {
     "audit_reason": "24/24 is underdetermination (50% random hit rate)",
@@ -2032,7 +2052,8 @@
   "e_frac_17_beaufort_running_key": {
     "description": "E-FRAC-17: Beaufort Running Key Search Against Reference Texts",
     "family": "fractionation",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K1PT (correct for 50 of 96 letters), K2PT (correct for 142 of 207 letters), K3PT (correct for 44 of 113 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_frac_18_crib_sensitivity": {
     "description": "E-FRAC-18: Crib Position Sensitivity Analysis",
@@ -2147,7 +2168,8 @@
   "e_frac_39_running_key_bipartite": {
     "description": "E-FRAC-39: Running Key + Transposition Bipartite Feasibility Analysis",
     "family": "fractionation",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 26 of 59 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_frac_40_carter_quadgram_screen": {
     "description": "E-FRAC-40: Carter Running Key + Transposition Quadgram Screening",
@@ -2163,17 +2185,20 @@
   "e_frac_41_word_discriminator": {
     "description": "E-FRAC-41: Word-Level Discriminator Analysis",
     "family": "fractionation",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 26 of 59 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_frac_42_refined_discriminator": {
     "description": "E-FRAC-42: Refined Word Discriminator \u2014 Non-Crib Words + Multi-Threshold",
     "family": "fractionation",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 26 of 59 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_frac_43_bigram_discriminator": {
     "description": "E-FRAC-43: Bigram Transition Discriminator",
     "family": "fractionation",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 26 of 59 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_frac_44_information_theoretic": {
     "description": "E-FRAC-44: Information-Theoretic Analysis of the Crib Oracle.",
@@ -2355,7 +2380,8 @@
   "e_grid31_columnar_phase3": {
     "description": "Phase 3: Deep columnar search focusing on K3-derived approaches and",
     "family": "transposition/columnar",
-    "status": "exhausted"
+    "status": "exhausted",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3CT (correct for 48 of 58 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75. The 'exhausted' status applies only to the parts of this script that did not use the embedded text."
   },
   "e_grid31_corrected_06": {
     "description": "Corrected 28\u00d731 grid with the 3rd K2 ? squeezed (doesn't occupy a grid position).",
@@ -2490,7 +2516,8 @@
   "e_grille_10_plaintext_source": {
     "description": "(no description)",
     "family": "grille",
-    "status": "exhausted"
+    "status": "exhausted",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 53 of 63 letters), K3PT (correct for 53 of 63 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75. The 'exhausted' status applies only to the parts of this script that did not use the embedded text."
   },
   "e_grille_11_brute_force_ka": {
     "description": "E-GRILLE-11: Brute-force decrypt the Cardan grille extract using",
@@ -2510,12 +2537,14 @@
   "e_grille_13_field_ciphers": {
     "description": "E-GRILLE-13: Field-executable ciphers taught by Kryptos K1-K3.",
     "family": "grille",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K1PT (correct for 48 of 259 letters), K2PT (correct for 41 of 427 letters), K3PT (correct for 47 of 208 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_grille_14_fold_keyword": {
     "description": "E-GRILLE-14: Derive the keyword from the FOLD itself.",
     "family": "grille",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 47 of 208 letters), K1PT (correct for 48 of 259 letters), K2PT (correct for 41 of 427 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_grille_15_t_is_your_position": {
     "description": "E-GRILLE-15: \"T IS YOUR POSITION\" \u2014 Cardan grille from T-positions",
@@ -2535,7 +2564,8 @@
   "e_grille_18_equal_misspelling_params": {
     "description": "E-GRILLE-18: EQUAL anagram + misspelling positions as grille parameters",
     "family": "grille",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K1PT (correct for 50 of 63 letters), K2PT (correct for 142 of 375 letters), K3PT (correct for 133 of 338 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_grille_19_tableau_mask": {
     "description": "E-GRILLE-19: Tableau Geometry \u2192 Grille Mask Derivation",
@@ -2789,7 +2819,8 @@
   "e_k2_coords_running_key": {
     "description": "e_k2_coords_running_key.py",
     "family": "substitution",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K2PT (correct for 76 of 108 letters), K2PT (correct for 76 of 117 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_k2_coords_transposition": {
     "adversarial_review_date": "2026-05-15",
@@ -3005,7 +3036,8 @@
     "has_result": true,
     "keyspace": "analytical",
     "last_run": "2026-03-21",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 44 of 45 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_keyword_progressive_sweep": {
     "description": "e_keyword_progressive_sweep.py",
@@ -3104,7 +3136,8 @@
     "description": "e_mirror_ka_01_comprehensive.py",
     "family": "mirror_ka",
     "keyspace": "~500K+ configs across 6 test categories",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K1PT (correct for 50 of 117 letters), K3PT (correct for 42 of 201 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_misspelling_ct_letters": {
     "adversarial_review_date": "2026-05-15",
@@ -3112,7 +3145,8 @@
     "classification": "noise",
     "description": "E-MISSPELLING-CT-LETTERS: Verify what CT letters appear at misspelling positions.",
     "family": "encoding",
-    "status": "exhausted"
+    "status": "exhausted",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K2PT (correct for 51 of 52 letters), K2PT (correct for 51 of 52 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75. The 'exhausted' status applies only to the parts of this script that did not use the embedded text."
   },
   "e_misspelling_subs_only": {
     "description": "e_misspelling_subs_only.py",
@@ -3575,7 +3609,8 @@
   "e_opgold_02_progressive": {
     "description": "E-OPGOLD-02: K2-Derived Words + YAR Superscript as K4 Cipher Keys",
     "family": "_uncategorized",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K2PT (correct for 40 of 60 letters), K2PT (correct for 42 of 59 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_opgold_03_british": {
     "description": "E-OPGOLD-03: British Intelligence / MI6 / Five Eyes Keywords",
@@ -3781,7 +3816,8 @@
     "family": "polyalphabetic",
     "has_result": true,
     "keyspace": "running-key over Z_6 x Z_5 coordinate pairs",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K2PT (correct for 35 of 56 letters), K3PT (correct for 42 of 52 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_polybius_fractionation_nullmask": {
     "description": "e_polybius_fractionation_nullmask.py",
@@ -4170,7 +4206,8 @@
   "e_s_11_running_key_transposition": {
     "description": "E-S-11: Running key + columnar transposition.",
     "family": "running_key",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 28 of 60 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_s_120_desparatly_test": {
     "description": "E-S-120: Misspelling-derived parameter tests for K4.",
@@ -4195,7 +4232,8 @@
   "e_s_124_palimpsest_method": {
     "description": "E-S-124: Palimpsest-as-method \u2014 K1-K3 texts as running key masks for K4.",
     "family": "_uncategorized",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 35 of 50 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_s_125_positional_misalignment": {
     "description": "E-S-125: Positional misalignment test for K4.",
@@ -4318,7 +4356,8 @@
   "e_s_145_dryad_matrix": {
     "description": "E-S-145: DRYAD/BATCO-style matrix table cipher for K4.",
     "family": "_uncategorized",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K1PT (correct for 47 of 110 letters), K3PT (correct for 44 of 160 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_s_146_anomaly_w7_transposition": {
     "description": "E-S-146: Anomaly-derived width-7 transposition keys with running key SA.",
@@ -4358,7 +4397,8 @@
   "e_s_152_nato_protocol": {
     "description": "E-S-152: NATO / Military Protocol Cipher Hypotheses",
     "family": "_uncategorized",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K2PT (correct for 40 of 60 letters), K2PT (correct for 42 of 59 letters), K3PT (correct for 44 of 53 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_s_153_berlin_words_crib_test": {
     "description": "E-S-139: Test Berlin-themed words as additional cribs.",
@@ -4368,12 +4408,14 @@
   "e_s_154_progressive_bridge": {
     "description": "E-S-145: Progressive bridge experiments \u2014 K3\u2192K4 gap analysis.",
     "family": "campaigns",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K1PT (correct for 48 of 64 letters), K2PT (correct for 20 of 47 letters), K2PT (correct for 76 of 108 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_s_15_creative_keys": {
     "description": "E-S-15: Creative key generation hypotheses.",
     "family": "_uncategorized",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 28 of 60 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_s_16_sa_keyspace": {
     "description": "E-S-16: SA directly over key space (no transposition).",
@@ -4453,7 +4495,8 @@
     "audit_reason": "downgraded: no signal found, not yet run or inconclusive",
     "description": "E-S-30: Three-Layer Mask Hypothesis",
     "family": "_uncategorized",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K2CT (correct for 37 of 168 letters), K2PT (correct for 162 of 372 letters), K3PT (correct for 44 of 144 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_s_31_carter_running_key": {
     "description": "E-S-31: Carter Book Running Key + Columnar Transposition",
@@ -4566,7 +4609,8 @@
   "e_s_49_word_segmentation_sa": {
     "description": "E-S-49: Word-Segmentation SA \u2014 Period-7 Key + Transposition",
     "family": "_uncategorized",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K1PT (correct for 50 of 74 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_s_50_nonlinear_recurrence": {
     "description": "(no description)",
@@ -4953,7 +4997,8 @@
   "e_solve_03_remaining_gaps": {
     "description": "E-SOLVE-03: Attack remaining open gaps in K4 cipher space.",
     "family": "campaigns",
-    "status": "exhausted"
+    "status": "exhausted",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K1PT (correct for 50 of 64 letters), K2PT (correct for 142 of 377 letters), K3PT (correct for 44 of 180 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75. The 'exhausted' status applies only to the parts of this script that did not use the embedded text."
   },
   "e_solve_04_key_derivation": {
     "description": "E-SOLVE-04: Novel key derivation attacks.",
@@ -5074,7 +5119,8 @@
     "audit_reason": "downgraded: no signal found, not yet run or inconclusive",
     "description": "e_stat_01_missing_tests.py \u2014 K4 Statistical Profiling: Missing Tests",
     "family": "statistical",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K2CT (correct for 31 of 62 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_stat_02_comprehensive_analysis": {
     "audit_reason": "downgraded: no signal found, not yet run or inconclusive",
@@ -5301,7 +5347,8 @@
     "keyspace": "3 masks x ~50K keyword/variant configs + col7 transposition",
     "last_run": "Best score:",
     "notes": "Auto-registered from header 2026-04-09 bulk reconcile pass.",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K1PT (correct for 50 of 64 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_transposition_detector": {
     "description": "e_transposition_detector.py \u2014 Reverse columnar transposition given column read order.",
@@ -5394,7 +5441,8 @@
     "classification": "noise",
     "description": "e_two_sys_03_model_b_nonperiodic.py \u2014 Count crib character matches at fixed positions.",
     "family": "two_system",
-    "status": "exhausted"
+    "status": "exhausted",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K1PT (correct for 50 of 60 letters), K2PT (correct for 146 of 311 letters), K3PT (correct for 44 of 141 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75. The 'exhausted' status applies only to the parts of this script that did not use the embedded text."
   },
   "e_two_sys_04_autokey_mask_sa": {
     "adversarial_review_date": "2026-05-15",
@@ -5691,7 +5739,8 @@
   "e_yar_nonperiodic": {
     "description": "E-YAR-NONPERIODIC: Non-periodic substitution methods on YAR-modified K4 CT.",
     "family": "yar",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 34 of 56 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_yar_output_verification_01": {
     "best_score": null,
@@ -6006,7 +6055,8 @@
     "family": "campaigns",
     "keyspace": "~770 offsets x 7 key sources x 3 variants x 2 alphabets = ~32K direct",
     "last_run": "2026-03-14",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K2PT (correct for 38 of 52 letters), K2PT (correct for 29 of 54 letters), K3PT (correct for 23 of 55 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "f_k2_null_positions_v1": {
     "description": "f_k2_null_positions_v1.py \u2014 K2 coordinate numbers as null position hints + SA fill.",
@@ -6202,7 +6252,8 @@
   "f_running_key_null_v1": {
     "description": "f_running_key_null_v1.py \u2014 Running-key cipher on null-extracted 73-char text.",
     "family": "campaigns",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K2PT (correct for 41 of 50 letters), K3PT (correct for 20 of 50 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "f_russian_intel_keyword_sweep_v1": {
     "description": "f_russian_intel_keyword_sweep_v1.py",
@@ -6231,7 +6282,8 @@
     "family": "campaigns",
     "has_result": true,
     "keyspace": "~415K paths \u00d7 4 variants \u00d7 variable offsets",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 58 of 75 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "f_solver_free_alignment_2026_06_11": {
     "date": "2026-06-11",
@@ -6525,7 +6577,8 @@
   "k4_reverse_engine": {
     "description": "K4 Reverse Engineering Engine \u2014 Plaintext-First Cryptanalysis.",
     "family": "_infra",
-    "status": "exhausted"
+    "status": "exhausted",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K3PT (correct for 40 of 47 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75. The 'exhausted' status applies only to the parts of this script that did not use the embedded text."
   },
   "k4_running_key_thematic": {
     "description": "Running key attack using thematic texts related to K4's stated themes:",
@@ -6540,7 +6593,8 @@
   "k4_two_layer": {
     "description": "Two-layer cipher tests for K4.",
     "family": "campaigns",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K2CT (correct for 37 of 168 letters), K2PT (correct for 162 of 372 letters), K3PT (correct for 44 of 144 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "k4_whats_the_point": {
     "description": "\"What's the point?\" \u2014 Sanborn's deliberate embedded clue.",
@@ -6596,7 +6650,8 @@
   "tableau_running_key": {
     "description": "tableau_running_key.py \u2014 Running key test: use the Kryptos TABLEAU as the key stream.",
     "family": "campaigns",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-11-30: this script embeds invented K1-K3 text: K2PT (correct for 36 of 62 letters), K3PT (correct for 34 of 62 letters), K3PT (correct for 35 of 62 letters), K3PT (correct for 32 of 60 letters), K3PT (correct for 49 of 62 letters), K3PT (correct for 43 of 60 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "transposition_r2_search": {
     "description": "transposition_r2_search.py \u2014 Meet-in-the-Middle: Find transpositions that maximize keystream R\u00b2",

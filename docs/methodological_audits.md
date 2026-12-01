@@ -243,19 +243,7 @@ must rely on the dispatcher's `post_transposition` path (or recompute Bean with
 
 ## AUDIT-6 — Invented K1-K3 texts in scripts; mislabelled K3 method; unsupported Gromark and Quagmire IV claims
 
-**Status:** OPEN (docs corrected 2026-09-29; evidence import pending).
-**Progress 2026-11-30:** the Quagmire IV any-alphabet periods are imported and reproduced
-(`scripts/crib_analysis/e_crib_73_anyalphabet_cpsat_closures.py`,
-`docs/audits/anyalphabet_cpsat_closures_2026_11_30.md`). The Gromark sweeps over keyed alphabets are imported and reproduced as well
-(`scripts/crib_analysis/e_crib_74_gromark_generalized_exact.py`,
-`docs/audits/gromark_generalized_exact_2026_11_30.md`), and the Gromark rows in
-`docs/elimination_tiers.md` and `docs/invariants.md` now cite them. The running-key re-derivation on verified
-texts is imported and reproduced too (`scripts/crib_analysis/e_crib_75_sculpture_running_key_verified.py`,
-`docs/audits/sculpture_running_key_verified_2026_11_30.md`), and the running-key rows cite it.
-**All three evidence imports are now done.** Still open before this audit can close: the
-K3-method citations (E-TABLEAU-20, RQ-8), the swapped variant labels in
-`f_columnar_periodic_rederived_v1.py`, and the text-integrity guard, which still reports
-divergent literals in the legacy scripts (each must be fixed or allowlisted with a reason).
+**Status:** CLOSED 2026-11-30 (evidence imported; every affected claim cites it or is withdrawn; guard passes with an explicit allowlist. See Closed section below.)
 **Raised:** 2026-09-29 (clean-room "do not trust prior work" session).
 **Dossier:** `docs/audits/kryptos_text_integrity_audit_2026_09_29.md`.
 
@@ -330,3 +318,32 @@ remaining divergent literal is explicitly allowlisted with a reason.
 - `scripts/_infra/session_briefing.py` — NULL_PALETTE line in §"CRITICAL CONSTANTS" tagged retired; new §"DISPUTED & RETIRED CLAIMS" pulled from `docs/claims_registry.json`; existing "RETIRED ANOMALIES" section left in place (it was already correctly bucketed).
 
 **Residue:** several other March-2026 palette-dependent files under `docs/superpowers/` are covered by the directory README but do not carry per-file banners. This is intentional — the directory README is sufficient for the remaining files because none of them are cited from current live docs as evidence. If any of them is later promoted back toward live status, it needs its own banner or rewrite first.
+
+### AUDIT-6 — CLOSED 2026-11-30
+
+**Resolution:** the three re-derivations that were sitting uncommitted in a 2026-09-29 session scratchpad are now repo scripts with results, and each reproduces that session exactly. Every claim listed under the audit now either cites one of them, cites a derived fact, or is marked withdrawn. The text-integrity guard exits 0, with each of the 113 remaining invented literals allowlisted individually and with a reason.
+
+**Close condition, item by item:**
+
+1. *Re-derivations imported as scripts with results.*
+   - Quagmire IV any-alphabet periods: `scripts/crib_analysis/e_crib_73_anyalphabet_cpsat_closures.py`, `docs/audits/anyalphabet_cpsat_closures_2026_11_30.md` (commit `cc77b4b4`). Quagmire IV is contradicted at 18 of 26 periods.
+   - Gromark over keyed alphabets: `scripts/crib_analysis/e_crib_74_gromark_generalized_exact.py`, `docs/audits/gromark_generalized_exact_2026_11_30.md` (commit `bb34340b`).
+   - Running key on verified texts: `scripts/crib_analysis/e_crib_75_sculpture_running_key_verified.py`, `docs/audits/sculpture_running_key_verified_2026_11_30.md` (commit `d8800151`).
+2. *Every affected claim cites those artifacts or a derived fact.*
+   - `docs/elimination_tiers.md`: the Gromark / Vimark correction row cites `e_crib_74` with its scope; the "Additive mask + Vimark p=5" row stands on the JTS linear algebra alone, with the retracted Bean support struck (2026-09-29); the E-TABLEAU-20 row is marked mislabelled with the correct K3 method as a derived fact (2026-09-29); the running-key row cites `e_crib_75`.
+   - `docs/invariants.md`: the Gromark row cites `e_crib_74`; the K1-K3 running-key row cites `e_crib_75`.
+   - `docs/research_questions.md` RQ-8: K3 method corrected to the unkeyed double rotation, `PT[i] = CT[(191 + 192*i) mod 337]`, a derived fact the guard re-checks on every run (2026-09-29).
+   - `e_crib_71` / `e_crib_72`: the "consistent at every period" note carries an erratum and cites `e_crib_73`.
+   - `scripts/campaigns/f_columnar_periodic_rederived_v1.py`: erratum on the swapped Beaufort / Variant Beaufort labels (2026-09-29). Both arithmetic forms were run, so the clean null does not depend on the labels.
+   - The 57 scripts with invented K1-K3 text: 55 have an entry in `exhaustion_log.json`, and each now carries a `text_integrity_note` stating which text is invented, after how many letters, and that any result computed from it is withdrawn as evidence about the real text. The other two (`scripts/analysis/e_ct80_cipher_attack.py`, `scripts/analysis/e_gko_running_key_search.py`) were never logged, so they carry no claim to withdraw.
+3. *Guard passes or each divergent literal is allowlisted with a reason.*
+   - `scripts/audit/kryptos_text_integrity_allowlist.json` lists all 113 literals, one entry each, keyed on file, reference text, offset, correct-prefix length and literal length, each with its reason. The scripts are left unedited on purpose: their recorded output was produced with the text as it stands.
+   - `scripts/audit/audit_kryptos_text_integrity.py` reads the allowlist, reports those literals as allowlisted, and still exits 1 on any divergent literal that is not listed. Checked on 2026-11-30 by adding a probe file with a new invented K1 text (exit 1) and removing it (exit 0). `--no-allowlist` shows the full 113.
+
+**Residue (not blocking, stated so it is not lost):**
+
+- No status in `exhaustion_log.json` was changed. Eleven of the 57 scripts are marked `exhausted`; their notes say the status covers only the parts that did not use the embedded text. Three lean on it most: `e_audit_07_k3_running_key` (its whole purpose; conclusion now carried by `e_crib_75` for the direct frame only), `blitz_grille_mask` and `blitz_tableau_structural` (their K3 plaintext copy is right for only the first 25 letters). Whether to downgrade those three to `active` is a research call left to the operator.
+- `e_crib_75` covers sculpture texts as running keys in the direct frame under AZ and KA. Legacy scripts that used K1-K3 text inside other models (with a transposition, a mask, or a different alphabet) have no verified replacement; their results are withdrawn, not replaced.
+- The 2026-09-29 session also re-ran the columnar + periodic search under three more layer-order conventions, the KA alphabet and widths 10-13. That was not part of this audit's close condition and is still unimported.
+- The same session's free-alphabet annealing runs are not imported: they are search-power limited and are not eliminations.
+- If a new script needs K1-K3 text, import it from `kryptosbot/panel_cribs.py`. Do not add allowlist entries for new code.

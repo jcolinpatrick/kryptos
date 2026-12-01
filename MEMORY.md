@@ -141,9 +141,14 @@ below both nulls (p 0.32 to 1.0). This replaces the evidence from the scripts
 that embedded invented K1-K3 texts. See
 `docs/audits/sculpture_running_key_verified_2026_11_30.md`.
 
-**AUDIT-6:** all three evidence imports are done (`e_crib_73`, `74`, `75`). It
-stays open on the K3-method citations, swapped variant labels in one script,
-and divergent literals the text-integrity guard still reports.
+**AUDIT-6 closed 2026-11-30.** All three evidence imports are done (`e_crib_73`,
+`74`, `75`); the 113 invented K1-K3 literals in 57 legacy scripts are
+allowlisted one by one with reasons, and the guard now exits 0 while still
+failing on any new one; 55 exhaustion-log entries carry a note withdrawing
+results computed from invented text. No exhaustion status was changed: three
+`exhausted` scripts lean on invented text and are flagged for an operator
+decision (`e_audit_07_k3_running_key`, `blitz_grille_mask`,
+`blitz_tableau_structural`).
 
 Not imported from that session, by choice: the free-alphabet annealing runs
 (Gromark, PT-autokey, periodic Quagmire IV). They are search-power limited and
@@ -172,7 +177,8 @@ are not eliminations.
 - The pre-transposition subspace reopened by the Bean frame retraction.
 - A random-letter key of length D to 18 on columnar / K3 routes: cheap, exact,
   low prior; not pre-registered or run; awaiting Colin.
-- AUDIT-6 evidence import.
+- Operator decision on three `exhausted` scripts that lean on invented text
+  (AUDIT-6 residue).
 - Public reproductions for the remaining 23 DOT-STANDING campaigns.
 
 ### Operations
@@ -313,9 +319,9 @@ See `docs/methodological_audits.md` for full text. Summary:
   under R2-4 calibration.
 - **AUDIT-5** — CLOSED 2026-06-07. `post_transposition` Bean computed in the
   wrong keystream frame; bug fixed and contamination audited.
-- **AUDIT-6** — **OPEN** (docs corrected 2026-09-29; evidence import
-  pending). Invented K1-K3 texts in scripts, mislabelled K3 method,
-  unsupported Gromark and Quagmire IV claims.
+- **AUDIT-6** — CLOSED 2026-11-30. Invented K1-K3 texts in scripts,
+  mislabelled K3 method, unsupported Gromark and Quagmire IV claims.
+  Evidence imported as `e_crib_73/74/75`; guard passes with an allowlist.
 
 ---
 

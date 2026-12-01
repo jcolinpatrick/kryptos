@@ -1,0 +1,911 @@
+{
+ "_about": "Allowlist for scripts/audit/audit_kryptos_text_integrity.py. Each entry is one embedded K1-K3 literal that diverges from the verified text and is deliberately left in place. An entry matches on file, reference text, offset into that text, length of the correct prefix and literal length, so it survives line renumbering but not a change to the literal. Do not add an entry for a new script: fix the text or import it from kryptosbot/panel_cribs.py.",
+ "added": "2026-11-30",
+ "audit": "AUDIT-6",
+ "entries": [
+  {
+   "file": "scripts/_infra/k4_reverse_engine.py",
+   "reference": "K3PT",
+   "ref_offset": 47,
+   "matched_prefix": 40,
+   "length": 47,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 40 of its 47 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/_uncategorized/e_endyahr_mapping.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 43,
+   "length": 70,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 43 of its 70 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/_uncategorized/e_endyahr_mapping.py",
+   "reference": "K3PT",
+   "ref_offset": 140,
+   "matched_prefix": 36,
+   "length": 71,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 36 of its 71 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/_uncategorized/e_endyahr_mapping.py",
+   "reference": "K3PT",
+   "ref_offset": 212,
+   "matched_prefix": 40,
+   "length": 72,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 40 of its 72 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/_uncategorized/e_opgold_02_progressive.py",
+   "reference": "K2PT",
+   "ref_offset": 122,
+   "matched_prefix": 40,
+   "length": 60,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 40 of its 60 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/_uncategorized/e_opgold_02_progressive.py",
+   "reference": "K2PT",
+   "ref_offset": 181,
+   "matched_prefix": 42,
+   "length": 59,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 42 of its 59 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/_uncategorized/e_s_124_palimpsest_method.py",
+   "reference": "K3PT",
+   "ref_offset": 99,
+   "matched_prefix": 35,
+   "length": 50,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 35 of its 50 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/_uncategorized/e_s_145_dryad_matrix.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 47,
+   "length": 110,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 47 of its 110 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/_uncategorized/e_s_145_dryad_matrix.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 44,
+   "length": 160,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 44 of its 160 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/_uncategorized/e_s_152_nato_protocol.py",
+   "reference": "K2PT",
+   "ref_offset": 122,
+   "matched_prefix": 40,
+   "length": 60,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 40 of its 60 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/_uncategorized/e_s_152_nato_protocol.py",
+   "reference": "K2PT",
+   "ref_offset": 181,
+   "matched_prefix": 42,
+   "length": 59,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 42 of its 59 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/_uncategorized/e_s_152_nato_protocol.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 44,
+   "length": 53,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 44 of its 53 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/_uncategorized/e_s_15_creative_keys.py",
+   "reference": "K3PT",
+   "ref_offset": 139,
+   "matched_prefix": 28,
+   "length": 60,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 28 of its 60 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/_uncategorized/e_s_30_three_layer_mask.py",
+   "reference": "K2CT",
+   "ref_offset": 0,
+   "matched_prefix": 37,
+   "length": 168,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2CT is correct for 37 of its 168 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/_uncategorized/e_s_30_three_layer_mask.py",
+   "reference": "K2PT",
+   "ref_offset": 0,
+   "matched_prefix": 162,
+   "length": 372,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 162 of its 372 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/_uncategorized/e_s_30_three_layer_mask.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 44,
+   "length": 144,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 44 of its 144 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/_uncategorized/e_s_49_word_segmentation_sa.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 50,
+   "length": 74,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 50 of its 74 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/analysis/e_corpus_keystream_search.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 50,
+   "length": 58,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 50 of its 58 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/analysis/e_corpus_keystream_search.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 163,
+   "length": 190,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 163 of its 190 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/analysis/e_ct80_cipher_attack.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 47,
+   "length": 68,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 47 of its 68 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/analysis/e_ct80_cipher_attack.py",
+   "reference": "K2PT",
+   "ref_offset": 0,
+   "matched_prefix": 115,
+   "length": 301,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 115 of its 301 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/analysis/e_ct80_cipher_attack.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 44,
+   "length": 342,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 44 of its 342 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/analysis/e_gko_running_key_search.py",
+   "reference": "K2PT",
+   "ref_offset": 138,
+   "matched_prefix": 20,
+   "length": 42,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 20 of its 42 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/analysis/e_gko_running_key_search.py",
+   "reference": "K2PT",
+   "ref_offset": 0,
+   "matched_prefix": 327,
+   "length": 369,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 327 of its 369 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/analysis/e_gko_running_key_search.py",
+   "reference": "K2PT",
+   "ref_offset": 0,
+   "matched_prefix": 327,
+   "length": 369,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 327 of its 369 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/analysis/e_keystream_grid_coordinates.py",
+   "reference": "K3PT",
+   "ref_offset": 90,
+   "matched_prefix": 44,
+   "length": 45,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 44 of its 45 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/analysis/e_top3_mask_cipher_attack.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 50,
+   "length": 64,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 50 of its 64 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/antipodes/e_antipodes_08_stream_context.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 50,
+   "length": 63,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 50 of its 63 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/antipodes/e_antipodes_08_stream_context.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 34,
+   "length": 56,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 34 of its 56 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/blitz/blitz_concealment.py",
+   "reference": "K2PT",
+   "ref_offset": 0,
+   "matched_prefix": 147,
+   "length": 244,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 147 of its 244 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/blitz/blitz_concealment.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 43,
+   "length": 140,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 43 of its 140 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/blitz/blitz_plaintext_archaeology.py",
+   "reference": "K2PT",
+   "ref_offset": 101,
+   "matched_prefix": 41,
+   "length": 51,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 41 of its 51 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/blitz/blitz_plaintext_archaeology.py",
+   "reference": "K2PT",
+   "ref_offset": 101,
+   "matched_prefix": 41,
+   "length": 51,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 41 of its 51 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/blitz/blitz_wildcard.py",
+   "reference": "K3CT",
+   "ref_offset": 62,
+   "matched_prefix": 62,
+   "length": 63,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3CT is correct for 62 of its 63 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/blitz/blitz_wildcard.py",
+   "reference": "K3CT",
+   "ref_offset": 188,
+   "matched_prefix": 56,
+   "length": 63,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3CT is correct for 56 of its 63 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/blitz/blitz_yar_selective.py",
+   "reference": "K123CT",
+   "ref_offset": 62,
+   "matched_prefix": 38,
+   "length": 62,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K123CT is correct for 38 of its 62 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/blitz/blitz_yar_selective.py",
+   "reference": "K2CT",
+   "ref_offset": 60,
+   "matched_prefix": 54,
+   "length": 62,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2CT is correct for 54 of its 62 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/e_73_null_hypothesis_01.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 34,
+   "length": 56,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 34 of its 56 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/e_s_154_progressive_bridge.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 48,
+   "length": 64,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 48 of its 64 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/e_s_154_progressive_bridge.py",
+   "reference": "K2PT",
+   "ref_offset": 142,
+   "matched_prefix": 20,
+   "length": 47,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 20 of its 47 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/e_s_154_progressive_bridge.py",
+   "reference": "K2PT",
+   "ref_offset": 251,
+   "matched_prefix": 76,
+   "length": 108,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 76 of its 108 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/e_solve_03_remaining_gaps.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 50,
+   "length": 64,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 50 of its 64 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/e_solve_03_remaining_gaps.py",
+   "reference": "K2PT",
+   "ref_offset": 0,
+   "matched_prefix": 142,
+   "length": 377,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 142 of its 377 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/e_solve_03_remaining_gaps.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 44,
+   "length": 180,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 44 of its 180 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/f_k1k3_running_key_q2_v1.py",
+   "reference": "K2PT",
+   "ref_offset": 107,
+   "matched_prefix": 38,
+   "length": 52,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 38 of its 52 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/f_k1k3_running_key_q2_v1.py",
+   "reference": "K2PT",
+   "ref_offset": 149,
+   "matched_prefix": 29,
+   "length": 54,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 29 of its 54 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/f_k1k3_running_key_q2_v1.py",
+   "reference": "K3PT",
+   "ref_offset": 106,
+   "matched_prefix": 23,
+   "length": 55,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 23 of its 55 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/f_running_key_null_v1.py",
+   "reference": "K2PT",
+   "ref_offset": 0,
+   "matched_prefix": 41,
+   "length": 50,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 41 of its 50 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/f_running_key_null_v1.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 20,
+   "length": 50,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 20 of its 50 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/f_sculpture_path_search_v1.py",
+   "reference": "K3PT",
+   "ref_offset": 147,
+   "matched_prefix": 58,
+   "length": 75,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 58 of its 75 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/k4_two_layer.py",
+   "reference": "K2CT",
+   "ref_offset": 0,
+   "matched_prefix": 37,
+   "length": 168,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2CT is correct for 37 of its 168 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/k4_two_layer.py",
+   "reference": "K2PT",
+   "ref_offset": 0,
+   "matched_prefix": 162,
+   "length": 372,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 162 of its 372 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/k4_two_layer.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 44,
+   "length": 144,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 44 of its 144 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/tableau_running_key.py",
+   "reference": "K2PT",
+   "ref_offset": 243,
+   "matched_prefix": 36,
+   "length": 62,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 36 of its 62 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/tableau_running_key.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 34,
+   "length": 62,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 34 of its 62 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/tableau_running_key.py",
+   "reference": "K3PT",
+   "ref_offset": 73,
+   "matched_prefix": 35,
+   "length": 62,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 35 of its 62 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/tableau_running_key.py",
+   "reference": "K3PT",
+   "ref_offset": 134,
+   "matched_prefix": 32,
+   "length": 60,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 32 of its 60 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/tableau_running_key.py",
+   "reference": "K3PT",
+   "ref_offset": 194,
+   "matched_prefix": 49,
+   "length": 62,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 49 of its 62 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/campaigns/tableau_running_key.py",
+   "reference": "K3PT",
+   "ref_offset": 256,
+   "matched_prefix": 43,
+   "length": 60,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 43 of its 60 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/encoding/e_misspelling_ct_letters.py",
+   "reference": "K2PT",
+   "ref_offset": 310,
+   "matched_prefix": 51,
+   "length": 52,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 51 of its 52 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/encoding/e_misspelling_ct_letters.py",
+   "reference": "K2PT",
+   "ref_offset": 310,
+   "matched_prefix": 51,
+   "length": 52,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 51 of its 52 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/exploration/e_bespoke_12_dryad_lookup.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 50,
+   "length": 63,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 50 of its 63 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/exploration/e_bespoke_12_dryad_lookup.py",
+   "reference": "K3CT",
+   "ref_offset": 0,
+   "matched_prefix": 45,
+   "length": 62,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3CT is correct for 45 of its 62 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/exploration/e_chart_04_morse_pattern.py",
+   "reference": "K3PT",
+   "ref_offset": 99,
+   "matched_prefix": 35,
+   "length": 50,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 35 of its 50 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/exploration/e_explorer_04_nonstandard_structures.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 50,
+   "length": 62,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 50 of its 62 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/exploration/e_explorer_04_nonstandard_structures.py",
+   "reference": "K2PT",
+   "ref_offset": 0,
+   "matched_prefix": 140,
+   "length": 404,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 140 of its 404 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/exploration/e_explorer_04_nonstandard_structures.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 42,
+   "length": 494,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 42 of its 494 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/fractionation/e_bifid_5x6_ka.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 50,
+   "length": 62,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 50 of its 62 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/fractionation/e_bifid_5x6_ka.py",
+   "reference": "K2PT",
+   "ref_offset": 317,
+   "matched_prefix": 42,
+   "length": 43,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 42 of its 43 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/fractionation/e_bifid_5x6_ka.py",
+   "reference": "K3PT",
+   "ref_offset": 182,
+   "matched_prefix": 38,
+   "length": 59,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 38 of its 59 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/fractionation/e_frac_17_beaufort_running_key.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 50,
+   "length": 96,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 50 of its 96 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/fractionation/e_frac_17_beaufort_running_key.py",
+   "reference": "K2PT",
+   "ref_offset": 0,
+   "matched_prefix": 142,
+   "length": 207,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 142 of its 207 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/fractionation/e_frac_17_beaufort_running_key.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 44,
+   "length": 113,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 44 of its 113 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/fractionation/e_frac_39_running_key_bipartite.py",
+   "reference": "K3PT",
+   "ref_offset": 242,
+   "matched_prefix": 26,
+   "length": 59,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 26 of its 59 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/fractionation/e_frac_41_word_discriminator.py",
+   "reference": "K3PT",
+   "ref_offset": 242,
+   "matched_prefix": 26,
+   "length": 59,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 26 of its 59 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/fractionation/e_frac_42_refined_discriminator.py",
+   "reference": "K3PT",
+   "ref_offset": 242,
+   "matched_prefix": 26,
+   "length": 59,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 26 of its 59 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/fractionation/e_frac_43_bigram_discriminator.py",
+   "reference": "K3PT",
+   "ref_offset": 242,
+   "matched_prefix": 26,
+   "length": 59,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 26 of its 59 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/grille/blitz_grille_mask.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 25,
+   "length": 71,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 25 of its 71 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/grille/e_bean_keystream_construct.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 47,
+   "length": 53,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 47 of its 53 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/grille/e_bean_keystream_construct.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 51,
+   "length": 62,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 51 of its 62 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/grille/e_cipher_cylinder_03.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 50,
+   "length": 64,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 50 of its 64 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/grille/e_grille_10_plaintext_source.py",
+   "reference": "K3PT",
+   "ref_offset": 61,
+   "matched_prefix": 53,
+   "length": 63,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 53 of its 63 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/grille/e_grille_10_plaintext_source.py",
+   "reference": "K3PT",
+   "ref_offset": 61,
+   "matched_prefix": 53,
+   "length": 63,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 53 of its 63 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/grille/e_grille_13_field_ciphers.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 48,
+   "length": 259,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 48 of its 259 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/grille/e_grille_13_field_ciphers.py",
+   "reference": "K2PT",
+   "ref_offset": 0,
+   "matched_prefix": 41,
+   "length": 427,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 41 of its 427 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/grille/e_grille_13_field_ciphers.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 47,
+   "length": 208,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 47 of its 208 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/grille/e_grille_14_fold_keyword.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 47,
+   "length": 208,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 47 of its 208 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/grille/e_grille_14_fold_keyword.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 48,
+   "length": 259,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 48 of its 259 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/grille/e_grille_14_fold_keyword.py",
+   "reference": "K2PT",
+   "ref_offset": 0,
+   "matched_prefix": 41,
+   "length": 427,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 41 of its 427 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/grille/e_grille_18_equal_misspelling_params.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 50,
+   "length": 63,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 50 of its 63 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/grille/e_grille_18_equal_misspelling_params.py",
+   "reference": "K2PT",
+   "ref_offset": 0,
+   "matched_prefix": 142,
+   "length": 375,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 142 of its 375 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/grille/e_grille_18_equal_misspelling_params.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 133,
+   "length": 338,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 133 of its 338 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/k3_continuity/e_antipodes_03_k3k4_continuity.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 34,
+   "length": 56,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 34 of its 56 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/mirror_ka/e_mirror_ka_01_comprehensive.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 50,
+   "length": 117,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 50 of its 117 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/mirror_ka/e_mirror_ka_01_comprehensive.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 42,
+   "length": 201,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 42 of its 201 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/polyalphabetic/e_polybius_coord_exploit.py",
+   "reference": "K2PT",
+   "ref_offset": 107,
+   "matched_prefix": 35,
+   "length": 56,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 35 of its 56 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/polyalphabetic/e_polybius_coord_exploit.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 42,
+   "length": 52,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 42 of its 52 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/running_key/e_s_11_running_key_transposition.py",
+   "reference": "K3PT",
+   "ref_offset": 139,
+   "matched_prefix": 28,
+   "length": 60,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 28 of its 60 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/statistical/e_stat_01_missing_tests.py",
+   "reference": "K2CT",
+   "ref_offset": 0,
+   "matched_prefix": 31,
+   "length": 62,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2CT is correct for 31 of its 62 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/substitution/e_k2_coords_running_key.py",
+   "reference": "K2PT",
+   "ref_offset": 251,
+   "matched_prefix": 76,
+   "length": 108,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 76 of its 108 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/substitution/e_k2_coords_running_key.py",
+   "reference": "K2PT",
+   "ref_offset": 251,
+   "matched_prefix": 76,
+   "length": 117,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 76 of its 117 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/tableau/blitz_tableau_structural.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 25,
+   "length": 57,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 25 of its 57 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/tableau/e_audit_07_k3_running_key.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 34,
+   "length": 48,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 34 of its 48 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/tableau/e_audit_07_k3_running_key.py",
+   "reference": "K3CT",
+   "ref_offset": 62,
+   "matched_prefix": 62,
+   "length": 63,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3CT is correct for 62 of its 63 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/tableau/e_chart_03_misspelling_tableau.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 44,
+   "length": 84,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 44 of its 84 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/tableau/e_chart_03_misspelling_tableau.py",
+   "reference": "K2PT",
+   "ref_offset": 0,
+   "matched_prefix": 115,
+   "length": 193,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 115 of its 193 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/tableau/e_chart_03b_reduced_misspelling.py",
+   "reference": "K2PT",
+   "ref_offset": 0,
+   "matched_prefix": 115,
+   "length": 193,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 115 of its 193 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/tableau/e_chart_03b_reduced_misspelling.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 44,
+   "length": 84,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 44 of its 84 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/transposition/columnar/e_grid31_columnar_phase3.py",
+   "reference": "K3CT",
+   "ref_offset": 277,
+   "matched_prefix": 48,
+   "length": 58,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3CT is correct for 48 of its 58 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/two_system/e_two_sys_03_model_b_nonperiodic.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 50,
+   "length": 60,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 50 of its 60 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/two_system/e_two_sys_03_model_b_nonperiodic.py",
+   "reference": "K2PT",
+   "ref_offset": 0,
+   "matched_prefix": 146,
+   "length": 311,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 146 of its 311 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/two_system/e_two_sys_03_model_b_nonperiodic.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 44,
+   "length": 141,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 44 of its 141 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/yar/e_yar_nonperiodic.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 34,
+   "length": 56,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 34 of its 56 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  }
+ ]
+}

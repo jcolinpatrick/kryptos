@@ -35,8 +35,12 @@ OUTPUT
 
 Every uppercase string literal of 40+ letters in scripts/ and src/ (excluding
 scripts/archive/) whose first 20 letters occur in a reference text is checked.
-Literals that diverge are listed with the divergence offset. Exit status is 1 if
-any divergent literal is found, so the guard can be used in CI.
+Literals that diverge are listed with the divergence offset. A divergent literal
+listed in ``kryptos_text_integrity_allowlist.json`` (same directory) is reported
+as allowlisted: those are legacy scripts kept unedited so their recorded output
+stays reproducible, each with a stated reason. Exit status is 1 if any divergent
+literal is NOT allowlisted, so the guard can be used in CI and still catches a
+new invented text.
 
 Usage:
     PYTHONPATH=src python3 scripts/audit/audit_kryptos_text_integrity.py [--json OUT]
@@ -143,15 +147,46 @@ def scan(root: str) -> list[dict]:
     return rows
 
 
+ALLOWLIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kryptos_text_integrity_allowlist.json")
+
+
+def _allow_key(r: dict) -> tuple:
+    return (r["file"], r["reference"], r["ref_offset"], r["matched_prefix"], r["length"])
+
+
+def load_allowlist(path: str = ALLOWLIST) -> set[tuple]:
+    """Keys of the deliberately retained divergent literals. A missing file means an empty allowlist."""
+    if not os.path.exists(path):
+        return set()
+    with open(path) as fh:
+        entries = json.load(fh)["entries"]
+    for e in entries:
+        if not e.get("reason"):
+            raise ValueError(f"allowlist entry without a reason: {e}")
+    return {_allow_key(e) for e in entries}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--json", help="write full results to this path")
+    ap.add_argument("--no-allowlist", action="store_true", help="ignore the allowlist and report every divergent literal")
     args = ap.parse_args()
     rows = scan(_ROOT)
+    allowed = set() if args.no_allowlist else load_allowlist()
+    seen = set()
+    for r in rows:
+        if r["status"] == "divergent" and _allow_key(r) in allowed:
+            r["status"] = "allowlisted"
+            seen.add(_allow_key(r))
     bad = [r for r in rows if r["status"] == "divergent"]
     ok = sum(r["status"] == "exact" for r in rows)
     var = sum(r["status"] == "accepted_variant" for r in rows)
-    print(f"literals matched to a Kryptos text: {len(rows)}  exact: {ok}  accepted variants: {var}  divergent: {len(bad)}")
+    listed = sum(r["status"] == "allowlisted" for r in rows)
+    print(f"literals matched to a Kryptos text: {len(rows)}  exact: {ok}  accepted variants: {var}  "
+          f"allowlisted (legacy, see AUDIT-6): {listed}  divergent: {len(bad)}")
+    stale = len(allowed - seen)
+    if stale:
+        print(f"note: {stale} allowlist entries no longer match any literal and can be removed")
     print(f"files with divergent literals: {len({r['file'] for r in bad})}")
     for r in bad:
         print(f"  {r['file']}:{r['line']}  len={r['length']}  {r['reference']}@{r['ref_offset']}  diverges at {r['matched_prefix']}  ...{r['context']}")

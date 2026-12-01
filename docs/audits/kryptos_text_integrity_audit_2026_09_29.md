@@ -128,3 +128,10 @@ Status of the 57 affected scripts in exhaustion_log.json: active 44, exhausted 1
 - `scripts/campaigns/f_columnar_periodic_rederived_v1.py`: erratum block on labels (code behaviour unchanged).
 - `docs/methodological_audits.md`: AUDIT entry pointing here.
 - `scripts/audit/audit_kryptos_text_integrity.py`: new guard.
+
+## Addendum 2026-11-30: evidence imported, guard allowlist, audit closed
+
+- The re-derivations this dossier described as unarchived are now in the repo and reproduce the 2026-09-29 session exactly: `e_crib_73` (any-alphabet Quagmire and related closures), `e_crib_74` (generalized Gromark), `e_crib_75` (running keys on verified texts). Where sections 1, 3 and 4 above say "not yet imported", read "imported 2026-11-30".
+- The 113 divergent literals are unchanged and are now listed one by one in `scripts/audit/kryptos_text_integrity_allowlist.json`, each with a reason. The guard reports them as allowlisted and exits 0; it still exits 1 on any divergent literal that is not listed. Use `--no-allowlist` to see all 113.
+- Each of the 55 logged scripts in the table above now has a `text_integrity_note` in `exhaustion_log.json` withdrawing any result computed from its invented text.
+- AUDIT-6 is closed in `docs/methodological_audits.md`, with a residue list.
