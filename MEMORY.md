@@ -12,12 +12,155 @@ see `docs/README_current_state.md`. For historical strategy snapshots see
 
 ---
 
-## 1. Current Project State (2026-05-16)
+## 1. Current Project State (2026-11-30)
+
+**How this section was built.** Compiled 2026-11-30 from dated session notes
+and the repo documents they cite. Nothing here was re-run for this update.
+Every entry carries its own date; check the named artifact before citing it.
+Entries marked **[NOT IN REPO]** have no committed artifact and are not yet
+citeable as [INTERNAL RESULT].
+
+### Bottom line
+
+- **No credible decrypt path.** `C-STATE-01` is unchanged. Every campaign since
+  May 2026 ended with zero promoted candidates.
+- **The tooling is a disproof engine, not a solver** (efficacy review,
+  2026-05-24). `crib_score` verifies 24 positions; it does not identify a
+  mechanism, and 73 unconstrained positions let score-maximisation invent
+  structure.
+- **The load-bearing assumption** under nearly every elimination is direct
+  positional mapping `CT[i] -> PT[i]` on a fixed 97 characters. The honest
+  scope statement: the direct-mapping, public-crib classical hand-cipher space
+  may be exhausted; non-direct-alignment and joint mask x mechanism models are
+  closed only where a specific artifact tests that exact model.
+
+### Corrections that change how older results are read
+
+- **Bean sets are frame-bound** (2026-08-24). `BEAN_EQ` / `BEAN_INEQ` /
+  `BEAN_LINEAR` belong to the canonical `ct[p]` / `crib[p]` pairing. Applying
+  them across any crib-moving layer gives false rejections. Found in 21
+  scripts. E-FRAC-35's "universal period theorem" is false and is retired with
+  the `BEAN_SURVIVING` doctrine. The pre-transposition harness elimination is
+  retracted; that subspace is open. Guard:
+  `PYTHONPATH=src python3 scripts/audit/audit_bean_frame_static.py`.
+- **Bean sets are alphabet-bound** (2026-09-28). The frozen sets and the 624
+  count are AZ-index facts. Under KA, 9 or 10 `BEAN_INEQ` pairs are equal on
+  the true keystream and 96/101 `BEAN_LINEAR` fail. Use
+  `derive_bean_constraints(ct, crib_dict, alphabet=...)` (KA: 1 eq / 254 ineq /
+  92 linear). 150 files audited; no recorded elimination was overturned.
+  `C-KEYTAPE-M2M5-01` was lowered to provisional. A latent defect in
+  `pipeline/experiments.py` (would suppress the alert on a true KA solution;
+  no callers) was still unfixed when that note was written. See
+  `docs/audits/bean_alphabet_audit_2026_09_28.md`.
+- **Bean is vacuous when cribs are pasted** (2026-08-23). 24/24 plus Bean pass
+  is satisfiable by gibberish.
+- **The attainable-crib-ceiling filter has two dead zones** (2026-08-25). It is
+  vacuous once period >= ~n_cribs (every crib in its own class), and it is
+  pigeonhole-zero at high crib counts and low periods, where a random
+  permutation also gives zero survivors. Never report a ceiling elimination
+  without the matched random-permutation survival rate.
+- **Matched nulls must replicate the search procedure**, and nulls govern
+  survivors, not the whole sweep.
+- **Null cache is HEAD-keyed.** Any commit stales it. Rebuild both
+  `scripts/_infra/calibrate_null_baselines.py` and
+  `calibrate_null_baselines_r2_4.py` after the final commit of a session.
+
+### Evidence about the plaintext (testimony unless marked)
+
+- **Plaintext length 97** is now supported by two independent channels:
+  Sanborn first-hand (NPR 2005, 2010, 2020: "a 97-character phrase") and the
+  2025 archive finders (Kobek: "exactly the right length"; NYT 2025-10-16).
+  Counter-quote: CNN 2005, "whether it's 97, whether it's 100". Null-insertion
+  models are disfavoured, not formally excluded. Whether to retire the
+  "PT length is open" rule is pending Colin's decision (asked 2026-10-04).
+- **Crib positions are concrete** (EASTNORTHEAST 22-34, BERLINCLOCK 64-74,
+  1-indexed). Carved-letter-to-plaintext co-linearity is never stated in
+  Sanborn's own quoted words; it rests on NYT narration and relayed remarks.
+  See `docs/sanborn_crib_disclosures_2026_09_28.md`.
+- **K2 anomalies** (UNDERGRUUND, IDBYROWS) are treated as errors, not signals.
+
+### Derived facts added since May
+
+- **No single dictionary keyword can be the key under co-linearity**, under any
+  schedule (periodic, transposed, permuted). The direct-frame crib keystream
+  needs 12 to 16 distinct letters depending on variant and alphabet, and 0 of
+  1,018,674 dictionary words contain the required set (2026-09-28).
+- **No period-7 substitution with any alphabets** fits the cribs at carved
+  positions (conflicts at 24/66, 31/73, 65/72). `docs/audits/width7_doubles_lag7_e0d_2026_10_07.md`.
+- **Crib parity anomaly** (13/13 same-letter crib pairs share a parity of
+  cipher value + position) is formalised in Lean 4 under `formal/k4_parity/`.
+  Repro: `bash formal/k4_parity/reproduce.sh`. The `realizable_iff` theorem
+  shows the model identifies nothing about the mechanism. Not yet in
+  `docs/claims_registry.json`.
+
+### Campaign closures since 2026-05-16 (all zero promoted)
+
+| Date | Campaign | Scope and result |
+|---|---|---|
+| 05-19 | H1 / H2 non-columnar composed TABP | 17.5M + 112k configs, 0 |
+| 05-28 | Non-direct crib-forcing | 52 reorderings x crib-forced inner, clean null |
+| 05-29 | Non-periodic public-tape inner | clean null under a family-matched null (`route_null.py`) |
+| 06-05 | Carter tape, non-direct | 89.7M, clean null |
+| 06-06 | Mono + trans + running key (efrac54 joint) | underdetermined; go/no-go = no |
+| 06-10 | Route x Quagmire III post-transposition | 25,272 configs, clean null |
+| 06-17 | Quagmire III over columnar | 366 keys, best 7/24 |
+| 08-23 | Released-length Q3 / columnar | impossible for any key at period <= 24 |
+| 08-24 | Columnar + periodic, re-derived | periods 1-24 empty; replaces retracted E-FRAC-26/27/35 |
+| 08-24 | Ragged-rectangle turn | ~29.6M configs, zero survivors at period <= 20 |
+| 09-28 | E-TYPO-MATRIX-01 | 0 promoted; widths 2-13 eliminated, 14-30 partial |
+| 09-28 on | E-KEYDISC-01 (algebraic key discovery) | phases 1-3 complete, 0 survivors; phase 4 pending |
+| 10-03 | E-KTR-01 (key read through transposition) | 0 promoted; closed at p1-20 for natural w2-10,12, reverse w2-16,20, routes, K3 rotations |
+| 10-04 | E-W31RK-01, E-PADGRILLE-01 | negative; pad-removal overlay max 7/24 |
+| 10-04 | K1-style key-slip overwrites on K4 | null level |
+| 10-07 | DOT-STANDING standing campaigns | 46 nulls published; 23 have one-command reproductions under `reproductions/dot_standing/`, 23 pending |
+
+**[NOT IN REPO]** Clean-room any-alphabet closures (2026-09-29, CP-SAT over all
+26! alphabets, co-linear): Quagmire I-IV periodic closed at most small periods
+(Q4 open at 8, 13, 16, 19, 20, 23, 24, 26), progressive key closed at p1-7, 9,
+14, 19, 21, CT-autokey closed for lags 1-29, generalized Gromark with
+keyword-built alphabets 0 hits. Free-alphabet PT-autokey and periodic Q4
+annealing failed their positive controls at n=97: inconclusive, not
+eliminations. These need to be re-derived into committed scripts before use.
+
+### Anomalies assessed since May
+
+- **Residual signal hunt** (2026-05-29): no unexploited signal found.
+- **Width-7 doubles / lag-7 / E0d** (2026-10-07): cite family-wise figures
+  (joint 2.0e-4; E0d 5.0e-3 to 0.031), not the fixed-cell ones. Exploratory.
+- **Width-21 anomaly** is letter-blind; the W-as-separator reading is dead
+  (2026-09-04). W-as-anchor was eliminated across 11 families (2026-04-29).
+- **QQQXXX / ERLINB** is a look-elsewhere coincidence, about 17% (2026-08-27).
+- **K2 coordinate 110-letter length argument** is circular (2026-10-06).
+- **"AHIDDENS" skip-walk** (forum claim, checked 2026-11-30): using the K2
+  coordinates as skip counts from the DESPARATLY anchor does spell AHIDDENS,
+  but the same rule from the K1 and K2 misspelling anchors gives gibberish,
+  and 0.46% of random walks give a 6-letter word. Treated as forking paths.
+  The proposed single-letter insertion cannot make the five K4 W's symmetric
+  (gaps 16, 12, 10, 16). **[NOT IN REPO]**
+
+### Open surface
+
+- E-KEYDISC-01 phase 4 (planted-recovery test owed first).
+- Natural-order transposition widths 13-20 under the keyword models.
+- The pre-transposition subspace reopened by the Bean frame retraction.
+- A random-letter key of length D to 18 on columnar / K3 routes: cheap, exact,
+  low prior; not pre-registered or run; awaiting Colin.
+- AUDIT-6 evidence import.
+- Public reproductions for the remaining 23 DOT-STANDING campaigns.
+
+### Operations
+
+- Site and API moved to AWS / CloudFront on 2026-08-24; read
+  `docs/aws_migration.md` before `docs/operations.md`.
+- Tests: 3,131 collected under `tests/` on 2026-11-30 (count only, not a run).
+- Parallel work is capped at 22 workers (2026-10-04).
+
+## Prior State (2026-05-16 snapshot; superseded wherever section 1 disagrees)
 
 - [Yield-feedback Phase 1 landed 2026-05-16](docs/specs/2026-05-16-yield-feedback-design.md) -- New `kryptosbot/family_yield.py` shared policy; `CriticDecision.REJECT_EMPIRICALLY_DEAD` with structural-novelty bypass; controller-owned `_write_cycle_escape_summary` chokepoint with streak counter on `ControllerState`. Closes the memory-to-prompt feedback loop on the 70% noise-floor allocation pattern identified in the 2026-05-16 maturity audit. Phase 2 (cipher-discovery KB injection) and Phase 3 (few-shot library) designed for, not built.
 - [Yield-feedback Phase 2 landed 2026-05-16](docs/specs/2026-05-16-yield-feedback-phase2-design.md) -- Crib-paste detector inside `_verify_against_kernel` (fail-closed) + cipher-discovery KB injection per `REJECT_EMPIRICALLY_DEAD` (fail-open via per-cycle cache). Next-cycle theorist render is conditional on `escape_status` with hard caps (8/3 full block, 3 advisory partial, 0 otherwise). Pre-registered crib-paste threshold `verified_crib == 24 AND non_crib_ngram_per_char <= -6.2` versioned `crib_paste_artifact:v1`. Phase 3 (curated few-shot library) remains deferred.
 
-## Prior State (2026-05-02)
+## Prior State (2026-05-02 snapshot; the "624 valid keystreams under any additive variant" line below is an AZ-only fact, see section 1)
 
 - **Codex hardening round 2 + Stage A campaign + audit infrastructure
   landed (commit `ffaf5a0`, 2026-05-02).** Tests: 3924 green (1862 core +
@@ -137,8 +280,15 @@ See `docs/methodological_audits.md` for full text. Summary:
   (now `live`, narrower scope).
 - **AUDIT-2** — CLOSED 2026-04-09. Downstream palette citations banner-
   demoted or tagged retired; session briefing tightened.
-- **AUDIT-3** — OPEN (`documentation only`). `BREAKTHROUGH` label
-  semantics. Minimal fix pending.
+- **AUDIT-3** — CLOSED 2026-04-17. `BREAKTHROUGH` / `bean_ok` label
+  semantics.
+- **AUDIT-4** — CLOSED 2026-04-22. Matched-family alert gate unreachable
+  under R2-4 calibration.
+- **AUDIT-5** — CLOSED 2026-06-07. `post_transposition` Bean computed in the
+  wrong keystream frame; bug fixed and contamination audited.
+- **AUDIT-6** — **OPEN** (docs corrected 2026-09-29; evidence import
+  pending). Invented K1-K3 texts in scripts, mislabelled K3 method,
+  unsupported Gromark and Quagmire IV claims.
 
 ---
 
@@ -214,6 +364,15 @@ in `docs/claims_registry.json` and a new audit close.
   failing `stateful_attack_requirements.md` conditions 4 and 8).
 - E-FRAC-54 quadgram-based search engineering (killed 2026-04-09; see
   `C-EFRAC54-01`).
+- E-FRAC-26/27/35 and the `BEAN_SURVIVING` period set (retracted 2026-08-24,
+  Bean frame error). Use the 2026-08-24 re-derived columnar + periodic result.
+- Any Bean-gated elimination across a crib-moving layer, or on a KA /
+  keyword-mixed model using the frozen sets.
+- `CONSENSUS_NULL_POSITIONS` (retracted; lives in `kryptos.kernel.retired`).
+- W-as-anchor and W-as-separator readings of the five K4 W's.
+- Period-7 campaigns on carved positions (impossible for any alphabets).
+- Single dictionary keyword as the key under co-linearity (impossible).
+- Re-runs of the closed campaigns in the section 1 table without a new model.
 
 ---
 
@@ -233,6 +392,14 @@ in `docs/claims_registry.json` and a new audit close.
   are precisely scoped to running-key source choice within the analyzed
   cipher class (see AUDIT-1, closed) — they do **not** cover composed
   ciphers with an outer layer preceding the analyzed step.
+- Re-derive Bean constraints per frame and per alphabet; never apply the
+  frozen sets outside the direct AZ frame.
+- A matched null must replicate the search that produced the candidate.
+- Pre-register scoring thresholds before a campaign, split into primary and
+  secondary tiers.
+- A Bean pass alone never promotes a candidate; it is a ranking input.
+- Prior closures are unverified until you confirm the same object was tested.
+- Rebuild both null caches after the final commit of a session.
 
 ---
 
@@ -275,9 +442,4 @@ in `docs/claims_registry.json` and a new audit close.
   `width21_bigram_73char.md`, `bruteforce_7remaining.md`,
   `keystream_ap_investigation.md`
 
-Last updated: 2026-05-02 (Codex hardening round 2 + CT-perturbation
-Stage A campaign + audit infrastructure landed in commit `ffaf5a0`;
-3924 tests green; Codex Master Mathematical Audit verdict PARTIALLY
-TRUSTWORTHY; null calibration unified at kernel `acfe266`; alert
-path provenance hardened end-to-end; Stehle Δ5 + KRYPTOS-proximity
-promoted to PROJECT_REVERIFIED; explicit DSL gap = `key_tape`).
+Last updated: 2026-11-30 (section 1 rewritten from dated session notes, not re-run; audits, do-not-revive list and discipline rules extended; sections marked Prior State are the 2026-05 snapshots, kept for history).
