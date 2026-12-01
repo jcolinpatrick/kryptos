@@ -142,9 +142,10 @@ that embedded invented K1-K3 texts. See
 `docs/audits/sculpture_running_key_verified_2026_11_30.md`.
 
 **AUDIT-6 closed 2026-11-30.** All three evidence imports are done (`e_crib_73`,
-`74`, `75`); the 113 invented K1-K3 literals in 57 legacy scripts are
+`74`, `75`); the invented K1-K3 literals in legacy scripts (117 in 59 on a
+clean checkout, corrected 2026-12-01; 119 in 60 on `main`) are
 allowlisted one by one with reasons, and the guard now exits 0 while still
-failing on any new one; 55 exhaustion-log entries carry a note withdrawing
+failing on any new one; 57 exhaustion-log entries carry a note withdrawing
 results computed from invented text. No exhaustion status was changed: three
 `exhausted` scripts lean on invented text and are flagged for an operator
 decision (`e_audit_07_k3_running_key`, `blitz_grille_mask`,

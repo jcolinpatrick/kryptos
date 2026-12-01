@@ -340,6 +340,12 @@ remaining divergent literal is explicitly allowlisted with a reason.
    - `scripts/audit/kryptos_text_integrity_allowlist.json` lists all 113 literals, one entry each, keyed on file, reference text, offset, correct-prefix length and literal length, each with its reason. The scripts are left unedited on purpose: their recorded output was produced with the text as it stands.
    - `scripts/audit/audit_kryptos_text_integrity.py` reads the allowlist, reports those literals as allowlisted, and still exits 1 on any divergent literal that is not listed. Checked on 2026-11-30 by adding a probe file with a new invented K1 text (exit 1) and removing it (exit 0). `--no-allowlist` shows the full 113.
 
+**Correction 2026-12-01 (clean-checkout check).** The 2026-11-30 guard run was made in a working tree that carries uncommitted 2026-08-24 corrections to two scripts, so it did not see their committed text. On a clean checkout the guard exited 1. Fixed as follows:
+
+- `scripts/campaigns/e_marathon_01_final_assault.py` (3 literals) and `scripts/encoding/e_audit_08_delimiter_x_extraction.py` (1 literal) are added to the allowlist, and both log entries carry a `text_integrity_note`. Counts for the committed tree: 117 literals in 59 scripts, 57 of them logged. `e_audit_08_delimiter_x_extraction` is marked `exhausted`, so twelve of the 59 are.
+- On `main` only, `scripts/running_key/e_chart_01_running_key.py` is still its older version with 2 more literals (the development branch replaced that file). `main` therefore carries 119 entries in 60 scripts.
+- The guard was re-run on a clean checkout of each branch after the fix: exit 0, no divergent literal. Where the item list above says 113, 57, 55 or eleven, read these figures.
+
 **Residue (not blocking, stated so it is not lost):**
 
 - No status in `exhaustion_log.json` was changed. Eleven of the 57 scripts are marked `exhausted`; their notes say the status covers only the parts that did not use the embedded text. Three lean on it most: `e_audit_07_k3_running_key` (its whole purpose; conclusion now carried by `e_crib_75` for the direct frame only), `blitz_grille_mask` and `blitz_tableau_structural` (their K3 plaintext copy is right for only the first 25 letters). Whether to downgrade those three to `active` is a research call left to the operator.

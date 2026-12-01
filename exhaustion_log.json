@@ -903,7 +903,8 @@
     "classification": "noise",
     "description": "E-AUDIT-08: X-Delimiter Extraction Experiment",
     "family": "encoding",
-    "status": "exhausted"
+    "status": "exhausted",
+    "text_integrity_note": "AUDIT-6, 2026-12-01: the committed copy of this script embeds invented K1-K3 text: K2PT (correct for 26 of 67 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75. The 'exhausted' status applies only to the parts of this script that did not use the embedded text."
   },
   "e_autokey_bidir_extended": {
     "description": "Extended autokey bidirectional analysis: seed lengths 1-96, with detailed",
@@ -3090,7 +3091,8 @@
   "e_marathon_01_final_assault": {
     "description": "E-MARATHON-01 \u2014 24-Hour Final Assault on K4.",
     "family": "campaigns",
-    "status": "exhausted"
+    "status": "exhausted",
+    "text_integrity_note": "AUDIT-6, 2026-12-01: the committed copy of this script embeds invented K1-K3 text: K1PT (correct for 50 of 63 letters), K2PT (correct for 26 of 67 letters), K3PT (correct for 34 of 56 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75. The 'exhausted' status applies only to the parts of this script that did not use the embedded text."
   },
   "e_mask_ic_hillclimb": {
     "description": "e_mask_ic_hillclimb.py \u2014 E-MASK-IC-HILLCLIMB: Method-agnostic null mask scoring pipeline for K4.",

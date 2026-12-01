@@ -1,5 +1,5 @@
 {
- "_about": "Allowlist for scripts/audit/audit_kryptos_text_integrity.py. Each entry is one embedded K1-K3 literal that diverges from the verified text and is deliberately left in place. An entry matches on file, reference text, offset into that text, length of the correct prefix and literal length, so it survives line renumbering but not a change to the literal. Do not add an entry for a new script: fix the text or import it from kryptosbot/panel_cribs.py.",
+ "_about": "Allowlist for scripts/audit/audit_kryptos_text_integrity.py. Each entry is one embedded K1-K3 literal that diverges from the verified text and is deliberately left in place. An entry matches on file, reference text, offset into that text, length of the correct prefix and literal length, so it survives line renumbering but not a change to the literal. Do not add an entry for a new script: fix the text or import it from kryptosbot/panel_cribs.py. Entries marked 'Added 2026-12-01' cover the committed copies of scripts whose corrected versions may exist only as uncommitted edits in one working tree; there the guard reports them as no longer matching. Keep them until the corrected scripts are committed.",
  "added": "2026-11-30",
  "audit": "AUDIT-6",
  "entries": [
@@ -308,6 +308,30 @@
    "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 34 of its 56 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
   },
   {
+   "file": "scripts/campaigns/e_marathon_01_final_assault.py",
+   "reference": "K1PT",
+   "ref_offset": 0,
+   "matched_prefix": 50,
+   "length": 63,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 50 of its 63 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6). Added 2026-12-01: found on a clean checkout, see the AUDIT-6 correction."
+  },
+  {
+   "file": "scripts/campaigns/e_marathon_01_final_assault.py",
+   "reference": "K2PT",
+   "ref_offset": 207,
+   "matched_prefix": 26,
+   "length": 67,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 26 of its 67 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6). Added 2026-12-01: found on a clean checkout, see the AUDIT-6 correction."
+  },
+  {
+   "file": "scripts/campaigns/e_marathon_01_final_assault.py",
+   "reference": "K3PT",
+   "ref_offset": 0,
+   "matched_prefix": 34,
+   "length": 56,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 34 of its 56 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6). Added 2026-12-01: found on a clean checkout, see the AUDIT-6 correction."
+  },
+  {
    "file": "scripts/campaigns/e_s_154_progressive_bridge.py",
    "reference": "K1PT",
    "ref_offset": 0,
@@ -474,6 +498,14 @@
    "matched_prefix": 43,
    "length": 60,
    "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 43 of its 60 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
+  },
+  {
+   "file": "scripts/encoding/e_audit_08_delimiter_x_extraction.py",
+   "reference": "K2PT",
+   "ref_offset": 207,
+   "matched_prefix": 26,
+   "length": 67,
+   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K2PT is correct for 26 of its 67 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6). Added 2026-12-01: found on a clean checkout, see the AUDIT-6 correction."
   },
   {
    "file": "scripts/encoding/e_misspelling_ct_letters.py",

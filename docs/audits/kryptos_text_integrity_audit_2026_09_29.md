@@ -135,3 +135,7 @@ Status of the 57 affected scripts in exhaustion_log.json: active 44, exhausted 1
 - The 113 divergent literals are unchanged and are now listed one by one in `scripts/audit/kryptos_text_integrity_allowlist.json`, each with a reason. The guard reports them as allowlisted and exits 0; it still exits 1 on any divergent literal that is not listed. Use `--no-allowlist` to see all 113.
 - Each of the 55 logged scripts in the table above now has a `text_integrity_note` in `exhaustion_log.json` withdrawing any result computed from its invented text.
 - AUDIT-6 is closed in `docs/methodological_audits.md`, with a residue list.
+
+## Addendum 2026-12-01: clean-checkout correction
+
+The counts above (113 literals, 57 scripts) were measured in a working tree with uncommitted corrections to two scripts. A clean checkout has 4 more literals in `e_marathon_01_final_assault.py` and `e_audit_08_delimiter_x_extraction.py` (117 in 59 scripts), and `main` has 2 more in the older `e_chart_01_running_key.py` (119 in 60). All are now allowlisted with notes in `exhaustion_log.json`; the guard exits 0 on a clean checkout of either branch. See the correction under AUDIT-6 in `docs/methodological_audits.md`.
