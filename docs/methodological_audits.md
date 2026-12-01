@@ -343,7 +343,7 @@ remaining divergent literal is explicitly allowlisted with a reason.
 **Correction 2026-12-01 (clean-checkout check).** The 2026-11-30 guard run was made in a working tree that carries uncommitted 2026-08-24 corrections to two scripts, so it did not see their committed text. On a clean checkout the guard exited 1. Fixed as follows:
 
 - `scripts/campaigns/e_marathon_01_final_assault.py` (3 literals) and `scripts/encoding/e_audit_08_delimiter_x_extraction.py` (1 literal) are added to the allowlist, and both log entries carry a `text_integrity_note`. Counts for the committed tree: 117 literals in 59 scripts, 57 of them logged. `e_audit_08_delimiter_x_extraction` is marked `exhausted`, so twelve of the 59 are.
-- On `main` only, `scripts/running_key/e_chart_01_running_key.py` is still its older version with 2 more literals (the development branch replaced that file). `main` therefore carries 119 entries in 60 scripts.
+- On `main` only, `scripts/running_key/e_chart_01_running_key.py` is still its older version with 2 more literals (the development branch replaced that file). `main` therefore has 119 allowlisted literals in 60 scripts (118 entries, since those two identical copies share one), 58 of them logged. `e_marathon_01_final_assault` is still marked `exhausted` on `main`, so thirteen of the 60 are.
 - The guard was re-run on a clean checkout of each branch after the fix: exit 0, no divergent literal. Where the item list above says 113, 57, 55 or eleven, read these figures.
 
 **Residue (not blocking, stated so it is not lost):**
