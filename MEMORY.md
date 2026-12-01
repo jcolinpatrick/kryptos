@@ -133,9 +133,21 @@ one shared alphabet on both sides, over all 26!. Gromark stays open only with
 two different alphabets outside those pools. See
 `docs/audits/gromark_generalized_exact_2026_11_30.md`.
 
-**[NOT IN REPO]** From the same 2026-09-29 session, still to import: the
-running-key language tests. Free-alphabet annealing runs (Gromark, PT-autokey,
-periodic Quagmire IV) are search-power limited and are not eliminations.
+**Sculpture-intrinsic running keys on verified texts, imported 2026-11-30**
+(`e_crib_75`; identical to the 2026-09-29 session). 31 texts (K1-K3 plaintext
+and ciphertext, cipher panel, tableau, K0 Morse, K2 coordinates) x 832
+tableau conventions x every offset = 35.0M configurations. Best 8/24, at or
+below both nulls (p 0.32 to 1.0). This replaces the evidence from the scripts
+that embedded invented K1-K3 texts. See
+`docs/audits/sculpture_running_key_verified_2026_11_30.md`.
+
+**AUDIT-6:** all three evidence imports are done (`e_crib_73`, `74`, `75`). It
+stays open on the K3-method citations, swapped variant labels in one script,
+and divergent literals the text-integrity guard still reports.
+
+Not imported from that session, by choice: the free-alphabet annealing runs
+(Gromark, PT-autokey, periodic Quagmire IV). They are search-power limited and
+are not eliminations.
 
 ### Anomalies assessed since May
 

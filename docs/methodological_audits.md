@@ -249,8 +249,13 @@ must rely on the dispatcher's `post_transposition` path (or recompute Bean with
 `docs/audits/anyalphabet_cpsat_closures_2026_11_30.md`). The Gromark sweeps over keyed alphabets are imported and reproduced as well
 (`scripts/crib_analysis/e_crib_74_gromark_generalized_exact.py`,
 `docs/audits/gromark_generalized_exact_2026_11_30.md`), and the Gromark rows in
-`docs/elimination_tiers.md` and `docs/invariants.md` now cite them. Still to import: the
-running-key re-derivation on verified texts.
+`docs/elimination_tiers.md` and `docs/invariants.md` now cite them. The running-key re-derivation on verified
+texts is imported and reproduced too (`scripts/crib_analysis/e_crib_75_sculpture_running_key_verified.py`,
+`docs/audits/sculpture_running_key_verified_2026_11_30.md`), and the running-key rows cite it.
+**All three evidence imports are now done.** Still open before this audit can close: the
+K3-method citations (E-TABLEAU-20, RQ-8), the swapped variant labels in
+`f_columnar_periodic_rederived_v1.py`, and the text-integrity guard, which still reports
+divergent literals in the legacy scripts (each must be fixed or allowlisted with a reason).
 **Raised:** 2026-09-29 (clean-room "do not trust prior work" session).
 **Dossier:** `docs/audits/kryptos_text_integrity_audit_2026_09_29.md`.
 

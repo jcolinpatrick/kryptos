@@ -1529,6 +1529,17 @@
     "notes": "Imported 2026-11-30 from the uncommitted 2026-09-29 clean-room session; the sweep matches it rule by rule (filter counts, feasible counts and primer lists). Reproduces Bean 2021 (1040 / 39 for base 10, primer 5). The free-shift arm of the shared phase is an extension added on import. The annealing stage was not imported. Co-linear scope only.",
     "status": "exhausted"
   },
+  "e_crib_75_sculpture_running_key_verified": {
+    "best_score": "8/24; null maxima 7-11 (shuffled text) and 6-10 (shuffled CT); p 0.32 to 1.0",
+    "description": "Running keys from the sculpture's own texts on verified transcriptions: K1-K3 plaintext and ciphertext, cipher panel, Antipodes order, tableau, K0 Morse, K2 coordinates; direct frame.",
+    "family": "crib_analysis",
+    "has_attack": false,
+    "has_header": true,
+    "keyspace": "31 texts x strip/consume x fwd/rev x all cyclic offsets x 832 conventions = 34,970,624 configurations (1,008,768 primary)",
+    "last_run": "2026-11-30; summary in docs/audits/sculpture_running_key_verified_2026_11_30.json",
+    "notes": "Imported 2026-11-30 from the uncommitted 2026-09-29 clean-room session; maxima, histograms, null distributions and p-values are identical. Replaces the evidence from scripts that embedded invented K1-K3 texts. Secondary distinct-configuration tail counts are exploratory and uncorrected. Co-linear scope only.",
+    "status": "exhausted"
+  },
   "e_crib_only_keyword_sweep": {
     "description": "e_crib_only_keyword_sweep.py",
     "family": "team",
