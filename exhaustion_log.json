@@ -1226,7 +1226,8 @@
   "e_chart_01_running_key": {
     "description": "E-CHART-01: K1+K2+K3 plaintext as running key through KA tableau for K4.",
     "family": "running_key",
-    "status": "active"
+    "status": "active",
+    "text_integrity_note": "AUDIT-6, 2026-12-01: the committed copy of this script embeds invented K1-K3 text: K1PT (correct for 50 of 63 letters). Any result it computed from that text is withdrawn as evidence about the real text. The verified direct-frame running-key test is e_crib_75."
   },
   "e_chart_02_autokey": {
     "description": "E-CHART-02: Autokey Cipher Variants Through KA Tableau",
