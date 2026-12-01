@@ -246,8 +246,11 @@ must rely on the dispatcher's `post_transposition` path (or recompute Bean with
 **Status:** OPEN (docs corrected 2026-09-29; evidence import pending).
 **Progress 2026-11-30:** the Quagmire IV any-alphabet periods are imported and reproduced
 (`scripts/crib_analysis/e_crib_73_anyalphabet_cpsat_closures.py`,
-`docs/audits/anyalphabet_cpsat_closures_2026_11_30.md`). Still to import: the running-key
-re-derivation on verified texts and the Gromark sweeps over keyed alphabets.
+`docs/audits/anyalphabet_cpsat_closures_2026_11_30.md`). The Gromark sweeps over keyed alphabets are imported and reproduced as well
+(`scripts/crib_analysis/e_crib_74_gromark_generalized_exact.py`,
+`docs/audits/gromark_generalized_exact_2026_11_30.md`), and the Gromark rows in
+`docs/elimination_tiers.md` and `docs/invariants.md` now cite them. Still to import: the
+running-key re-derivation on verified texts.
 **Raised:** 2026-09-29 (clean-room "do not trust prior work" session).
 **Dossier:** `docs/audits/kryptos_text_integrity_audit_2026_09_29.md`.
 

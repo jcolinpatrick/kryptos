@@ -124,10 +124,18 @@ progressive key at p 1-7, 9, 14, 19, 21; CT-autokey at every lag 1-29; 45 of
 cells are feasible, not supported. See
 `docs/audits/anyalphabet_cpsat_closures_2026_11_30.md`.
 
-**[NOT IN REPO]** From the same 2026-09-29 session, still to import:
-generalized Gromark with keyword-built alphabets (0 hits) and the running-key
-language tests. Free-alphabet PT-autokey and periodic Quagmire IV annealing
-failed their positive controls at n=97: inconclusive, not eliminations.
+**Generalized Gromark, imported 2026-11-30** (`e_crib_74`; matches the
+2026-09-29 session rule by rule and reproduces Bean 2021's 1,040 / 39). Over
+729 recurrence rules and 36.2M primers, 9,884 primers fit some pair of free
+alphabets. None fits a keyword-built pair with one side from the thematic pool
+(which holds AZ and KA) and the other from 1.55M keyword alphabets. None fits
+one shared alphabet on both sides, over all 26!. Gromark stays open only with
+two different alphabets outside those pools. See
+`docs/audits/gromark_generalized_exact_2026_11_30.md`.
+
+**[NOT IN REPO]** From the same 2026-09-29 session, still to import: the
+running-key language tests. Free-alphabet annealing runs (Gromark, PT-autokey,
+periodic Quagmire IV) are search-power limited and are not eliminations.
 
 ### Anomalies assessed since May
 

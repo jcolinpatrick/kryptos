@@ -1518,6 +1518,17 @@
     "notes": "Imported 2026-11-30 from the uncommitted 2026-09-29 clean-room session; reproduces that session's closed/open sets exactly. Co-linear scope only. Open cells are feasible, which is not evidence for them. Self-test: 16 planted positives feasible, 4 derived negatives infeasible.",
     "status": "exhausted"
   },
+  "e_crib_74_gromark_generalized_exact": {
+    "best_score": "n/a (exact); 9,884 of 36,203,781 primers feasible for some free alphabet pair; 0 keyword-alphabet fits; 0 shared-alphabet fits",
+    "description": "Generalized Gromark, direct frame: 729 lagged-recurrence rules (base 3-26, primer 2-8); free-alphabet feasibility, keyword-alphabet exact lookup, one-shared-alphabet feasibility.",
+    "family": "crib_analysis",
+    "has_attack": false,
+    "has_header": true,
+    "keyspace": "36,203,781 primers x {all 26! alphabet pairs; 19,926 thematic x 1,547,991 keyword alphabets both orders; all 26! shared alphabets}",
+    "last_run": "2026-11-30; summary in docs/audits/gromark_generalized_exact_2026_11_30.json",
+    "notes": "Imported 2026-11-30 from the uncommitted 2026-09-29 clean-room session; the sweep matches it rule by rule (filter counts, feasible counts and primer lists). Reproduces Bean 2021 (1040 / 39 for base 10, primer 5). The free-shift arm of the shared phase is an extension added on import. The annealing stage was not imported. Co-linear scope only.",
+    "status": "exhausted"
+  },
   "e_crib_only_keyword_sweep": {
     "description": "e_crib_only_keyword_sweep.py",
     "family": "team",

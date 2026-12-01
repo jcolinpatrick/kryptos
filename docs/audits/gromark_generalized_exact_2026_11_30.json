@@ -1,0 +1,37 @@
+{
+ "sweep": {
+  "rules": 729,
+  "primers": 36203781,
+  "pass_filter": 308602,
+  "feasible": 9884,
+  "unknown": 0,
+  "classic_b10_n5_j1": {
+   "pass_filter": 1040,
+   "feasible": 39
+  }
+ },
+ "lookup": {
+  "keys": 9884,
+  "full_alphabets": 1547991,
+  "thematic_alphabets": 19926,
+  "join_hits": 0,
+  "same_hits": 0
+ },
+ "shared": {
+  "vfree/beau": {
+   "INFEASIBLE": 9884
+  },
+  "vfree/minus": {
+   "INFEASIBLE": 9884
+  },
+  "v0/vig": {
+   "INFEASIBLE": 9884
+  },
+  "v0/beau": {
+   "INFEASIBLE": 9884
+  },
+  "vfree/vig": {
+   "INFEASIBLE": 9884
+  }
+ }
+}
