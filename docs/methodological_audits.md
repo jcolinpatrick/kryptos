@@ -244,6 +244,10 @@ must rely on the dispatcher's `post_transposition` path (or recompute Bean with
 ## AUDIT-6 — Invented K1-K3 texts in scripts; mislabelled K3 method; unsupported Gromark and Quagmire IV claims
 
 **Status:** OPEN (docs corrected 2026-09-29; evidence import pending).
+**Progress 2026-11-30:** the Quagmire IV any-alphabet periods are imported and reproduced
+(`scripts/crib_analysis/e_crib_73_anyalphabet_cpsat_closures.py`,
+`docs/audits/anyalphabet_cpsat_closures_2026_11_30.md`). Still to import: the running-key
+re-derivation on verified texts and the Gromark sweeps over keyed alphabets.
 **Raised:** 2026-09-29 (clean-room "do not trust prior work" session).
 **Dossier:** `docs/audits/kryptos_text_integrity_audit_2026_09_29.md`.
 

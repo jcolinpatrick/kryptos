@@ -114,13 +114,20 @@ citeable as [INTERNAL RESULT].
 | 10-04 | K1-style key-slip overwrites on K4 | null level |
 | 10-07 | DOT-STANDING standing campaigns | 46 nulls published; 23 have one-command reproductions under `reproductions/dot_standing/`, 23 pending |
 
-**[NOT IN REPO]** Clean-room any-alphabet closures (2026-09-29, CP-SAT over all
-26! alphabets, co-linear): Quagmire I-IV periodic closed at most small periods
-(Q4 open at 8, 13, 16, 19, 20, 23, 24, 26), progressive key closed at p1-7, 9,
-14, 19, 21, CT-autokey closed for lags 1-29, generalized Gromark with
-keyword-built alphabets 0 hits. Free-alphabet PT-autokey and periodic Q4
-annealing failed their positive controls at n=97: inconclusive, not
-eliminations. These need to be re-derived into committed scripts before use.
+**Any-alphabet closures, imported 2026-11-30** (`e_crib_73`, CP-SAT over all
+26! alphabets, co-linear; reproduces the 2026-09-29 session exactly; 4,335
+cells, 0 timeouts). Closed for every variant: Quagmire I except p 13, 16, 19,
+23, 24, 26; Quagmire II except p 16, 19, 20, 23, 24, 26; Quagmire III except
+Beaufort p 23 and 26; Quagmire IV except p 8, 13, 16, 19, 20, 23, 24, 26;
+progressive key at p 1-7, 9, 14, 19, 21; CT-autokey at every lag 1-29; 45 of
+91 two-key sums; every AZ/KA double tableau with both periods <= 12. Open
+cells are feasible, not supported. See
+`docs/audits/anyalphabet_cpsat_closures_2026_11_30.md`.
+
+**[NOT IN REPO]** From the same 2026-09-29 session, still to import:
+generalized Gromark with keyword-built alphabets (0 hits) and the running-key
+language tests. Free-alphabet PT-autokey and periodic Quagmire IV annealing
+failed their positive controls at n=97: inconclusive, not eliminations.
 
 ### Anomalies assessed since May
 

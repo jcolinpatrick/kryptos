@@ -1507,6 +1507,17 @@
     "family": "crib_analysis",
     "status": "exhausted"
   },
+  "e_crib_73_anyalphabet_cpsat_closures": {
+    "best_score": "n/a (feasibility); 3,984 of 4,335 cells infeasible, 351 feasible, 0 timeouts",
+    "description": "Exact any-alphabet CP-SAT closures, direct frame: Quagmire I-IV periodic (p1-26), progressive key (p1-26), CT-autokey (lags 1-60), sum of two periodic keys (p1<p2<=15), AZ/KA double tableau (both periods <=12).",
+    "family": "crib_analysis",
+    "has_attack": false,
+    "has_header": true,
+    "keyspace": "per cell: all 26! mixed alphabets (26!^2 for Quagmire IV) x all keys, decided exactly by CP-SAT",
+    "last_run": "2026-11-30; summary in docs/audits/anyalphabet_cpsat_closures_2026_11_30.json",
+    "notes": "Imported 2026-11-30 from the uncommitted 2026-09-29 clean-room session; reproduces that session's closed/open sets exactly. Co-linear scope only. Open cells are feasible, which is not evidence for them. Self-test: 16 planted positives feasible, 4 derived negatives infeasible.",
+    "status": "exhausted"
+  },
   "e_crib_only_keyword_sweep": {
     "description": "e_crib_only_keyword_sweep.py",
     "family": "team",

@@ -6,7 +6,7 @@ the counting argument below is WRONG. It counts unknowns but ignores that both
 alphabets must be permutations. Counterexample: at period 1, Quagmire IV is a
 single monoalphabetic substitution, and the released cribs contradict it (CT Q
 at positions 25 and 26 would have to decrypt to both N and O). So Q4 is NOT
-"consistent at every period". A 2026-09-29 CP-SAT run (not yet imported) found
+"consistent at every period". The CP-SAT sweep in e_crib_73 (imported 2026-11-30) finds
 Q4 contradicted over all alphabet pairs at periods 1-7, 9-12, 14, 15, 17, 18,
 21, 22 and 25.
 
