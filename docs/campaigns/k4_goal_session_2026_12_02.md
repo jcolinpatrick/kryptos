@@ -39,6 +39,20 @@ unknown letters: "both structural" disfavoured (K4 near the 1st percentile of En
 structural" compatible (power 0.5). In the formula search (section 3) the real cribs are ordinary once the null keeps
 parity and unit slope (p = 0.62 and 0.99), so there is no further hidden regularity of that kind.
 
+K1-K3 control (`q15_k123_parity_control.py`, 2026-12-03): K4's crib template slid over the verified K2 and K3 texts
+(K1 is too short). Expected passes = sum of 2^-checks; null = ciphertext shuffled 1,000 times.
+
+| section | placements | primal | dual | both |
+|---|---|---|---|---|
+| K2 AZ (Quagmire III on KA) | 296 | 0 (exp 0.26) | 0 (exp 1.28) | 0 (exp 0.001) |
+| K2 KA | 296 | 0 | 1 (exp 1.28) | 0 |
+| K3 AZ (transposition only) | 263 | 2 (exp 0.35, P 0.07) | 0 (exp 0.17) | 0 |
+| K3 KA | 263 | 0 | 0 | 0 |
+
+The K1/K2 system does not produce either regularity beyond chance, nor does English against unrelated letters; if K4's
+regularities are structural they come from a different system. Weak control (expected counts below 2): it excludes only
+a large built-in excess.
+
 ## 3. Closed families (co-linear; 0 valid survivors on real K4 in every row)
 
 | family | size | notes |
