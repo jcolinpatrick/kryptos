@@ -6463,6 +6463,17 @@
     "family": "campaigns",
     "status": "active"
   },
+  "k4_goal_session_2026_12_02": {
+    "best_score": "0 valid survivors in every family; dual parity regularity observed (exploratory)",
+    "description": "K4 goal session 2026-12-02/03: exact co-linear key-difference filter (any alphabet) over grid-linear, periodic+slope, 1.33e9 position formulas, feature spans, hand number streams (incl. OEIS), clock read-outs, tableau geometry, text running keys through secret charts, long repeating keys solved and read, keyword alphabet x running key, Quagmire IV over all keyword-alphabet pairs.",
+    "family": "crib_analysis",
+    "has_attack": false,
+    "has_header": false,
+    "keyspace": "see docs/campaigns/k4_goal_session_2026_12_02.md section 3 (per-row sizes)",
+    "last_run": "2026-12-03 (analysis_runs/k4_goal_20261202/; scripts/campaigns/k4_goal_20261202/)",
+    "notes": "Not preregistered; planted controls and matched nulls on every exact test. Untestable from cribs: two unrelated secret alphabets, unknown book under a secret alphabet, repeating keys >= 24. Eight specified tests unbuilt (doc section 6). Also: full read of the online Smithsonian Sanborn papers, no K4 working online (doc section 4).",
+    "status": "exhausted"
+  },
   "k4_novel_attacks": {
     "description": "Novel K4 attack vectors:",
     "family": "campaigns",
