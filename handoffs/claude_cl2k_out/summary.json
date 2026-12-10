@@ -1,0 +1,7672 @@
+{
+ "meta": {
+  "code_sha256": "3be9d8e941c182e822d6c60ca19e5290fc139502ffeb0ecf6282d19ed84fce69",
+  "calibration_sha256": "d5e9f88e6a1aa7b11e351d4bf6ba6894ba485e17fdc7730a0f7ace8c3671cc13",
+  "dictionary_sha256": "281af278ca1d71f3ce9500426b26c19d152a14852ad17649c540f0df26e6872e",
+  "prereg_hash": "2d84125e041fd192eb26bb8d67636b038a819f2b0d58f9420a6abcae22e06820"
+ },
+ "env": {
+  "python": "3.12.3",
+  "numpy": "2.4.3",
+  "numba": "0.65.0",
+  "cpu_flags_subset": "sse4_2 popcnt avx avx2 bmi2 avx512f avx512bw",
+  "usable_cpus": 28,
+  "workers": 22,
+  "affinity": "none",
+  "native_threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "NUMBA_NUM_THREADS": "1"
+  }
+ },
+ "wall_s": 756.1,
+ "universe": {
+  "words": 1018674,
+  "word_rotations": 9912455,
+  "signed_keys": 39649820,
+  "two_keyword_configs_per_cell": 20437407453868860,
+  "one_keyword_configs_per_cell": 1030895320
+ },
+ "cells_done": 44,
+ "cells_expected": 44,
+ "z_threshold": -4.969936957446809,
+ "k4": {
+  "two_keyword_solutions": 336,
+  "one_keyword_solutions": 0,
+  "one_to_one": 4,
+  "promoted": 0
+ },
+ "null": {
+  "two_keyword_solutions": 2943,
+  "one_keyword_solutions": 0,
+  "one_to_one": 28,
+  "promoted": 0
+ },
+ "probe_cpu_s": 14646.0,
+ "rows": [
+  {
+   "frame": "M",
+   "numbering": "AZ",
+   "world": "K4",
+   "equations": 11,
+   "two_keyword_solutions": 3,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 359.1
+  },
+  {
+   "frame": "M",
+   "numbering": "KA",
+   "world": "K4",
+   "equations": 11,
+   "two_keyword_solutions": 1,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 317.9
+  },
+  {
+   "frame": "M",
+   "numbering": "N01",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 1,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 341.9
+  },
+  {
+   "frame": "M",
+   "numbering": "N02",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 8,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 351.7
+  },
+  {
+   "frame": "M",
+   "numbering": "N03",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 2,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 361.1
+  },
+  {
+   "frame": "M",
+   "numbering": "N04",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 10,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 352.2
+  },
+  {
+   "frame": "M",
+   "numbering": "N05",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 3,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 359.2
+  },
+  {
+   "frame": "M",
+   "numbering": "N06",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 10,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 350.9
+  },
+  {
+   "frame": "M",
+   "numbering": "N07",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 7,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 345.8
+  },
+  {
+   "frame": "M",
+   "numbering": "N08",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 5,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 353.8
+  },
+  {
+   "frame": "M",
+   "numbering": "N09",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 4,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 349.7
+  },
+  {
+   "frame": "M",
+   "numbering": "N10",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 7,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 347.0
+  },
+  {
+   "frame": "M",
+   "numbering": "N11",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 0,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 362.2
+  },
+  {
+   "frame": "M",
+   "numbering": "N12",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 7,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 356.3
+  },
+  {
+   "frame": "M",
+   "numbering": "N13",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 5,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 339.2
+  },
+  {
+   "frame": "M",
+   "numbering": "N14",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 1,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 347.2
+  },
+  {
+   "frame": "M",
+   "numbering": "N15",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 2,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 339.9
+  },
+  {
+   "frame": "M",
+   "numbering": "N16",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 2,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 343.1
+  },
+  {
+   "frame": "M",
+   "numbering": "N17",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 3,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 339.5
+  },
+  {
+   "frame": "M",
+   "numbering": "N18",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 6,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 337.3
+  },
+  {
+   "frame": "M",
+   "numbering": "N19",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 8,
+   "one_keyword_solutions": 0,
+   "one_to_one": 1,
+   "promoted": 0,
+   "best_z": -5.630849606382976,
+   "probe_cpu_s": 348.9
+  },
+  {
+   "frame": "M",
+   "numbering": "N20",
+   "world": "null",
+   "equations": 11,
+   "two_keyword_solutions": 6,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 330.4
+  },
+  {
+   "frame": "D",
+   "numbering": "AZ",
+   "world": "K4",
+   "equations": 10,
+   "two_keyword_solutions": 206,
+   "one_keyword_solutions": 0,
+   "one_to_one": 2,
+   "promoted": 0,
+   "best_z": -5.358593893617021,
+   "probe_cpu_s": 332.5
+  },
+  {
+   "frame": "D",
+   "numbering": "KA",
+   "world": "K4",
+   "equations": 10,
+   "two_keyword_solutions": 126,
+   "one_keyword_solutions": 0,
+   "one_to_one": 2,
+   "promoted": 0,
+   "best_z": -5.3990146382978725,
+   "probe_cpu_s": 315.1
+  },
+  {
+   "frame": "D",
+   "numbering": "N01",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 175,
+   "one_keyword_solutions": 0,
+   "one_to_one": 3,
+   "promoted": 0,
+   "best_z": -5.4222494680851065,
+   "probe_cpu_s": 322.7
+  },
+  {
+   "frame": "D",
+   "numbering": "N02",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 99,
+   "one_keyword_solutions": 0,
+   "one_to_one": 1,
+   "promoted": 0,
+   "best_z": -5.463308457446809,
+   "probe_cpu_s": 314.0
+  },
+  {
+   "frame": "D",
+   "numbering": "N03",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 191,
+   "one_keyword_solutions": 0,
+   "one_to_one": 1,
+   "promoted": 0,
+   "best_z": -5.523778191489361,
+   "probe_cpu_s": 325.0
+  },
+  {
+   "frame": "D",
+   "numbering": "N04",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 98,
+   "one_keyword_solutions": 0,
+   "one_to_one": 1,
+   "promoted": 0,
+   "best_z": -5.518960989361702,
+   "probe_cpu_s": 319.9
+  },
+  {
+   "frame": "D",
+   "numbering": "N05",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 113,
+   "one_keyword_solutions": 0,
+   "one_to_one": 3,
+   "promoted": 0,
+   "best_z": -5.46458910638298,
+   "probe_cpu_s": 327.7
+  },
+  {
+   "frame": "D",
+   "numbering": "N06",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 94,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 327.7
+  },
+  {
+   "frame": "D",
+   "numbering": "N07",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 100,
+   "one_keyword_solutions": 0,
+   "one_to_one": 1,
+   "promoted": 0,
+   "best_z": -5.434044872340424,
+   "probe_cpu_s": 325.0
+  },
+  {
+   "frame": "D",
+   "numbering": "N08",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 107,
+   "one_keyword_solutions": 0,
+   "one_to_one": 3,
+   "promoted": 0,
+   "best_z": -5.393756585106381,
+   "probe_cpu_s": 320.5
+  },
+  {
+   "frame": "D",
+   "numbering": "N09",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 107,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 318.6
+  },
+  {
+   "frame": "D",
+   "numbering": "N10",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 137,
+   "one_keyword_solutions": 0,
+   "one_to_one": 2,
+   "promoted": 0,
+   "best_z": -5.585420148936169,
+   "probe_cpu_s": 314.0
+  },
+  {
+   "frame": "D",
+   "numbering": "N11",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 170,
+   "one_keyword_solutions": 0,
+   "one_to_one": 1,
+   "promoted": 0,
+   "best_z": -5.595377212765958,
+   "probe_cpu_s": 316.4
+  },
+  {
+   "frame": "D",
+   "numbering": "N12",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 144,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 314.7
+  },
+  {
+   "frame": "D",
+   "numbering": "N13",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 135,
+   "one_keyword_solutions": 0,
+   "one_to_one": 2,
+   "promoted": 0,
+   "best_z": -5.477319106382979,
+   "probe_cpu_s": 306.0
+  },
+  {
+   "frame": "D",
+   "numbering": "N14",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 112,
+   "one_keyword_solutions": 0,
+   "one_to_one": 2,
+   "promoted": 0,
+   "best_z": -5.4164221276595725,
+   "probe_cpu_s": 313.6
+  },
+  {
+   "frame": "D",
+   "numbering": "N15",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 152,
+   "one_keyword_solutions": 0,
+   "one_to_one": 2,
+   "promoted": 0,
+   "best_z": -5.518580159574468,
+   "probe_cpu_s": 320.7
+  },
+  {
+   "frame": "D",
+   "numbering": "N16",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 128,
+   "one_keyword_solutions": 0,
+   "one_to_one": 1,
+   "promoted": 0,
+   "best_z": -5.594904170212764,
+   "probe_cpu_s": 313.1
+  },
+  {
+   "frame": "D",
+   "numbering": "N17",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 139,
+   "one_keyword_solutions": 0,
+   "one_to_one": 2,
+   "promoted": 0,
+   "best_z": -5.30267724468085,
+   "probe_cpu_s": 306.2
+  },
+  {
+   "frame": "D",
+   "numbering": "N18",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 405,
+   "one_keyword_solutions": 0,
+   "one_to_one": 1,
+   "promoted": 0,
+   "best_z": -5.248954595744682,
+   "probe_cpu_s": 315.3
+  },
+  {
+   "frame": "D",
+   "numbering": "N19",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 124,
+   "one_keyword_solutions": 0,
+   "one_to_one": 1,
+   "promoted": 0,
+   "best_z": -5.418651340425531,
+   "probe_cpu_s": 325.1
+  },
+  {
+   "frame": "D",
+   "numbering": "N20",
+   "world": "null",
+   "equations": 10,
+   "two_keyword_solutions": 116,
+   "one_keyword_solutions": 0,
+   "one_to_one": 0,
+   "promoted": 0,
+   "best_z": null,
+   "probe_cpu_s": 317.9
+  }
+ ],
+ "k4_solutions": [
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "NEUROMYOPATHIC",
+     7
+    ],
+    [
+     "AZ",
+     1,
+     "PLAYMAKER",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "M",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 21,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "RETROMER",
+     7
+    ],
+    [
+     "AZ",
+     1,
+     "SCYTINOPTEROID",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "M",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 23,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "EQUANIMOUSLY",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "DETRACTIVENESS",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "M",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "VACATIONLESS",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "NONEXPANDABLE",
+     10
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "M",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 0,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "MAGNETOSCOPES",
+     1
+    ],
+    [
+     "KA",
+     -1,
+     "TUBIPORE",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 0,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "SWORDOGRAPHY",
+     10
+    ],
+    [
+     "AZ",
+     1,
+     "EXCANDESCENCY",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 0,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "SILKTREE",
+     1
+    ],
+    [
+     "KA",
+     -1,
+     "FINEERING",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 0,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "STEATONEPHROPATHY",
+     6
+    ],
+    [
+     "KA",
+     1,
+     "NIGGLINGLY",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 1,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "CALCURMOLITE",
+     6
+    ],
+    [
+     "KA",
+     -1,
+     "PSEUDONODULES",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 1,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "CALORIMETRY",
+     6
+    ],
+    [
+     "KA",
+     -1,
+     "CYSTOLITHOTOMIES",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 1,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "MANTISFLY",
+     4
+    ],
+    [
+     "AZ",
+     -1,
+     "MESOPLASTS",
+     9
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 1,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "WARFIELDS",
+     8
+    ],
+    [
+     "KA",
+     1,
+     "IMBRICATION",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 1,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "JANOSKIS",
+     4
+    ],
+    [
+     "KA",
+     -1,
+     "MILLINERING",
+     10
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 1,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "REALIZATORS",
+     2
+    ],
+    [
+     "KA",
+     1,
+     "BBOARD",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 1,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "STRANNIK",
+     5
+    ],
+    [
+     "KA",
+     -1,
+     "HEMIDYSERGIA",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 1,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "PLOTINICAL",
+     3
+    ],
+    [
+     "KA",
+     1,
+     "ZARING",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 1,
+   "layers": [
+    [
+     "KA",
+     1,
+     "NEUROCELLULAR",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "ZIGRASITE",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "EQUATED",
+     2
+    ],
+    [
+     "KA",
+     -1,
+     "BELLYLOADS",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "QUATERS",
+     1
+    ],
+    [
+     "KA",
+     -1,
+     "BELLYLOADS",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "SHOELEATHER",
+     3
+    ],
+    [
+     "KA",
+     -1,
+     "ALDERTONS",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "BRAZEAU",
+     5
+    ],
+    [
+     "KA",
+     -1,
+     "BELLYLOADS",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "LAVIES",
+     0
+    ],
+    [
+     "KA",
+     1,
+     "INTERPROPORTIONAL",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "ORTHOSTERICALLY",
+     2
+    ],
+    [
+     "KA",
+     1,
+     "METHANATED",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "POIKILIE",
+     3
+    ],
+    [
+     "KA",
+     1,
+     "DOUBLECHECKED",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "TOKELAU",
+     2
+    ],
+    [
+     "KA",
+     -1,
+     "BELLYLOADS",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "BELLYLOADS",
+     4
+    ],
+    [
+     "KA",
+     -1,
+     "FORSAYS",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "BELLYLOADS",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "BULEMIC",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "BELLYLOADS",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "MULEMAN",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "BELLYLOADS",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "MULEMEN",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "INFRALOW",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "PYROPHOTOMETER",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "ASTHENOSPHERIC",
+     1
+    ],
+    [
+     "AZ",
+     1,
+     "ISOEUGENOL",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "MOSLEMIST",
+     7
+    ],
+    [
+     "AZ",
+     1,
+     "DISMARSHALL",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "BERAKHAH",
+     5
+    ],
+    [
+     "KA",
+     -1,
+     "TETRADELPHOUS",
+     9
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "MCQUOWN",
+     3
+    ],
+    [
+     "KA",
+     1,
+     "NONAURAL",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "AGONIZE",
+     0
+    ],
+    [
+     "KA",
+     1,
+     "NONAURAL",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "GALICIAN",
+     7
+    ],
+    [
+     "KA",
+     -1,
+     "GNOSALL",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "GALICIAN",
+     7
+    ],
+    [
+     "KA",
+     -1,
+     "MIZORAN",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "GALICIAN",
+     7
+    ],
+    [
+     "KA",
+     -1,
+     "WAORANI",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "GALICIAN",
+     7
+    ],
+    [
+     "KA",
+     1,
+     "PARILLA",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "GALICIAN",
+     7
+    ],
+    [
+     "KA",
+     1,
+     "PERAEON",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "GALICIAN",
+     7
+    ],
+    [
+     "KA",
+     1,
+     "RANCING",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "GALICIAN",
+     7
+    ],
+    [
+     "KA",
+     1,
+     "RHYMING",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "GALICIAN",
+     7
+    ],
+    [
+     "KA",
+     1,
+     "SERPARI",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "KA",
+     1,
+     "NONAURAL",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "PARCHER",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "KA",
+     1,
+     "NONAURAL",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "ROZARIO",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "KA",
+     1,
+     "NONAURAL",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "UBERING",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "CHOPSTICKFUL",
+     5
+    ],
+    [
+     "KA",
+     1,
+     "NITROMANNITOL",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "POLYPINE",
+     3
+    ],
+    [
+     "KA",
+     -1,
+     "CROCONAZOLE",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "POLYTHERAPIES",
+     10
+    ],
+    [
+     "KA",
+     1,
+     "DECOLORIZATION",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "PSYCHOMETRIZES",
+     1
+    ],
+    [
+     "AZ",
+     1,
+     "LEDIENOSIDE",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "QUAGGAS",
+     6
+    ],
+    [
+     "AZ",
+     -1,
+     "REVAPORIZING",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "QUAKKAS",
+     6
+    ],
+    [
+     "AZ",
+     -1,
+     "REVAPORIZING",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "QUOKKAS",
+     6
+    ],
+    [
+     "AZ",
+     -1,
+     "REVAPORIZING",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "REVAPORIZING",
+     1
+    ],
+    [
+     "AZ",
+     -1,
+     "SQUILLA",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "REVAPORIZING",
+     1
+    ],
+    [
+     "KA",
+     -1,
+     "OOZLING",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "REVAPORIZING",
+     1
+    ],
+    [
+     "KA",
+     -1,
+     "PROETTE",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "REVAPORIZING",
+     1
+    ],
+    [
+     "KA",
+     -1,
+     "TWIGLET",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "REVAPORIZING",
+     1
+    ],
+    [
+     "KA",
+     -1,
+     "TWIGLIT",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "REVAPORIZING",
+     1
+    ],
+    [
+     "KA",
+     -1,
+     "WIGLESS",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "REVAPORIZING",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "ARCEAGA",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "REVAPORIZING",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "EUPORIE",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "REVAPORIZING",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "NAILGUN",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "REVAPORIZING",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "TAILGUT",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "BUTYRYLCHOLINE",
+     5
+    ],
+    [
+     "KA",
+     1,
+     "URLANGUAGE",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "CHROMATICIAN",
+     8
+    ],
+    [
+     "KA",
+     -1,
+     "BOUNCINETTE",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "HYPOAEOLIAN",
+     5
+    ],
+    [
+     "KA",
+     -1,
+     "UUMMARMIUTUN",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "OXACARBAZEPINE",
+     5
+    ],
+    [
+     "KA",
+     -1,
+     "CUTANEOUSLY",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 4,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "COLEOPTEROLOGICAL",
+     11
+    ],
+    [
+     "KA",
+     -1,
+     "VESOSOME",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 5,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "AGMATOLOGY",
+     2
+    ],
+    [
+     "AZ",
+     1,
+     "COUMARAN",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 5,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "AGNATOLOGY",
+     2
+    ],
+    [
+     "AZ",
+     1,
+     "COUMARAN",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 5,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "MACROCOMPOSITION",
+     15
+    ],
+    [
+     "AZ",
+     1,
+     "REATTUNING",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 5,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "PHILIPPINIZING",
+     6
+    ],
+    [
+     "KA",
+     1,
+     "SCLERAXONIAN",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 5,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "CHIPMAKERS",
+     6
+    ],
+    [
+     "KA",
+     -1,
+     "ENDEMOEPIDEMIC",
+     13
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 5,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "DYSTOMIC",
+     0
+    ],
+    [
+     "KA",
+     1,
+     "ECUMENICALISM",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 6,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "AQUAFIT",
+     5
+    ],
+    [
+     "AZ",
+     -1,
+     "CHIEFTESS",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 6,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "CHIEFTESS",
+     5
+    ],
+    [
+     "AZ",
+     1,
+     "APINOID",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 6,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "CHIEFTESS",
+     5
+    ],
+    [
+     "AZ",
+     1,
+     "TRICOLA",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 6,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "CHIEFTESS",
+     5
+    ],
+    [
+     "KA",
+     1,
+     "DAVIDIC",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 6,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "CHIEFTESS",
+     5
+    ],
+    [
+     "KA",
+     1,
+     "VILLEDA",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 6,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "NONPERFECTION",
+     10
+    ],
+    [
+     "KA",
+     1,
+     "PYRENYLENES",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 6,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "BALLARAGS",
+     0
+    ],
+    [
+     "KA",
+     -1,
+     "POTTERSFIELDS",
+     11
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 6,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "GRAVIDNESS",
+     9
+    ],
+    [
+     "KA",
+     1,
+     "GALISTEO",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 6,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "RELABELING",
+     7
+    ],
+    [
+     "KA",
+     -1,
+     "NIGELLONE",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 6,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "BOYFRIENDSHIP",
+     7
+    ],
+    [
+     "KA",
+     1,
+     "BOUGHTONS",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 7,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "ADELPHOPHAGIC",
+     12
+    ],
+    [
+     "KA",
+     -1,
+     "BENTORITE",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 7,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "ENSOULED",
+     6
+    ],
+    [
+     "AZ",
+     1,
+     "LIPOLACTONASES",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 7,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "DELETING",
+     1
+    ],
+    [
+     "AZ",
+     1,
+     "POLYAMIDOAMINE",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 7,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "TELEINSTRUCTOR",
+     12
+    ],
+    [
+     "KA",
+     -1,
+     "HIJABIZING",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 8,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "THERAPONID",
+     0
+    ],
+    [
+     "KA",
+     1,
+     "GOODEINE",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 8,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "TRIDECAPLOID",
+     6
+    ],
+    [
+     "KA",
+     1,
+     "YESTERDAWNS",
+     9
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 9,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "GYROPLANE",
+     6
+    ],
+    [
+     "KA",
+     -1,
+     "MONSTROUSNESSES",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 9,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "CARBOXYLTERMINAL",
+     10
+    ],
+    [
+     "AZ",
+     1,
+     "TRANSFORMATIONISTS",
+     17
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 9,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "CINETHEODOLITE",
+     13
+    ],
+    [
+     "AZ",
+     1,
+     "DINOPIDS",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 9,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "LUNULARIA",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "UNINTERRUPTIBLE",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 9,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "REGARNISHED",
+     8
+    ],
+    [
+     "KA",
+     1,
+     "NONSACRIFICE",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 9,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "COLLAGEN",
+     5
+    ],
+    [
+     "KA",
+     -1,
+     "URCEOLARIANS",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 9,
+   "layers": [
+    [
+     "KA",
+     1,
+     "REFRACTOMETRIC",
+     11
+    ],
+    [
+     "KA",
+     1,
+     "TRANSUDATE",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 10,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "EPIMETABOLITES",
+     7
+    ],
+    [
+     "KA",
+     -1,
+     "PEZZULLO",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 10,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "HEMOCONCENTRATE",
+     0
+    ],
+    [
+     "KA",
+     -1,
+     "OUTLYING",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 10,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "DEVILLESS",
+     0
+    ],
+    [
+     "KA",
+     -1,
+     "INFINITIVE",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 10,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "MONITORISATIONS",
+     8
+    ],
+    [
+     "KA",
+     -1,
+     "SPONGEWORTHINESS",
+     14
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 10,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "MONITORIZATIONS",
+     8
+    ],
+    [
+     "KA",
+     -1,
+     "SPONGEWORTHINESS",
+     14
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 11,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "PSYCHOGERONTOLOGIST",
+     12
+    ],
+    [
+     "AZ",
+     1,
+     "NARCOFUHRER",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 11,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "SIMPLICITARIAN",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "TERPHENOXIDE",
+     9
+    ]
+   ],
+   "one_to_one": true,
+   "z": -5.481843872340424,
+   "promoted": false,
+   "cribs_ok": true,
+   "determined": 54,
+   "partial": "??OS????P??Y?E?M?G???EASTNORTHEAST?F?VHS?UUC?XPF??Q?DB??????MY?BERLINCLOCK?P?JV?G????NA??????V??A",
+   "completed": "AGOSVFONPONYLEGMFGECLEASTNORTHEASTAFFVHSXUUCKXPFLSQRDBERASWJMYGBERLINCLOCKPPNJVPGTPLANACCAFINVIZA",
+   "gate_pass": false,
+   "gate_chars": 0,
+   "gate_mean": null,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 11,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "LAGOCHILINES",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "WHOOMPED",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 11,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "COTWINNED",
+     7
+    ],
+    [
+     "KA",
+     -1,
+     "REWATERING",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 11,
+   "layers": [
+    [
+     "KA",
+     1,
+     "CINEREAL",
+     0
+    ],
+    [
+     "KA",
+     1,
+     "THERIOLOGIC",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "CASSEL",
+     0
+    ],
+    [
+     "KA",
+     1,
+     "DISCECTOMIZE",
+     11
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "SELCAS",
+     3
+    ],
+    [
+     "KA",
+     1,
+     "DISCECTOMIZE",
+     11
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "SHOWYARDS",
+     3
+    ],
+    [
+     "KA",
+     1,
+     "BUCHARESTIANS",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "SYNCRUDES",
+     0
+    ],
+    [
+     "AZ",
+     1,
+     "MONOTHALAMIC",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "ARHIZOMATOUS",
+     5
+    ],
+    [
+     "AZ",
+     1,
+     "TRIAXONIC",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "BITUMINOUSNESS",
+     3
+    ],
+    [
+     "AZ",
+     1,
+     "PARCELLATION",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "DISASTERPIECES",
+     3
+    ],
+    [
+     "KA",
+     -1,
+     "REPEATABLY",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "MONOTHALAMIC",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "LEVAMISOL",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "PROCONSERVATIONIST",
+     2
+    ],
+    [
+     "KA",
+     -1,
+     "MILTONIAS",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "RUSTLE",
+     3
+    ],
+    [
+     "KA",
+     -1,
+     "ALLITERATING",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "KABASSOUS",
+     7
+    ],
+    [
+     "KA",
+     -1,
+     "PLIOSAURIDAE",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "MAXAXITE",
+     7
+    ],
+    [
+     "KA",
+     1,
+     "URCEOLARIAN",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "OSLERIZED",
+     8
+    ],
+    [
+     "KA",
+     1,
+     "SADIYA",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "ROTAXANES",
+     6
+    ],
+    [
+     "KA",
+     1,
+     "NONPERJURIES",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "UNPOWERFUL",
+     5
+    ],
+    [
+     "KA",
+     1,
+     "DECOMMODITISES",
+     12
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "KA",
+     1,
+     "CYTOPHOTOMETRY",
+     12
+    ],
+    [
+     "KA",
+     1,
+     "NONPOLARIZING",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "KA",
+     1,
+     "CYTOSPECTROPHOTOMETRY",
+     12
+    ],
+    [
+     "KA",
+     1,
+     "NONPOLARIZING",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "KA",
+     1,
+     "FEROSH",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "UNDERTIPS",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "KA",
+     1,
+     "MISLEXICALIZED",
+     11
+    ],
+    [
+     "KA",
+     1,
+     "SIMULATED",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 13,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "HYPERGAMIC",
+     6
+    ],
+    [
+     "KA",
+     -1,
+     "MENTOBREGMATIC",
+     11
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 13,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "KINETOSOMES",
+     5
+    ],
+    [
+     "KA",
+     1,
+     "OUTWANDERING",
+     9
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 13,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "BABILLIONS",
+     2
+    ],
+    [
+     "KA",
+     -1,
+     "KNAPWEED",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 13,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "BABILLIONS",
+     2
+    ],
+    [
+     "KA",
+     -1,
+     "KNOPWEED",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 13,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "BAJILLIONS",
+     2
+    ],
+    [
+     "KA",
+     -1,
+     "KNAPWEED",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 13,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "BAJILLIONS",
+     2
+    ],
+    [
+     "KA",
+     -1,
+     "KNOPWEED",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 13,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "BAZILLIONS",
+     2
+    ],
+    [
+     "KA",
+     -1,
+     "KNAPWEED",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 13,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "BAZILLIONS",
+     2
+    ],
+    [
+     "KA",
+     -1,
+     "KNOPWEED",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 13,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "CAPITELLAR",
+     8
+    ],
+    [
+     "KA",
+     1,
+     "TOKIPONIZATIONS",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 13,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "NONPOPULOUS",
+     7
+    ],
+    [
+     "KA",
+     1,
+     "UNEXPENSED",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 13,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "PEROSHKY",
+     0
+    ],
+    [
+     "KA",
+     -1,
+     "RAJAGOPAL",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 13,
+   "layers": [
+    [
+     "KA",
+     1,
+     "CARACOLE",
+     0
+    ],
+    [
+     "KA",
+     1,
+     "LOGOGOGUE",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 13,
+   "layers": [
+    [
+     "KA",
+     1,
+     "CARACORE",
+     0
+    ],
+    [
+     "KA",
+     1,
+     "LOGOGOGUE",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 14,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "ANTIPARTONS",
+     8
+    ],
+    [
+     "KA",
+     1,
+     "PLAGIOTROPISM",
+     9
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 14,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "APHONY",
+     0
+    ],
+    [
+     "KA",
+     -1,
+     "HOLOENDEMIC",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 14,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "KININASE",
+     6
+    ],
+    [
+     "KA",
+     1,
+     "UNSLAPPED",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 15,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "INCOUNTER",
+     6
+    ],
+    [
+     "KA",
+     -1,
+     "DIPROPYLENETRIAMINE",
+     9
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 15,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "OUESSANT",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "HYPERPLATYRRHINE",
+     14
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 15,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "RELAPAROSCOPIES",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "CLARKIAS",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 15,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "SANTOURS",
+     0
+    ],
+    [
+     "KA",
+     1,
+     "HYPERPLATYRRHINE",
+     14
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 15,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "COSEISMICALLY",
+     0
+    ],
+    [
+     "KA",
+     -1,
+     "BRUCELLERGENS",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 15,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "CRYPTOMODULE",
+     10
+    ],
+    [
+     "KA",
+     -1,
+     "NONLOWER",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 15,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "TELEDEMOCRACIES",
+     7
+    ],
+    [
+     "KA",
+     1,
+     "PARAUTOCHTHONOUS",
+     13
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "ANTIDRILLING",
+     5
+    ],
+    [
+     "KA",
+     1,
+     "ZOOMANIA",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "OCTADECATRIENOYL",
+     14
+    ],
+    [
+     "KA",
+     -1,
+     "PALEOCORTICAL",
+     11
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "POTICHOMANIST",
+     4
+    ],
+    [
+     "AZ",
+     1,
+     "HAILIE",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "QUILLFISHES",
+     7
+    ],
+    [
+     "KA",
+     1,
+     "KIBIBITS",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "ALLOZYGOUS",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "DEOBFUSCATE",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "ANTHEMICS",
+     5
+    ],
+    [
+     "KA",
+     -1,
+     "HYPERMILITARIZATION",
+     11
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "DRYBRAINED",
+     6
+    ],
+    [
+     "KA",
+     1,
+     "MALADMINISTERED",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 17,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "MONTMORILONITE",
+     1
+    ],
+    [
+     "KA",
+     -1,
+     "MARXOPHONE",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 17,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "GRAVESTONE",
+     1
+    ],
+    [
+     "KA",
+     -1,
+     "CENSAL",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 18,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "GWASES",
+     2
+    ],
+    [
+     "KA",
+     1,
+     "UNFRIGIDITY",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 18,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "ROTING",
+     1
+    ],
+    [
+     "KA",
+     -1,
+     "GRANULOPEXY",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 18,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "CORNWORMS",
+     2
+    ],
+    [
+     "KA",
+     -1,
+     "JUDICATURE",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 18,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "GRANULOPEXY",
+     6
+    ],
+    [
+     "KA",
+     1,
+     "PENTAHISTIDINE",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 18,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "OUTFANNED",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "SUBSPECIFICATION",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 19,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "FOREFOOTING",
+     1
+    ],
+    [
+     "AZ",
+     -1,
+     "HAPKIDO",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 19,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "FOREFOOTING",
+     1
+    ],
+    [
+     "AZ",
+     -1,
+     "PALETOT",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 19,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "FOREFOOTING",
+     1
+    ],
+    [
+     "AZ",
+     1,
+     "BLABITY",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 19,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "FOREFOOTING",
+     1
+    ],
+    [
+     "AZ",
+     1,
+     "DIAZOLS",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 19,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "FOREFOOTING",
+     1
+    ],
+    [
+     "AZ",
+     1,
+     "DISPELS",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 19,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "FOREFOOTING",
+     1
+    ],
+    [
+     "AZ",
+     1,
+     "DISTILS",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 19,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "FOREFOOTING",
+     1
+    ],
+    [
+     "AZ",
+     1,
+     "MIPAFOX",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 19,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "TENUTI",
+     2
+    ],
+    [
+     "KA",
+     1,
+     "GLANSECTOMIES",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 19,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "ECHALION",
+     6
+    ],
+    [
+     "KA",
+     1,
+     "BISTRIAZOLE",
+     10
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 19,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "LINDENMAYERIAN",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "SUBTEXTUALITIES",
+     13
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 20,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "CHAIRSHIPS",
+     7
+    ],
+    [
+     "KA",
+     -1,
+     "VANDYKENS",
+     0
+    ]
+   ],
+   "one_to_one": true,
+   "z": -5.358593893617021,
+   "promoted": false,
+   "cribs_ok": true,
+   "determined": 54,
+   "partial": "??CM????I??A?U?B?E???EASTNORTHEAST?L?PFH?BLJ?LLM??Z?QS??????ET?BERLINCLOCK?G?QJ?D????GJ??????D??F",
+   "completed": "DXCMEDEZIQUARUMBLENTLEASTNORTHEASTVLGPFHABLJILLMYTZEQSMSRHYPETBBERLINCLOCKWGRQJHDNESTGJBEYATIDIAF",
+   "gate_pass": false,
+   "gate_chars": 0,
+   "gate_mean": null,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 20,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "SUVERENA",
+     0
+    ],
+    [
+     "KA",
+     1,
+     "TETRALOGIC",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 20,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "TAPERSTICK",
+     8
+    ],
+    [
+     "KA",
+     1,
+     "NONEPICAL",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 21,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "ASCALABOTA",
+     0
+    ],
+    [
+     "AZ",
+     1,
+     "COLLOQUIALIZER",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 21,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "THERAPONID",
+     0
+    ],
+    [
+     "AZ",
+     1,
+     "TYLERIZE",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 21,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "BEZANTEE",
+     5
+    ],
+    [
+     "KA",
+     -1,
+     "NITROARYLS",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 21,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "GLOEAL",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "LIENORENAL",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 21,
+   "layers": [
+    [
+     "KA",
+     1,
+     "OCEANWAY",
+     3
+    ],
+    [
+     "KA",
+     1,
+     "PARRODIENE",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 22,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "PERIODONTOLOGY",
+     11
+    ],
+    [
+     "KA",
+     1,
+     "ANTEROCINGULIDS",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 22,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "GREENIZATION",
+     7
+    ],
+    [
+     "KA",
+     1,
+     "FLUTICASONE",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 23,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "BHIKSHUNI",
+     6
+    ],
+    [
+     "KA",
+     1,
+     "RELOCKED",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 23,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "CASKFULS",
+     2
+    ],
+    [
+     "KA",
+     1,
+     "VULGARISERS",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 23,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "MASKFULS",
+     2
+    ],
+    [
+     "KA",
+     1,
+     "VULGARISERS",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 24,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "FORELOCK",
+     0
+    ],
+    [
+     "AZ",
+     -1,
+     "YOKAIS",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 24,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "FORELOOK",
+     0
+    ],
+    [
+     "AZ",
+     -1,
+     "YOKAIS",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 24,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "OMNICHROMATIC",
+     6
+    ],
+    [
+     "KA",
+     1,
+     "SENSITISATIONS",
+     12
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 24,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "YOKAIS",
+     0
+    ],
+    [
+     "AZ",
+     1,
+     "BOHEMINE",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 24,
+   "layers": [
+    [
+     "KA",
+     1,
+     "CRANIOQUADRATE",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "MISTESTED",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "BLANCA",
+     3
+    ],
+    [
+     "AZ",
+     -1,
+     "PARCELLATION",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "GYASCUTUS",
+     8
+    ],
+    [
+     "KA",
+     1,
+     "COGENERATOR",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "IRRATIONALISE",
+     10
+    ],
+    [
+     "KA",
+     -1,
+     "DESORBED",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "LATIROSTRATE",
+     4
+    ],
+    [
+     "AZ",
+     -1,
+     "TRANSPARENCY",
+     9
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "SWEATMEATS",
+     9
+    ],
+    [
+     "AZ",
+     1,
+     "INGRASSIA",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "ANTICONSTITUTIONAL",
+     9
+    ],
+    [
+     "KA",
+     -1,
+     "PLASTIDYL",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "EGUTPOORA",
+     1
+    ],
+    [
+     "KA",
+     -1,
+     "ROBECK",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "REABNORMALIZED",
+     1
+    ],
+    [
+     "KA",
+     -1,
+     "COALBEDS",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "ALLITERATING",
+     5
+    ],
+    [
+     "KA",
+     1,
+     "ELLAMS",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "CACAOPERA",
+     6
+    ],
+    [
+     "KA",
+     -1,
+     "ENCENIA",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "CACAOPERA",
+     6
+    ],
+    [
+     "KA",
+     -1,
+     "PANTSIE",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "CACAOPERA",
+     6
+    ],
+    [
+     "KA",
+     1,
+     "TAENIAS",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "CARBONIAN",
+     5
+    ],
+    [
+     "KA",
+     1,
+     "DERECRUITING",
+     10
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "CHALCIDIFORM",
+     2
+    ],
+    [
+     "KA",
+     1,
+     "MONEYWISE",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "KEVLAR",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "DIHALOKETONE",
+     10
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "MODULE",
+     3
+    ],
+    [
+     "KA",
+     -1,
+     "RETEXTURIZES",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "VELOCIMETERS",
+     6
+    ],
+    [
+     "KA",
+     1,
+     "METACHRONALLY",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "VENOSE",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "UNSUSPECTIVE",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "KA",
+     1,
+     "LEUCOMALACIA",
+     0
+    ],
+    [
+     "KA",
+     1,
+     "NONAGENCY",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "AZ"
+  },
+  {
+   "tier": "two",
+   "a": 0,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "GESTATING",
+     1
+    ],
+    [
+     "AZ",
+     1,
+     "TANTALISES",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 0,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "ALVEOLIZATION",
+     10
+    ],
+    [
+     "KA",
+     1,
+     "RECOGNIZED",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 0,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "SEMIFERTILITY",
+     10
+    ],
+    [
+     "KA",
+     1,
+     "MASSOOLAS",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 1,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "EPITHELIOD",
+     2
+    ],
+    [
+     "KA",
+     1,
+     "THOROUGHBREDNESS",
+     15
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 1,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "TROUBLESOMELY",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "OSTEOFASCIAL",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 1,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "UNSHELLED",
+     4
+    ],
+    [
+     "KA",
+     -1,
+     "LIFEPODS",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "MORECAMBE",
+     1
+    ],
+    [
+     "AZ",
+     1,
+     "BIOSILICIFICATION",
+     15
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "PALESTINA",
+     2
+    ],
+    [
+     "KA",
+     -1,
+     "MOTORTRUCKS",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "PSEUDOMNESIA",
+     6
+    ],
+    [
+     "KA",
+     -1,
+     "UNPROBLEMATIZED",
+     14
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "UNCIVILIZEDNESS",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "ULTRASPECIFICITY",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "MATRIARCHATES",
+     7
+    ],
+    [
+     "KA",
+     -1,
+     "MONONUCLEOSOME",
+     13
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "POSTTRANSMISSION",
+     5
+    ],
+    [
+     "KA",
+     1,
+     "UNBULLSHIT",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "SYNOSTEOLOGY",
+     0
+    ],
+    [
+     "KA",
+     1,
+     "STRATEGICS",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "KA",
+     1,
+     "CENTILITER",
+     7
+    ],
+    [
+     "KA",
+     1,
+     "NECROPHILIACS",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 2,
+   "layers": [
+    [
+     "KA",
+     1,
+     "EXONUCLEATION",
+     12
+    ],
+    [
+     "KA",
+     1,
+     "STEGOMYIA",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "GARDENHOSE",
+     8
+    ],
+    [
+     "AZ",
+     -1,
+     "THIOCYANURIC",
+     11
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "HOMEGARDEN",
+     2
+    ],
+    [
+     "AZ",
+     -1,
+     "THIOCYANURIC",
+     11
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "ROAPS",
+     1
+    ],
+    [
+     "AZ",
+     1,
+     "DICHLOROCYCLOPROPANE",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "DICHLOROCYCLOPROPANE",
+     1
+    ],
+    [
+     "KA",
+     -1,
+     "PITAS",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "DICHLOROCYCLOPROPANE",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "TRYON",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "ENCYRTIDAE",
+     0
+    ],
+    [
+     "KA",
+     1,
+     "CONTRACTARIANS",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 3,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "ULTRAFEMININE",
+     10
+    ],
+    [
+     "KA",
+     1,
+     "THROMBOVASCULAR",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 5,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "APPRAISEE",
+     2
+    ],
+    [
+     "KA",
+     -1,
+     "NONIMPACTED",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 6,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "EXTRAINTRACRANIAL",
+     11
+    ],
+    [
+     "KA",
+     -1,
+     "RHACHIDIAN",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 6,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "KAAPS",
+     3
+    ],
+    [
+     "KA",
+     1,
+     "COLORIMETRICALLY",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 7,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "GONFALONIERI",
+     2
+    ],
+    [
+     "AZ",
+     -1,
+     "TREPONEMATOSIS",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 7,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "OUTVOTES",
+     2
+    ],
+    [
+     "AZ",
+     1,
+     "POLESS",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 7,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "OUTVOTES",
+     2
+    ],
+    [
+     "AZ",
+     1,
+     "SPOLES",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 7,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "DEPHOSPHORYLATING",
+     4
+    ],
+    [
+     "AZ",
+     1,
+     "EICOSADIENES",
+     9
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 7,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "EICOSADIENES",
+     9
+    ],
+    [
+     "AZ",
+     1,
+     "REPHOSPHORYLATING",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 7,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "PTERANODONTID",
+     2
+    ],
+    [
+     "KA",
+     -1,
+     "MULTINEUROTROPHIN",
+     13
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 7,
+   "layers": [
+    [
+     "KA",
+     1,
+     "DEPSIDOMYCIN",
+     6
+    ],
+    [
+     "KA",
+     1,
+     "HEMICYANINE",
+     10
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 8,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "SWEEPNET",
+     4
+    ],
+    [
+     "KA",
+     -1,
+     "PANNAM",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 8,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "SWEEPNET",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "NIPPIT",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 9,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "FOTCH",
+     3
+    ],
+    [
+     "KA",
+     -1,
+     "RASHLEIGHITE",
+     10
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 9,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "PELECANIFORMS",
+     8
+    ],
+    [
+     "KA",
+     -1,
+     "GUGGLINGS",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 9,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "FACTO",
+     0
+    ],
+    [
+     "KA",
+     -1,
+     "RASHLEIGHITE",
+     10
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 9,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "UPRID",
+     0
+    ],
+    [
+     "KA",
+     -1,
+     "RASHLEIGHITE",
+     10
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 10,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "HETERONORMATIVE",
+     7
+    ],
+    [
+     "AZ",
+     1,
+     "SUPERDUBIOUSLY",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 10,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "OVERLEAPED",
+     3
+    ],
+    [
+     "AZ",
+     1,
+     "DEATHBEDS",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 10,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "PERIOSTEUM",
+     8
+    ],
+    [
+     "KA",
+     1,
+     "PTEROSTEMON",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 10,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "TRESSILATION",
+     2
+    ],
+    [
+     "AZ",
+     1,
+     "CASUARINACEAE",
+     12
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 10,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "BADDELEY",
+     0
+    ],
+    [
+     "KA",
+     1,
+     "ABOLISHMENT",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 10,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "COTTONOUS",
+     8
+    ],
+    [
+     "KA",
+     1,
+     "DECONSTRUCTIVISTS",
+     14
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 10,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "EPISTEMOPHILIAC",
+     3
+    ],
+    [
+     "KA",
+     -1,
+     "FLUOROPROPHYLAXIS",
+     14
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 10,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "DIDEOXYTHYMIDINE",
+     11
+    ],
+    [
+     "KA",
+     1,
+     "WOBULATING",
+     0
+    ]
+   ],
+   "one_to_one": true,
+   "z": -5.3990146382978725,
+   "promoted": false,
+   "cribs_ok": true,
+   "determined": 54,
+   "partial": "??OA????D??P?K?P?I???EASTNORTHEAST?O?QLT?LNK?LPX??L?UL??????VO?BERLINCLOCK?N?RS?P????OR??????L??K",
+   "completed": "SHOARNFLDUKPZKIPPILLSEASTNORTHEASTDOUQLTBLNKHLPXQALYULZKIXANVOLBERLINCLOCKONURSTPOURBORTEALMELCPK",
+   "gate_pass": false,
+   "gate_chars": 0,
+   "gate_mean": null,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 11,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "FREITH",
+     1
+    ],
+    [
+     "AZ",
+     1,
+     "TELETHERMOMETERS",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 11,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "OUREBI",
+     0
+    ],
+    [
+     "KA",
+     1,
+     "TENEBROUSNESS",
+     12
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 11,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "TALECARRIERS",
+     1
+    ],
+    [
+     "KA",
+     -1,
+     "TIMOLEAGUE",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "ARYLNITRILES",
+     1
+    ],
+    [
+     "AZ",
+     1,
+     "HANDCYCLES",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "FIREBOTES",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "GYPPER",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "IODOETHYLENE",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "PHYSIOGNOMONICALLY",
+     15
+    ]
+   ],
+   "one_to_one": true,
+   "z": -5.4699829042553185,
+   "promoted": false,
+   "cribs_ok": true,
+   "determined": 54,
+   "partial": "??WU????W??P?Z?A?N???EASTNORTHEAST?L?HQS?ABT?WCV??K?MA??????OM?BERLINCLOCK?L?TF?N????QF??????P??K",
+   "completed": "KEWUUALVWFHPNZIANNCHLEASTNORTHEASTILHHQSTABTTWCVZVKHMAMPERFAOMABERLINCLOCKMLUTFANDERNQFZRISAPPYHK",
+   "gate_pass": false,
+   "gate_chars": 0,
+   "gate_mean": null,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "THIAHELICENE",
+     5
+    ],
+    [
+     "AZ",
+     1,
+     "TRIPODIAL",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "ADOXOGRAPHER",
+     8
+    ],
+    [
+     "AZ",
+     1,
+     "ENSTATING",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "DEADHEADS",
+     0
+    ],
+    [
+     "KA",
+     1,
+     "FURDOM",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "DIPLURID",
+     7
+    ],
+    [
+     "KA",
+     1,
+     "HEIDEGGERIANIZING",
+     9
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "FRENETTES",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "HYDROSKELETAL",
+     10
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "CHLOROPHYTES",
+     8
+    ],
+    [
+     "KA",
+     -1,
+     "ENDOGENICITY",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "ENDOCYSTITIS",
+     6
+    ],
+    [
+     "KA",
+     -1,
+     "LARKINSON",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "TETRAONIDAE",
+     2
+    ],
+    [
+     "KA",
+     1,
+     "DUMPER",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "KA",
+     1,
+     "CEREBROMETER",
+     0
+    ],
+    [
+     "KA",
+     1,
+     "DISPOLINE",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "KA",
+     1,
+     "FRINGELET",
+     3
+    ],
+    [
+     "KA",
+     1,
+     "UNALIGNMENT",
+     9
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 12,
+   "layers": [
+    [
+     "KA",
+     1,
+     "OUTSOPHISTICATED",
+     7
+    ],
+    [
+     "KA",
+     1,
+     "SPINCOATED",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 13,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "VISCUMINS",
+     3
+    ],
+    [
+     "KA",
+     1,
+     "NONVALVULAR",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 13,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "TATIRANG",
+     1
+    ],
+    [
+     "KA",
+     -1,
+     "GREENSKINS",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 13,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "YOWLINGS",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "NOJIRIMYCIN",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 14,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "HYSTERESIS",
+     9
+    ],
+    [
+     "KA",
+     1,
+     "ENSORCEL",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 14,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "PEPTIDORHAMNOMANNANS",
+     6
+    ],
+    [
+     "KA",
+     1,
+     "BOULDERSTONE",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 14,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "ENGINEERABLE",
+     9
+    ],
+    [
+     "KA",
+     1,
+     "HYPOCHONDROPLASIA",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 14,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "ANTIPNEUMOCOCCAL",
+     5
+    ],
+    [
+     "KA",
+     1,
+     "ALLOSPECIES",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 15,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "SUNSHINE",
+     6
+    ],
+    [
+     "AZ",
+     1,
+     "SCHLEIFERS",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "GUIDEPOST",
+     6
+    ],
+    [
+     "AZ",
+     -1,
+     "HYPERINVOLUTION",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "PSEUDOINVASIONS",
+     0
+    ],
+    [
+     "AZ",
+     1,
+     "KITESURFS",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "SAKULYA",
+     0
+    ],
+    [
+     "AZ",
+     1,
+     "TERRITORIALIZATIONS",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "SANGUINEOUSNESS",
+     14
+    ],
+    [
+     "AZ",
+     -1,
+     "TIMESHIPS",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "FAKEBOOKS",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "INTERGLACIATION",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "PULVINAE",
+     2
+    ],
+    [
+     "KA",
+     1,
+     "RETICULOCYTOPENIAS",
+     13
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "TERRITORIALIZATIONS",
+     3
+    ],
+    [
+     "KA",
+     -1,
+     "REDBURN",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "TERRITORIALIZATIONS",
+     3
+    ],
+    [
+     "KA",
+     -1,
+     "REYBURN",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "TERRITORIALIZATIONS",
+     3
+    ],
+    [
+     "KA",
+     1,
+     "TENERAL",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "TOMENTOSE",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "WHURS",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "CLOIT",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "NONSOLVABLENESS",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "ENALS",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "NONSOLVABLENESS",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "GOONSLAVES",
+     2
+    ],
+    [
+     "KA",
+     1,
+     "RHEOMODES",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "SENAL",
+     2
+    ],
+    [
+     "KA",
+     1,
+     "NONSOLVABLENESS",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "WARDIALER",
+     5
+    ],
+    [
+     "KA",
+     1,
+     "OBERGEFELL",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 16,
+   "layers": [
+    [
+     "KA",
+     1,
+     "DINIC",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "EPICENTRA",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 18,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "ANTICONSPIRACY",
+     12
+    ],
+    [
+     "KA",
+     -1,
+     "SUBJUGABLE",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 18,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "TYPESETS",
+     4
+    ],
+    [
+     "KA",
+     1,
+     "DIVARICATOR",
+     10
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 18,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "ACRONYMIZATION",
+     4
+    ],
+    [
+     "AZ",
+     1,
+     "FRIENDHOOD",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 18,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "FRIENDHOOD",
+     1
+    ],
+    [
+     "AZ",
+     1,
+     "SYNONYMIZATION",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 18,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "METATHESIOPHOBIA",
+     6
+    ],
+    [
+     "KA",
+     -1,
+     "CITRINATION",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 18,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "GODKILLERS",
+     2
+    ],
+    [
+     "KA",
+     -1,
+     "HYDROPHOSPHONYLATION",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 19,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "ARCHIESTROGEN",
+     12
+    ],
+    [
+     "KA",
+     -1,
+     "PAREGMENONS",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 19,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "OUTTROTTED",
+     6
+    ],
+    [
+     "KA",
+     -1,
+     "OUTPROCESSED",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 19,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "BILATERALISTS",
+     6
+    ],
+    [
+     "KA",
+     1,
+     "POSTPHOTOTHROMBOTIC",
+     10
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 19,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "EDGROW",
+     0
+    ],
+    [
+     "KA",
+     -1,
+     "FILLEMOT",
+     0
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 19,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "FILLEMOT",
+     0
+    ],
+    [
+     "KA",
+     -1,
+     "GROWED",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 19,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "MULTENIONS",
+     2
+    ],
+    [
+     "KA",
+     -1,
+     "SLOWHEARTEDNESS",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 20,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "BIRCHMEIERS",
+     0
+    ],
+    [
+     "AZ",
+     1,
+     "PONTIFYING",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 20,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "INVENTEST",
+     2
+    ],
+    [
+     "KA",
+     -1,
+     "NONDETERGENTS",
+     11
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 21,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "BROMVOGELS",
+     3
+    ],
+    [
+     "KA",
+     -1,
+     "OPPOSITIONAL",
+     10
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 21,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "SWEEPNET",
+     4
+    ],
+    [
+     "KA",
+     -1,
+     "MOSTYN",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 22,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "ANTIFORENSICS",
+     1
+    ],
+    [
+     "AZ",
+     1,
+     "NONUTILIZED",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 22,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "ENDOPHYTISM",
+     7
+    ],
+    [
+     "KA",
+     1,
+     "UNDERSOVEREIGN",
+     12
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 22,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "SARNOWSKI",
+     6
+    ],
+    [
+     "KA",
+     -1,
+     "OVERMYSTIFY",
+     10
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 23,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "ADJUVATIONS",
+     8
+    ],
+    [
+     "AZ",
+     1,
+     "NERDFEST",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 23,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "ILLUTATIONS",
+     8
+    ],
+    [
+     "AZ",
+     1,
+     "KONBAUNG",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 23,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "THRONING",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "NEWFANGLEDNESS",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 24,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "DUSTED",
+     5
+    ],
+    [
+     "AZ",
+     1,
+     "TELETHERMOMETERS",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 24,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "PATIENTEST",
+     4
+    ],
+    [
+     "KA",
+     -1,
+     "VASOCONSTRICTING",
+     12
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 24,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "BAITWORM",
+     6
+    ],
+    [
+     "KA",
+     -1,
+     "PSEUDOSUICIDAL",
+     11
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 24,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "DOOJIGGERS",
+     9
+    ],
+    [
+     "KA",
+     1,
+     "NONINQUIRING",
+     7
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "ANTIAUTOMORPHISMS",
+     7
+    ],
+    [
+     "AZ",
+     -1,
+     "OUTSAYING",
+     8
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "BROADTAIL",
+     4
+    ],
+    [
+     "AZ",
+     1,
+     "POSTDOMINATE",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "CONTANGOES",
+     1
+    ],
+    [
+     "KA",
+     1,
+     "AMYGDALUS",
+     5
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "HORSECRAFT",
+     8
+    ],
+    [
+     "KA",
+     1,
+     "UNDECOLONIZED",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "MADDOCKS",
+     7
+    ],
+    [
+     "AZ",
+     1,
+     "PROEM",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "MADDOCKS",
+     7
+    ],
+    [
+     "KA",
+     -1,
+     "TALCS",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     -1,
+     "PRIVATISSIMUM",
+     8
+    ],
+    [
+     "KA",
+     -1,
+     "BACKSPIKES",
+     1
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "IANNELLOS",
+     8
+    ],
+    [
+     "KA",
+     -1,
+     "PAROXYTONIZE",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "SULFOCHLORINATIONS",
+     14
+    ],
+    [
+     "KA",
+     1,
+     "STRACK",
+     4
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "SULFOCHLORINATIONS",
+     14
+    ],
+    [
+     "KA",
+     1,
+     "TRACKS",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "AZ",
+     1,
+     "THYMECTOMIZE",
+     6
+    ],
+    [
+     "KA",
+     -1,
+     "PRUSSIKED",
+     6
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "COPULATOR",
+     4
+    ],
+    [
+     "KA",
+     -1,
+     "GLUFOSFAMIDE",
+     2
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  },
+  {
+   "tier": "two",
+   "a": 25,
+   "layers": [
+    [
+     "KA",
+     -1,
+     "UNREPRODUCTIVENESS",
+     3
+    ],
+    [
+     "KA",
+     1,
+     "DIIRIDIUM",
+     3
+    ]
+   ],
+   "one_to_one": false,
+   "frame": "D",
+   "numbering": "KA"
+  }
+ ]
+}

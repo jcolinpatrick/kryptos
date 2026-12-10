@@ -812,14 +812,6 @@
    "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K3PT is correct for 42 of its 52 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6)."
   },
   {
-   "file": "scripts/running_key/e_chart_01_running_key.py",
-   "reference": "K1PT",
-   "ref_offset": 0,
-   "matched_prefix": 50,
-   "length": 63,
-   "reason": "Legacy script kept unedited so its recorded output stays reproducible. This copy of K1PT is correct for 50 of its 63 letters and invented after that; nothing computed from it is evidence about the real text (AUDIT-6). Added 2026-12-01: found on a clean checkout, see the AUDIT-6 correction."
-  },
-  {
    "file": "scripts/running_key/e_s_11_running_key_transposition.py",
    "reference": "K3PT",
    "ref_offset": 139,

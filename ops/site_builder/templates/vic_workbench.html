@@ -54,10 +54,9 @@
       transpositions in a single hand-executable system.
     </p>
     <p>
-      <strong>K2 connection:</strong> The VIC cipher uses a straddling checkerboard
-      with row labels derived from key generation. K2 contains coordinate-like
-      numbers whose purpose in the broader Kryptos system is unknown; whether
-      they relate to VIC-style parameters has not been established.
+      <strong>K2 numbers:</strong> K2&rsquo;s plaintext spells out a pair of map coordinates.
+      We tested their digits used directly as one of VIC&rsquo;s key lines (472,800 combinations): the best result
+      matched 10 of the 24 known letters, which is within what chance produces.
     </p>
     <p><a href="/workbench/">Standard workbench &rarr;</a></p>
   </div>
@@ -175,14 +174,14 @@
           <option value="railfence">Rail fence (depth from Line-Q length)</option>
         </select>
 
-        <label for="vic-null-mask-mode">Null mask</label>
+        <label for="vic-null-mask-mode">Filler letters</label>
         <select id="vic-null-mask-mode">
           <option value="none">None</option>
-          <option value="pre">Pre-VIC: remove nulls before decryption</option>
-          <option value="post">Post-VIC: remove nulls after decryption</option>
+          <option value="pre">Pre-VIC: remove filler letters before decryption</option>
+          <option value="post">Post-VIC: remove filler letters after decryption</option>
         </select>
         <div id="vic-null-mask-group" class="hidden">
-          <label for="vic-null-positions">Null positions <small class="text-muted">(0-indexed, comma-sep)</small></label>
+          <label for="vic-null-positions">Filler positions <small class="text-muted">(0-indexed, comma-sep)</small></label>
           <input type="text" id="vic-null-positions" placeholder="e.g. 20,36,48,58,74" spellcheck="false">
         </div>
       </div>

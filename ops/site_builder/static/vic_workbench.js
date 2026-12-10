@@ -1005,7 +1005,7 @@
 
     if (isK4) {
       heroNum.textContent = score.total + "/24";
-      heroBadge.textContent = score.classification;
+      heroBadge.textContent = score.classification === "breakthrough" ? "full match" : score.classification;
       heroBadge.className = "score-badge score-badge-" + tier;
       document.getElementById("vic-score-ene").textContent = score.ene + "/13";
       document.getElementById("vic-score-bc").textContent = score.bc + "/11";

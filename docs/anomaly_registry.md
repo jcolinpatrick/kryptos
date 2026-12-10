@@ -342,15 +342,24 @@ Source: Bean, R. "Cryptodiagnosis of Kryptos K4", HistoCrypt 2021. `reference/03
 
 ### E0d. Reversed-KA alphabet mod-5 pattern
 - **What**: Number PT letters 0-25 (standard alphabet), CT letters 0-25 from the
-  **reversed Kryptos alphabet**. Then (plain − cipher) mod 26 gives 13 of 24 values
-  as multiples of 5. Monte Carlo: p ≈ 1/1,470.
+  **reversed Kryptos alphabet**. Then (cipher − plain) mod 26 gives 13 of 24 values
+  as multiples of 5 (direction per Bean's `external/bean_k4testing/k4-five.c`; the
+  reverse direction is a different count). Monte Carlo: p ≈ 1/1,470.
+  Equivalent form: (KA(C) + AZ(P)) mod 26 is a multiple of 5, a Beaufort-type sum,
+  because KArev(x) = 25 − KA(x).
 - **Source**: Bean 2021 Section 2.4, footnote 2
 - **Classification**: UNDISCUSSED by Sanborn
 - **Crypto significance**: MEDIUM-HIGH — Suggests a connection between:
   (a) The Kryptos alphabet (reversed)
   (b) Base-5 or mod-5 arithmetic (cf. Berlin Clock uses base 5)
   (c) Possibly 5×5 Polybius squares (Bean speculated "conjugated matrix bifid" but found nothing)
-  This pattern has NOT been explored in our codebase.
+- **Null, recomputed 2026-10-07** (repro `scripts/audit/audit_width7_doubles_lag7_e0d.py`,
+  10M shuffles, cross-checked against Bean's C code at 2×10⁸): fixed cell p = 6.8e-4. The
+  alphabet, operation and modulus were chosen by inspection, so the honest figure is the
+  family-wise one: 5.0e-3 over 48 alphabet/op choices at mod 5, 0.012 over moduli 2-13,
+  0.031 over every residue. 12 of 4,320 cells are at least as extreme as Bean's. The 13
+  hits include the Bean-equality pair (27, 65) twice; counted once, 12/23 gives p = 1.8e-3.
+  **Exploratory only.** Audit: `docs/audits/width7_doubles_lag7_e0d_2026_10_07.md`.
 
 ### E0e. Width-21 repeated vertical bigrams
 - **What**: Writing K4 at width 21 gives 11 repeated vertical bigrams out of 76.
@@ -362,6 +371,14 @@ Source: Bean, R. "Cryptodiagnosis of Kryptos K4", HistoCrypt 2021. `reference/03
   with Gromark cipher (base-2, length-5 primer → period-21 key structure), where ~1 in 10
   ciphertexts show this property. The width-21 structure has been extensively studied but
   never fully explained.
+- **Overlap with the width-7 doubles (2026-10-07):** two of the 11 pairs, QZ at (25, 26)
+  and ZT at (46, 47), are produced by the doubles QQ (25), ZZ (46) and TT (67) lying
+  exactly 21 apart. Five of K4's six doubles start at a position ≡ 4 (mod 7), and with 9
+  lag-7 letter repeats this gives a joint width-7 pattern with family-wise p = 2.0e-4 over
+  widths 2-48 under the shuffle null (6.5e-4 with a broader grid-feature family). That
+  pattern and this one share letters and are not independent evidence. No period-7
+  substitution, with any alphabets, fits the cribs at the carved positions. See
+  `docs/audits/width7_doubles_lag7_e0d_2026_10_07.md`.
 
 ---
 

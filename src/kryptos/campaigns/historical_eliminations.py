@@ -101,8 +101,9 @@ HISTORICAL_ELIMINATIONS: list[HistoricalElimination] = [
         name="Columnar width-5 Bean impossibility (full 120 orderings x 3 variants)",
         source_row_id="E-FRAC-26",
         source_doc_pointer=f"{_SRC} (Tier 1 row, E-FRAC-26)",
-        verdict=CampaignVerdict.STRONG_ELIMINATION,
+        verdict=CampaignVerdict.OPEN,
         verdict_summary=(
+            "[RETRACTED 2026-08-24 -- Bean frame error: frozen Bean sets were applied across a layer that moves crib coordinates, producing false rejections. See scripts/audit/audit_bean_equality_frame_transfer.py] "
             "E-FRAC-26: exhaustive enumeration of all 120 column orderings at "
             "width 5 across all three additive variants (Vigenere, Beaufort, "
             "Variant Beaufort) admits ZERO Bean-consistent keystreams. Width 5 "
@@ -110,7 +111,7 @@ HISTORICAL_ELIMINATIONS: list[HistoricalElimination] = [
             "additive keying at the analyzed scope."
         ),
         family_updates={
-            "columnar_single": {"tier": 2, "evidence": "E-FRAC-26: width 5 exhausted (120 orderings x 3 variants, 0 Bean passes)."},
+            "columnar_single": {"tier": 4, "evidence": "[RETRACTED 2026-08-24 -- Bean frame error: frozen Bean sets were applied across a layer that moves crib coordinates, producing false rejections. See scripts/audit/audit_bean_equality_frame_transfer.py] E-FRAC-26: width 5 exhausted (120 orderings x 3 variants, 0 Bean passes)."},
         },
         scope_caveats=[H1_CAVEAT],
         scope_does_not_cover=[
@@ -148,8 +149,9 @@ HISTORICAL_ELIMINATIONS: list[HistoricalElimination] = [
         name="Universal Bean impossibility: periodic substitution + ANY transposition",
         source_row_id="E-FRAC-35",
         source_doc_pointer=f"{_SRC} (Tier 1 row, E-FRAC-35 universal proof)",
-        verdict=CampaignVerdict.STRONG_ELIMINATION,
+        verdict=CampaignVerdict.OPEN,
         verdict_summary=(
+            "[RETRACTED 2026-08-24 -- Bean frame error: frozen Bean sets were applied across a layer that moves crib coordinates, producing false rejections. See scripts/audit/audit_bean_equality_frame_transfer.py] FALSIFIED by constructive counterexample: inv_perm is free, so period 2 admits 267 valid key pairs (example key 0,1); period 2 is not in the claimed surviving set. Formerly claimed: "
             "E-FRAC-35 universal Bean impossibility proof: for periodic "
             "substitution at the discriminating periods p in {2,3,4,5,6,7,8,"
             "9,10,11,12,14,15,17,18,21,22,25} combined with ANY transposition "
@@ -160,12 +162,12 @@ HISTORICAL_ELIMINATIONS: list[HistoricalElimination] = [
             "whatsoever, under additive keying."
         ),
         family_updates={
-            "vigenere": {"tier": 1, "evidence": "E-FRAC-35 universal: eliminated as inner layer under any transposition at discriminating periods, by universal Bean impossibility for ALL 97! permutations."},
-            "beaufort": {"tier": 1, "evidence": "E-FRAC-35 universal: eliminated as inner layer under any transposition at discriminating periods, by universal Bean impossibility for ALL 97! permutations."},
-            "variant_beaufort": {"tier": 1, "evidence": "E-FRAC-35 universal: eliminated as inner layer under any transposition at discriminating periods, by universal Bean impossibility for ALL 97! permutations."},
-            "gronsfeld": {"tier": 1, "evidence": "E-FRAC-35 universal: eliminated as inner layer under any transposition at discriminating periods, by universal Bean impossibility for ALL 97! permutations."},
-            "porta": {"tier": 1, "evidence": "E-FRAC-35 universal: eliminated as inner layer under any transposition at discriminating periods, by universal Bean impossibility for ALL 97! permutations."},
-            "periodic_substitution": {"tier": 1, "evidence": "E-FRAC-35 universal: periodic substitution as inner layer under any transposition at discriminating periods, by universal Bean impossibility for ALL 97! permutations."},
+            "vigenere": {"tier": 4, "evidence": "[RETRACTED 2026-08-24 -- Bean frame error: frozen Bean sets were applied across a layer that moves crib coordinates, producing false rejections. See scripts/audit/audit_bean_equality_frame_transfer.py] Formerly E-FRAC-35 universal: eliminated as inner layer under any transposition at discriminating periods, by universal Bean impossibility for ALL 97! permutations."},
+            "beaufort": {"tier": 4, "evidence": "[RETRACTED 2026-08-24 -- Bean frame error: frozen Bean sets were applied across a layer that moves crib coordinates, producing false rejections. See scripts/audit/audit_bean_equality_frame_transfer.py] Formerly E-FRAC-35 universal: eliminated as inner layer under any transposition at discriminating periods, by universal Bean impossibility for ALL 97! permutations."},
+            "variant_beaufort": {"tier": 4, "evidence": "[RETRACTED 2026-08-24 -- Bean frame error: frozen Bean sets were applied across a layer that moves crib coordinates, producing false rejections. See scripts/audit/audit_bean_equality_frame_transfer.py] Formerly E-FRAC-35 universal: eliminated as inner layer under any transposition at discriminating periods, by universal Bean impossibility for ALL 97! permutations."},
+            "gronsfeld": {"tier": 4, "evidence": "[RETRACTED 2026-08-24 -- Bean frame error: frozen Bean sets were applied across a layer that moves crib coordinates, producing false rejections. See scripts/audit/audit_bean_equality_frame_transfer.py] Formerly E-FRAC-35 universal: eliminated as inner layer under any transposition at discriminating periods, by universal Bean impossibility for ALL 97! permutations."},
+            "porta": {"tier": 4, "evidence": "[RETRACTED 2026-08-24 -- Bean frame error: frozen Bean sets were applied across a layer that moves crib coordinates, producing false rejections. See scripts/audit/audit_bean_equality_frame_transfer.py] Formerly E-FRAC-35 universal: eliminated as inner layer under any transposition at discriminating periods, by universal Bean impossibility for ALL 97! permutations."},
+            "periodic_substitution": {"tier": 4, "evidence": "[RETRACTED 2026-08-24 -- Bean frame error: frozen Bean sets were applied across a layer that moves crib coordinates, producing false rejections. See scripts/audit/audit_bean_equality_frame_transfer.py] Formerly E-FRAC-35 universal: periodic substitution as inner layer under any transposition at discriminating periods, by universal Bean impossibility for ALL 97! permutations."},
         },
         scope_caveats=[H1_CAVEAT],
         scope_does_not_cover=[
@@ -360,8 +362,9 @@ HISTORICAL_ELIMINATIONS: list[HistoricalElimination] = [
         name="Columnar widths {4,6,8,9} + additive variants full Bean elimination",
         source_row_id="E-BEAN-01",
         source_doc_pointer=f"{_SRC} (Tier 1 row, Bean columnar widths {4,6,8,9})",
-        verdict=CampaignVerdict.STRONG_ELIMINATION,
+        verdict=CampaignVerdict.OPEN,
         verdict_summary=(
+            "[RETRACTED 2026-08-24 -- Bean frame error: frozen Bean sets were applied across a layer that moves crib coordinates, producing false rejections. See scripts/audit/audit_bean_equality_frame_transfer.py] "
             "E-BEAN-01: for columnar transposition at widths {4, 6, 8, 9} "
             "composed with additive variants (Vigenere, Beaufort, Variant "
             "Beaufort), the full 242-inequality Bean constraint set admits "
@@ -370,7 +373,7 @@ HISTORICAL_ELIMINATIONS: list[HistoricalElimination] = [
             "analyzed additive-keystream class."
         ),
         family_updates={
-            "columnar_single": {"tier": 2, "evidence": "E-BEAN-01: columnar widths {4,6,8,9} x 3 additive variants exhaustively Bean-eliminated (1,211,832 pairs, 0 passes)."},
+            "columnar_single": {"tier": 4, "evidence": "[RETRACTED 2026-08-24 -- Bean frame error: frozen Bean sets were applied across a layer that moves crib coordinates, producing false rejections. See scripts/audit/audit_bean_equality_frame_transfer.py] E-BEAN-01: columnar widths {4,6,8,9} x 3 additive variants exhaustively Bean-eliminated (1,211,832 pairs, 0 passes)."},
         },
         scope_caveats=[H1_CAVEAT],
         scope_does_not_cover=[

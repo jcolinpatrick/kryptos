@@ -23,6 +23,17 @@
 # --- 2. Secrets ----------------------------------------------
 .env
 
+# Captured HTTP transactions (HAR/request/response dumps) contain
+# auth tokens, cookies, passwords, and payment data — NEVER push.
+# oracle_probe/README.md + codex_prompt.txt stay tracked; the
+# capture artifacts you drop in do not.
+*.har
+oracle_probe/transaction.har
+oracle_probe/request.txt
+oracle_probe/response.json
+oracle_probe/response_headers.txt
+oracle_probe/*.local.*
+
 # --- 3. Machine outputs --------------------------------------
 # Python
 __pycache__/
@@ -110,3 +121,62 @@ wordlists/kaikki_english.txt
 # Community cipher challenge answer (spoiler; hash on the site
 # verifies guesses without revealing it)
 docs/challenge_k4_solution.md
+
+# Paradigm CTF (live paid contest): keep the documented attack source
+# + findings in scratch_solve/, but NEVER publish the solved-puzzle
+# PLAINTEXTS (contest spoilers) or the bulk downloaded corpora/models.
+scratch_solve/solutions.json
+scratch_solve/all_puzzles.json
+scratch_solve/**/solutions.json
+scratch_solve/plaintext.txt
+scratch_solve/*_corpus.txt
+scratch_solve/**/*_corpus.txt
+scratch_solve/*_raw.txt
+scratch_solve/**/*_raw.txt
+scratch_solve/lat_*.txt
+scratch_solve/lat_*.html
+scratch_solve/*.npy
+scratch_solve/**/*.npy
+scratch_solve/german_model.json
+scratch_solve/eng_keysrc/
+
+# Private supplementary content-scan patterns. Holds fingerprints of
+# third-party material shared in confidence, so it must never be pushed:
+# the public forbidden_content.txt would otherwise publish the very strings
+# it is meant to protect. Read by .githooks/pre-push via PATTERNS_FILE.
+ops/publish/forbidden_content.local.txt
+
+# Screenshots from ops/site_builder/shoot.py: build artifacts, regenerate on demand.
+site_shots/
+
+# Terraform local inputs and state are deployment metadata. Commit reviewed
+# configuration and dependency locks, but never local state or variable files.
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+ops/aws/terraform/tfplan
+ops/aws/canary/*.zip
+# Local Terraform scratch. "tfdestroy" is a BINARY plan file that escapes the
+# *.tfplan rule above, and the *_plan.txt files are one-off migration output.
+# Plan artifacts can embed state values, so they stay local by default.
+ops/aws/terraform/tfdestroy
+ops/aws/terraform/*_plan.txt
+crash.log
+
+# --- Paradigm CTF answer stores (added 2026-08-25) ---
+# The rules above named INDIVIDUAL files (solutions.json, transaction.har, ...).
+# That left ~400 untracked files exposed to `git add -A`, including
+# SOLUTIONS.md, SHARED_LEARNINGS.md, and RESULT_pk{5,7}_SOLVED_*.json.
+# Publishing contest answers would breach contest rules, so ignore the trees
+# wholesale. Files already tracked (9 null-result files under
+# scratch_solve/modern_methods/ and toolkit.py) stay tracked: .gitignore does
+# not untrack. Lift when the contest ends.
+scratch_solve/
+oracle_probe/
+
+# Generated relay display and per-turn signals
+/handoffs/RELAY_REVIEW.html
+/handoffs/*.receipt.json
+/handoffs/.relay-leads/

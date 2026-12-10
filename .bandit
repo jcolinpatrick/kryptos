@@ -1,0 +1,21 @@
+# Bandit configuration for the kryptos repo.
+#
+# Run:  bandit --ini .bandit
+#
+# Without this config a full scan reports ~130,000 findings, of which 90%
+# live in venv/ (third-party dependency source) and 96% overall are B101
+# assert_used -- a non-finding in a repo with ~5,500 pytest assertions.
+# The signal is the ~1,400 first-party rows that remain.
+
+[bandit]
+targets: .
+recursive: true
+
+# Vendored, frozen, or generated trees. Not our code to fix.
+exclude: ./venv,./external,./archive,./kryptosbot/_archive,./scratch,./scratch_solve,./analysis_runs,./reference,./results,./artifacts,./checkpoints,./logs,./null_baselines,./oracle_probe,./.worktrees,./node_modules,./.git
+
+# B101 assert_used: bandit flags every `assert` because -O strips them.
+#   This repo's asserts are pytest assertions and kernel import-time
+#   self-checks (constants.py::_verify) that are never run under -O.
+#   ~125,000 rows of pure noise.
+skips: B101

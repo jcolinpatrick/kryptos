@@ -1,0 +1,71 @@
+{
+  "controls": {
+    "seed": 12012,
+    "equation_cases": 256,
+    "inconsistent": 79,
+    "brute_positive": 162,
+    "forced_plants": 152,
+    "fallback": 165,
+    "projection_reject": 4,
+    "whole_layer_reject": 8,
+    "disagreements": 0,
+    "physical_plant_cribs": 24,
+    "physical_plant_plaintext_letters": 97,
+    "plant_route": [
+      4,
+      1,
+      17,
+      7,
+      0,
+      3137
+    ],
+    "plant_system": 456,
+    "physical_plant_sibling_systems": 849
+  },
+  "workers": 20,
+  "dictionary_size": 1018674,
+  "dictionary_sha256": "281af278ca1d71f3ce9500426b26c19d152a14852ad17649c540f0df26e6872e",
+  "routes": 756736,
+  "systems": 642468864,
+  "shape": [
+    3,
+    2,
+    6,
+    2,
+    849
+  ],
+  "cells": 61128,
+  "consistent_sha256": "951f8074e7f9884d250e576f1f8fda5baefc6040601316c4bad3f468d8cfbde1",
+  "mismatched_cells": 0,
+  "one_two_consistent": [
+    192,
+    9319898
+  ],
+  "one_two_projection_rejects": [
+    0,
+    9076253
+  ],
+  "one_two_whole_layer_rejects": [
+    0,
+    243645
+  ],
+  "one_two_exact_joins": [
+    192,
+    0
+  ],
+  "one_two_by_first_width": [
+    [
+      24,
+      836862
+    ],
+    [
+      4,
+      1399928
+    ],
+    [
+      164,
+      7083108
+    ]
+  ],
+  "witnesses": []
+}

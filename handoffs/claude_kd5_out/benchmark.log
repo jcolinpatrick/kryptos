@@ -1,0 +1,16 @@
+09:27:31 INFO indexes built in 69.5 s: 1018674 words, 4 reference indexes, 2 x 123670399 triple-index and 2 x 265575852 quadruple-index entries
+{"python": "3.12.3", "numpy": "2.4.3", "numba": "0.65.0", "cpu_flags_subset": "sse4_2 popcnt avx avx2 bmi2 avx512f avx512bw", "usable_cpus": 28, "workers": 0, "affinity": "none", "native_threads": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1", "NUMBA_NUM_THREADS": "1"}}
+workers 14: 176 jobs (22 tasks x 8 classes), 955,190,016 systems, wall 35.6 s, cpu 459.5 s, 26,847,871 systems/s; projected full pass 318.7 min wall, 68.6 CPU-hours; to reference 879 systems / 2706 variant screens, reference seconds 0.4, survivors 0
+workers 20: 176 jobs (22 tasks x 8 classes), 955,190,016 systems, wall 27.3 s, cpu 474.6 s, 35,000,171 systems/s; projected full pass 244.5 min wall, 70.9 CPU-hours; to reference 879 systems / 2706 variant screens, reference seconds 0.5, survivors 0
+workers 22: 176 jobs (22 tasks x 8 classes), 955,190,016 systems, wall 24.2 s, cpu 473.2 s, 39,490,643 systems/s; projected full pass 216.7 min wall, 70.6 CPU-hours; to reference 879 systems / 2706 variant screens, reference seconds 0.5, survivors 0
+  class 0 ('KA', 'KA', 1, 'all'): kernel 5.06 s/task, reference 0.011 s/task, consistent 3,821,435, not rejected two-keyword 0
+  class 1 ('KA', 'KA', -1, 'all'): kernel 5.12 s/task, reference 0.005 s/task, consistent 3,817,408, not rejected two-keyword 0
+  class 2 ('AZ', 'AZ', 1, 'all'): kernel 5.58 s/task, reference 0.004 s/task, consistent 3,820,933, not rejected two-keyword 0
+  class 3 ('AZ', 'AZ', -1, 'all'): kernel 5.50 s/task, reference 0.001 s/task, consistent 3,822,142, not rejected two-keyword 0
+  class 4 ('KA', 'AZ', 1, 'one'): kernel 0.05 s/task, reference 0.001 s/task, consistent 153, not rejected two-keyword 0
+  class 5 ('KA', 'AZ', -1, 'one'): kernel 0.06 s/task, reference 0.000 s/task, consistent 87, not rejected two-keyword 0
+  class 6 ('AZ', 'KA', 1, 'one'): kernel 0.05 s/task, reference 0.001 s/task, consistent 89, not rejected two-keyword 0
+  class 7 ('AZ', 'KA', -1, 'one'): kernel 0.05 s/task, reference 0.001 s/task, consistent 121, not rejected two-keyword 0
+class 1: consistency on 2 tasks with full rank accounting: observed 391,934, expected 391,480.2, ratio 1.0012
+class 2: consistency on 2 tasks with full rank accounting: observed 391,080, expected 391,480.2, ratio 0.9990
+fastest: 22 workers

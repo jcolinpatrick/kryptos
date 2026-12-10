@@ -1,0 +1,56 @@
+{
+ "hypothesis_id": "E-CRIB-77",
+ "family": "crib_analysis",
+ "verdict": "disproved",
+ "reason": "T1 disproved (0 exact, 0 slip survivors, 0 language passes); T2 disproved (score -5.973, p_emp 0.4186, power 1.000)",
+ "scope_eliminated": "K4 read from behind the cut-through copper (RKBO, then each 31-letter carved row reversed): periodic additive key over 8 AZ/KA cells x 2 layer orders, exact at periods 1-11 and with <= 2 tableau-neighbour slips at periods 1-8; English-like running key (12 cells x 2 key orders, crib-aligned key letters scored by quadgrams).",
+ "scope_not_eliminated": "other readings; keyword-mixed alphabets beyond AZ/KA; non-English or reversed running keys; periodic keys above the identifiable periods; further transposition layers; nulls/masks; > 2 slips; English running keys whose crib fragments score poorly.",
+ "spec_hash": "7934ab33b01318996c2049f4349bf575cc2ebd3219f565e5dd05f98346d5e697",
+ "universe_hash": "4f79a06f050c9b54324f6c967f62ebe53bafd44f04074e461c8acff95f6b2713",
+ "assumption_bundle": [
+  "carved row starts within K4: 0, 4, 35, 66 (CIA transcription, IMG_1095)",
+  "0-indexed cribs 21-33, 63-73",
+  "AZ and KA alphabets; key letter in the ca alphabet for T2",
+  "null = letter-preserving shuffles of carved CT, seeds 770001-771000",
+  "T1 budget 56.41 bits; reading counted as 0 bits (single frozen reading)"
+ ],
+ "stop_rule": "exhaustive",
+ "null_baseline": {
+  "method": "letter-preserving shuffle, same reading",
+  "n_samples": 1000
+ },
+ "multiplicity_correction": "T1 bit budget; T2 max over 24 configurations in real and null alike",
+ "kernel_verified": false,
+ "kernel_verified_note": "no candidate plaintext (0 T1 survivors; T2 not flagged)",
+ "reproduction_command": "PYTHONPATH=src python3 -u scripts/crib_analysis/e_crib_77_from_behind_reading.py --all",
+ "artifact_paths": [
+  "docs/campaigns/from_behind_reading_prereg_2026_12_02.md",
+  "scripts/crib_analysis/e_crib_77_from_behind_reading.py",
+  "results/e_crib_77/ (local, gitignored)"
+ ],
+ "audit_dependencies": [],
+ "prereg_sha256_frozen": "f0060547cc37560e451da8bac863ddc38516c0b40d9cd0d1711fd6a08539cba7",
+ "engine_sha256": "a7ac46238dcf4a2e4004c117a231ecee0c9ce3475a3b55b8665c530cf04e92f8",
+ "key_numbers": {
+  "t1_real_exact": 0,
+  "t1_real_slip": 0,
+  "t1_min_slip_histogram": {
+   "99": 176
+  },
+  "t1_controls": "200/200",
+  "t2_real": -5.972611066666665,
+  "t2_config": "AZ/AZ/vig/ct_index",
+  "t2_p_emp": 0.41858141858141856,
+  "t2_power": 1.0,
+  "t2_null_mean": -5.986063822844443,
+  "t2_null_max": -5.284875533333333,
+  "null_t1_survivors_total": 0,
+  "replication_direct_frame": {
+   "exact": [],
+   "slip": []
+  }
+ },
+ "started_at": "2026-12-02T13:41:50-05:00",
+ "ended_at": "2026-12-02T13:42:19-05:00",
+ "exit_code": 0
+}

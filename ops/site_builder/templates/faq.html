@@ -11,7 +11,7 @@
 <details open>
   <summary>Is Kryptos K4 solved?</summary>
   <p>
-    No. As of September 2026, K4 remains unsolved after more than 35 years: no one has
+    No. As of December 2026, K4 remains unsolved after more than 35 years: no one has
     published its plaintext or its encryption method. In September 2025 two writers,
     Jarett Kobek and Richard Byrne, found scrambled strips of the plaintext among
     Sanborn&rsquo;s papers at the Smithsonian&rsquo;s Archives of American Art. Sanborn
@@ -33,7 +33,7 @@
     There are an astronomically large number of possible methods that could
     produce the 24 known letters, far too many to test one by one.
     Solving K4 requires identifying the specific <em>method</em>, not just
-    trying all keys &mdash; and the public evidence currently available
+    trying all keys, and the public evidence currently available
     is not specific enough to identify that method.
     (At the 1990 dedication Sanborn said there are &ldquo;two systems of enciphering the
     bottom text&rdquo;. The bottom half of the panel holds both K3 and K4, so how that applies
@@ -47,15 +47,17 @@
   <summary>What has already been tried?</summary>
   <p>
     {{ total_experiments }} recorded experiments covering {{ total_configs_disproven }}
-    configurations have been run, testing every major classical cipher family:
+    configurations have been run, testing many classical cipher families:
     Vigen&egrave;re, Beaufort, columnar transposition, Playfair, Bifid, running
     keys, and more. The standard single-layer classical ciphers have been eliminated
     under direct positional correspondence (where ciphertext position N maps
     directly to plaintext position N), with some gaps still open in our published record,
     including running keys taken from texts we have not tested; repeating-key ciphers that use two
-    different keyword-mixed alphabets; a Gromark cipher with keyed alphabets on both sides;
-    keys longer than our checks cover (for example, repeating keys of 27 to 29 letters, or 53
-    or more); and Trifid and Bifid on a 6&times;6 square, whose tests were not conclusive. These eliminations do not rule out the
+    different mixed alphabets (ruled out at 18 of the 26 key lengths whatever the alphabets; open at 8, 13,
+    16, 19, 20, 23, 24 and 26); a Gromark cipher with two different mixed alphabets (ruled out only for
+    the keyword-alphabet pairs we have checked); keys longer than our checks cover (for example,
+    repeating keys of 27 to 29 letters, or 53 or more); and Trifid and Bifid on a 6&times;6 square outside
+    the block lengths our published records cover (9 to 14). These eliminations do not rule out the
     same families as one layer of a multi-layer construction.
     <a href="/browse/">Browse the full database</a> to see what has been tested.
   </p>
@@ -110,7 +112,7 @@
     running for the entire age of the universe, you&rsquo;d barely scratch the surface.
   </p>
   <p>
-    This is why we test <strong>structured</strong> rearrangement methods &mdash; methods a
+    This is why we test <strong>structured</strong> rearrangement methods: methods a
     human could describe with a rule (like &ldquo;write into 8 columns, read them in
     this order&rdquo;). We assume that a human encryptor like Sanborn used a describable
     method, not a random shuffling.
@@ -144,9 +146,10 @@
     ciphers on the standard or KRYPTOS alphabet (impossible at every key length from 1
     to 26), self-keying ciphers with a starting key of up to 25 letters, and running keys
     from 60,000+ publicly available English texts (about 53 billion position-checks in
-    this reading). Some ciphers built on keyword-mixed alphabets are not yet ruled out in our
-    published record: repeating-key ciphers that use two different mixed alphabets, and a
-    Gromark cipher with keyed alphabets on both sides. By April
+    this reading). Some ciphers built on mixed alphabets are only partly ruled out:
+    repeating-key ciphers that use two different mixed alphabets (of key lengths 1 to 26, open at 8, 13,
+    16, 19, 20, 23, 24 and 26), and a Gromark cipher with two different mixed alphabets (ruled out only
+    for the keyword-alphabet pairs we have checked). By April
     2026 we had also enumerated 105,692 two-layer compositions and 838,350 non-columnar
     three-layer compositions within our registered layer families with no
     signal above noise. Classical cipher space has infinite variation, so this

@@ -7,6 +7,7 @@ import re
 import sqlite3
 import sys
 import tomllib
+import dataclasses
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 from typing import Any
@@ -40,6 +41,26 @@ class SiteElimination:
     scope_limitations: str = ""
     assumptions: str = ""
     repro_command: str = ""
+    # What the command needs and costs (runtime, memory, extra packages), shown
+    # under it. Without this a visitor cannot tell a 4-second check from a
+    # run that needs 22 cores and 23 GB.
+    repro_note: str = ""
+    # Set when a later audit withdrew this record's conclusion (wrong input
+    # text, a check that does not hold for the model, a retired assumption).
+    # Shown in a notice at the top of the page; the verdict override that goes
+    # with it should be INCONCLUSIVE, since a withdrawn test rules nothing out.
+    withdrawn_note: str = ""
+    # A correction that touches only part of the record (one arm of a test, a
+    # comparison it made). Shown in the same place under the heading "Note."
+    correction_note: str = ""
+    # True when the title was written by hand in an overrides file. Such a
+    # title is shown as written: the clean-up for raw script names would cut
+    # it at a colon or at 110 characters.
+    title_locked: bool = False
+    title_before_override: str = ""
+    # True removes the record from the site altogether. For entries that are
+    # not K4 experiments (tool output, run logs) or exact duplicates.
+    hidden: bool = False
     truth_tag: str = ""
     artifact_path: str = ""
     date_tested: str = ""
@@ -100,6 +121,7 @@ def _normalize_verdict(raw: str) -> str:
     # in overrides.toml still wins where the operator judged otherwise.
     if v.startswith(("OPEN", "LIKELY_OPEN", "VIABLE", "NARROW_RESIDUAL",
                      "SURVIVORS_PRESENT", "DETECTOR_UNDERPOWERED",
+                     "UNDERDETERMINED", "FEASIBLE_BUT_WEAK",
                      "INCONCLUSIVE")):
         return "INCONCLUSIVE"
 
@@ -298,8 +320,9 @@ def load_overrides(overrides_path: str) -> dict[str, dict[str, Any]]:
             data = tomllib.load(f)
         return data.get("elimination", {})
     except Exception as e:
-        print(f"  [WARN] Failed to load overrides from {overrides_path}: {e}")
-        return {}
+        # A broken overrides file silently drops every hand-written correction,
+        # so it stops the build instead of printing a warning.
+        raise SystemExit(f"Overrides file does not parse, build stopped: {overrides_path}: {e}")
 
 
 def _parse_tags(raw: str | list | None) -> list[str]:
@@ -634,6 +657,12 @@ def build_eliminations_from_results(
                 configs_tested = int(val)
 
         script = _detect_experiment_script(exp_id, scripts_dir)
+        # A command stored with the record names its script exactly; that beats
+        # the name-based guess, which can pick an unrelated file (E-WH matched
+        # e_wheatstone_clock_01.py, a withdrawn script, by its first letters).
+        _repro_paths = re.findall(r"(?<![\w./-])[\w./-]+?\.py", str(res.get("repro_command", res.get("repro", ""))))
+        if _repro_paths and os.path.exists(os.path.join(os.path.dirname(scripts_dir), _repro_paths[0])):
+            script = _repro_paths[0]
         repro_cmd = res.get("repro_command", res.get("repro", ""))
         if not isinstance(repro_cmd, str):
             repro_cmd = ""
@@ -699,20 +728,27 @@ def apply_overrides(
             "title", "description", "category", "subcategory", "cipher_type",
             "period_range", "key_model", "transposition_family", "alphabet",
             "confidence_tier", "scope_limitations", "assumptions",
-            "repro_command", "truth_tag", "verdict",
+            "repro_command", "repro_note", "withdrawn_note", "correction_note", "truth_tag", "verdict",
             "configs_tested", "best_score", "plain_summary",
         ):
             if attr in ovr:
                 value = ovr[attr]
                 if attr == "verdict":
                     value = _normalize_verdict(str(value))
+                if attr == "title" and "description" not in ovr:
+                    elim.title_before_override = elim.title
                 setattr(elim, attr, value)
+                if attr == "title":
+                    elim.title_locked = True
 
         # TOML has no null, so an override says "this record has no crib score"
         # (a proof, or a test that is not a decryption) with no_score = true.
         # The page then shows N/A instead of "0 / 24, no better than random".
         if ovr.get("no_score"):
             elim.best_score = None
+
+        if ovr.get("hidden"):
+            elim.hidden = True
 
         if "tags" in ovr:
             # Merge, don't replace
@@ -872,6 +908,18 @@ def load_all(
     # 3) Load overrides
     overrides = load_overrides(overrides_path)
     print(f"  Manual overrides: {len(overrides)}")
+    # Corrections from dated accuracy reviews live in their own files so each
+    # review stays auditable as one unit. They are applied on top of
+    # overrides.toml field by field: a review file wins where both set a field.
+    review_dir = os.path.dirname(overrides_path)
+    for name in sorted(os.listdir(review_dir)):
+        if not (name.startswith("overrides_review_") and name.endswith(".toml")):
+            continue
+        review = load_overrides(os.path.join(review_dir, name))
+        for eid, fields in review.items():
+            overrides.setdefault(eid, {})
+            overrides[eid] = {**overrides[eid], **fields}
+        print(f"  Review overrides ({name}): {len(review)}")
 
     # 4) Parse docs
     tier_assignments = parse_elimination_tiers(tiers_doc)
@@ -895,6 +943,13 @@ def load_all(
 
     # 7) Apply overrides
     apply_overrides(site_elims, overrides)
+
+    # 7b) Drop records an override marks hidden (not K4 experiments, or
+    # duplicates of another page). They get no page and enter no count.
+    _hidden = [e.id for e in site_elims if e.hidden]
+    if _hidden:
+        site_elims = [e for e in site_elims if not e.hidden]
+        print(f"  Hidden by override: {len(_hidden)} ({', '.join(sorted(_hidden))})")
 
     # 8) Apply tier assignments where possible
     for elim in site_elims:
@@ -929,8 +984,23 @@ def load_all(
             seen_slugs[base] = 0
 
     # 10) Humanize raw script-name titles for public display
+    stale_descriptions = 0
     for elim in site_elims:
-        elim.title = _humanize_title(elim)
+        if not elim.title_locked:
+            elim.title = _humanize_title(elim)
+        elif elim.title_before_override and elim.description:
+            # What the page title would have been without the override. If the
+            # stored description is only that old title, drop it.
+            probe = dataclasses.replace(elim, title=elim.title_before_override)
+            old_title = _humanize_title(probe).rstrip(".")
+            if old_title.endswith("..."):
+                old_title = old_title[:-3]
+            norm = lambda t: "".join(ch.lower() for ch in t if ch.isalnum())
+            d, o, r = norm(elim.description), norm(old_title), norm(elim.title_before_override)
+            if d and (d == o or d == r or (o and o.startswith(d)) or (len(o) > 40 and d.startswith(o) and len(d) - len(o) < 10)):
+                elim.description = ""
+                stale_descriptions += 1
+    print(f"  Old titles dropped from under corrected titles: {stale_descriptions}")
 
     # Note: plain-English summaries are generated AFTER categorization in build.py
     # (since they depend on category/subcategory assignments)
@@ -1024,7 +1094,11 @@ def _truncate_title(title: str) -> str:
     first = re.split(r"(?<=[.!?])\s", title)[0]
     if len(first) <= 110:
         return first.rstrip(".")
-    return first[:107].rstrip() + "..."
+    # Cut at a word boundary. A mid-word cut ("could not sw...") left the rest
+    # of the word to surface as a description fragment ("Eep, under ...").
+    cut = first[:108]
+    cut = cut[:cut.rfind(" ")] if " " in cut else first[:107]
+    return cut.rstrip(" ,;:(-/+") + "..."
 
 
 def _is_degenerate_title(title: str) -> bool:
@@ -1135,7 +1209,7 @@ _PLAIN_CATEGORY_DESCRIPTIONS: dict[str, str] = {
     "fractionation": "breaking letters into pieces, scrambling, and reassembling",
     "multi-layer": "combining multiple encryption methods",
     "key-models": "different ways of generating the secret key",
-    "bespoke": "non-standard or physically-inspired methods",
+    "bespoke": "an idea outside the standard cipher families",
 }
 
 
@@ -1178,7 +1252,8 @@ def _extract_specific_detail(elim: SiteElimination) -> str:
     # Truncate to first sentence if long
     first_sentence = text.split('. ')[0].split('; ')[0]
     if len(first_sentence) > 200:
-        first_sentence = first_sentence[:197] + "..."
+        cut = first_sentence[:198]
+        first_sentence = (cut[:cut.rfind(" ")] if " " in cut else cut).rstrip(" ,;:(-/+")
 
     return first_sentence.strip().rstrip('.')
 
@@ -1210,7 +1285,7 @@ def _generate_plain_summary(elim: SiteElimination) -> str:
     title_raw = (elim.title or "").strip()
     title_norm = _norm(title_raw)
     specific_norm = _norm(specific)
-    if specific_norm and title_norm:
+    if specific_norm and title_norm and not title_raw.endswith("..."):
         if specific_norm == title_norm:
             specific = ""
         elif title_norm.startswith(specific_norm) and len(title_norm) - len(specific_norm) < 10:
@@ -1359,6 +1434,10 @@ def _clear_redundant_description(elim: SiteElimination) -> None:
 
     title_raw = elim.title.strip()
     desc_raw = elim.description.strip()
+    # A shortened title is not a prefix to strip: what would be left is the
+    # tail of a cut sentence. Keep the full description instead.
+    if title_raw.endswith("..."):
+        return
     title_norm = _norm(title_raw)
     desc_norm = _norm(desc_raw)
     if not title_norm or not desc_norm:

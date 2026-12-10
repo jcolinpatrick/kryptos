@@ -8,6 +8,85 @@ returns an explicit epistemic outcome.
 
 ## Available harnesses
 
+### `h_slip_tolerant_keystream_harness.py`
+
+The **slip-tolerant keystream** family. Tests the hypothesis that Sanborn
+hand-executed a short periodic key (ground truth: K1 period 10, K2 period 8)
+across 97 characters and lost his place once or twice, producing a keystream
+that is periodic with one or more discontinuities:
+
+```
+idx(i) = (i + SUM of deltas d_j for slips s_j <= i) mod p
+k[i]   = key[idx(i)]
+```
+
+`delta = -1` models a repeated key letter, `+1` a skipped one. Two slips with
+opposite deltas model "slipped, then caught himself".
+
+**Admissibility.** The standing elimination quantifies over `k[i] = key[i mod p]`.
+A slipped keystream is not of that form, so this is outside its scope. It is
+distinct from `e_interrupted_key_vig_01`, whose eight models all use
+*data-dependent* stepping driven by `CT[i]` and which never enumerated
+full-alphabet keys of length 5-26.
+
+**HEADLINE RESULT: a counting bound kills the hypothesis outright.**
+`k[i] = key[idx(i)]` maps key slots onto crib positions, so the number of key
+slots cannot be smaller than the number of *distinct* keystream values the cribs
+force. No choice of `idx` -- any number of slips, at any positions -- can change
+that. The Bean-valid universe takes only two distinct-value counts, 12 and 14,
+so **p >= 12 always**. K1 used period 10 and K2 used period 8: both are below the
+bound, so no amount of slipping rescues the motivating scenario. This is a
+one-line counting argument that subsumes every sweep below.
+
+**Method: deductive, not statistical.** Every configuration is *decided*, never
+scored. The Bean sets admit exactly 624 valid keystreams at the 24 crib
+positions, so a configuration is feasible **iff** some Bean-valid vector is
+constant on every block of the induced residue partition. A sound cheap
+pre-filter (an inequality pair landing in one residue class) prunes before the
+full 624-scan; `is_feasible_reference` is the unoptimized oracle and the test
+suite pins their agreement.
+
+Modes: `--self-test` (controls), `--benchmark`, and the sweep itself.
+
+| Result | Value |
+|---|---|
+| 0 slips | 0 survivors (reproduces the standing elimination) |
+| 1 slip | 34 / 5,018 survive, period 26 only |
+| 2 slips | 3,584 / 479,258 survive, period 26 only |
+| 3 slips | 221,060 / 30,198,298 survive, periods 25 and 26 only |
+
+Sanborn's demonstrated period band (7-11) has **zero** survivors at every slip
+budget, as the counting bound requires. The period-26 survivors are
+residue-degenerate: 87% place every crib position in its own residue class, so
+feasibility restates "24 items fit in 26 bins" rather than identifying a cipher.
+
+**Matched null (shuffled CT, 500 trials, crib positions and content fixed).**
+Real K4 survivor counts sit *below* the null mean at every variant, so the
+survivors are a property of the parameter count, not of K4:
+
+| variant | real | null mean | null sd | p |
+|---|---|---|---|---|
+| vigenere | 31 | 34.45 | 17.36 | 0.641 |
+| beaufort | 31 | 34.45 | 17.36 | 0.641 |
+| var_beaufort | 33 | 34.43 | 17.42 | 0.094 |
+
+**Coverage honesty.** Raw `(p, s, d)` triples overcount badly: 5,018 raw configs
+collapse to only **1,095 distinct partitions**, because a slip before the first
+crib position is a pure key rotation and a slip after the last is invisible.
+Report distinct partitions, never raw configs.
+
+**Known limitations (not closed by this harness).**
+1. A novice is at least as likely to drop or duplicate a *plaintext* letter,
+   which changes CT length and moves the crib positions. That model is invisible
+   here, and PT length is an open question in this project.
+2. K1 and K2 were Quagmire III, not plain Vigenere. The frozen Bean sets are
+   AZ-derived; a KA-indexed (Quagmire) treatment raises the period floor further,
+   to 14-16, which only strengthens the negative.
+3. Scope is inherited from the periodic proof it extends: direct CT[i]->PT[i],
+   fixed length 97, additive key model, cribs at 21-33 / 63-73.
+
+Per the rules below, this harness does **not** write to `exhaustion_log.json`.
+
 ### `h_624_73_nullmask_harness.py`
 
 The 73-real / 24-null / Bean-admissibility family. Tests the hypothesis
@@ -33,6 +112,7 @@ scorer initializer. Default worker count is `max(1, cpu_count() - 2)`.
 | `INCONCLUSIVE_BUDGET`    | Budget or time limit hit before full coverage. Partial data; do NOT treat as elimination.   |
 | `INCONCLUSIVE_TOOLING`   | Required tooling (e.g. quadgram scorer) unavailable. No epistemic conclusion.               |
 | `CANDIDATE_SIGNAL`       | At least one survivor at or above `SIGNAL_THRESHOLD`. **Not** a solution claim. Route through normal Day 5/6 alert + stat-audit + provenance gates before any promotion. |
+| `UNINFORMATIVE`          | Full finite coverage completed, but the harness cannot discriminate within its own assumptions (e.g. the frozen Bean sets are N/A because a transposition moved a crib coordinate). **Not** an elimination and **not** a budget problem. |
 | `ERROR`                  | Unhandled failure; see `notes` in output JSON.                                              |
 
 #### Rules for controller integration

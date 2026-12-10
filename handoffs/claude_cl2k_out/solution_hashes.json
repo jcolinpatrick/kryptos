@@ -1,0 +1,264 @@
+{
+ "source": "handoffs/claude_cl2k_out/cells.json",
+ "code_sha256": "3be9d8e941c182e822d6c60ca19e5290fc139502ffeb0ecf6282d19ed84fce69",
+ "cells": {
+  "M_AZ": {
+   "equations": 11,
+   "pairs": [
+    [
+     21,
+     30
+    ],
+    [
+     21,
+     64
+    ],
+    [
+     22,
+     31
+    ],
+    [
+     23,
+     32
+    ],
+    [
+     24,
+     28
+    ],
+    [
+     24,
+     33
+    ],
+    [
+     25,
+     68
+    ],
+    [
+     26,
+     71
+    ],
+    [
+     27,
+     65
+    ],
+    [
+     66,
+     70
+    ],
+    [
+     69,
+     72
+    ]
+   ],
+   "rhs": [
+    1,
+    19,
+    25,
+    1,
+    22,
+    23,
+    3,
+    15,
+    0,
+    4,
+    3
+   ],
+   "solutions": 3,
+   "one_to_one": 0,
+   "sha256": "fe803c04db6b89a6bac0020fda8974277e87a383741ba5c87133393e0d981df6",
+   "first": "16|AZ+PLAYMAKER@2|AZ-NEUROMYOPATHIC@7",
+   "last": "23|AZ-EQUANIMOUSLY@1|KA+DETRACTIVENESS@1"
+  },
+  "M_KA": {
+   "equations": 11,
+   "pairs": [
+    [
+     21,
+     30
+    ],
+    [
+     21,
+     64
+    ],
+    [
+     22,
+     31
+    ],
+    [
+     23,
+     32
+    ],
+    [
+     24,
+     28
+    ],
+    [
+     24,
+     33
+    ],
+    [
+     25,
+     68
+    ],
+    [
+     26,
+     71
+    ],
+    [
+     27,
+     65
+    ],
+    [
+     66,
+     70
+    ],
+    [
+     69,
+     72
+    ]
+   ],
+   "rhs": [
+    1,
+    16,
+    9,
+    5,
+    5,
+    10,
+    10,
+    18,
+    0,
+    3,
+    11
+   ],
+   "solutions": 1,
+   "one_to_one": 0,
+   "sha256": "eb8af90503e553549b98440c1ef51b3988c04f0ca994990a9e409837aa63f963",
+   "first": "12|AZ+VACATIONLESS@1|KA+NONEXPANDABLE@10",
+   "last": "12|AZ+VACATIONLESS@1|KA+NONEXPANDABLE@10"
+  },
+  "D_AZ": {
+   "equations": 10,
+   "pairs": [
+    [
+     21,
+     71
+    ],
+    [
+     23,
+     28
+    ],
+    [
+     24,
+     66
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     27,
+     65
+    ],
+    [
+     27,
+     72
+    ],
+    [
+     29,
+     63
+    ],
+    [
+     31,
+     73
+    ],
+    [
+     32,
+     33
+    ],
+    [
+     67,
+     68
+    ]
+   ],
+   "rhs": [
+    16,
+    25,
+    8,
+    25,
+    0,
+    15,
+    6,
+    16,
+    25,
+    21
+   ],
+   "solutions": 206,
+   "one_to_one": 2,
+   "sha256": "3840bb7a66fe6a9f78b40ae9d725edaa0b129f42db2b190dfb4f38e708464b92",
+   "first": "0|AZ+EXCANDESCENCY@1|AZ-SWORDOGRAPHY@10",
+   "last": "9|KA-COLLAGEN@5|KA-URCEOLARIANS@1"
+  },
+  "D_KA": {
+   "equations": 10,
+   "pairs": [
+    [
+     21,
+     71
+    ],
+    [
+     23,
+     28
+    ],
+    [
+     24,
+     66
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     27,
+     65
+    ],
+    [
+     27,
+     72
+    ],
+    [
+     29,
+     63
+    ],
+    [
+     31,
+     73
+    ],
+    [
+     32,
+     33
+    ],
+    [
+     67,
+     68
+    ]
+   ],
+   "rhs": [
+    6,
+    2,
+    13,
+    14,
+    0,
+    18,
+    6,
+    7,
+    2,
+    22
+   ],
+   "solutions": 126,
+   "one_to_one": 2,
+   "sha256": "e7816c468a560ff086c2dcd4706a79fd5ec7858817265c4f1885722f06d9b1dc",
+   "first": "0|AZ+GESTATING@1|AZ+TANTALISES@3",
+   "last": "9|AZ-PELECANIFORMS@8|KA-GUGGLINGS@6"
+  }
+ }
+}

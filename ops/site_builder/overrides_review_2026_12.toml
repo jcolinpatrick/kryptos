@@ -1,0 +1,1973 @@
+# Corrections from the 2026-12-10 accuracy review of the whole site.
+# Generated from review findings that passed a second, adversarial
+# verification; the tag above each section is the finding's reference in
+# the review working files. The loader applies this file
+# on top of overrides.toml: where both set a field, the value here wins.
+# To change a page, edit the value here (or delete the line to fall back).
+
+# packD[2]
+[elimination."0f653c9b5926"]
+plain_summary = "Tried 200 of the 117,413 possible start points in a Project Gutenberg text (eBook 59783, Tutankhamen and the Discovery of His Tomb, by G. Elliot Smith) as a running key in Variant Beaufort form, applied directly to the carved text. The count is of the file as downloaded, so it includes Project Gutenberg's own header and licence text. Best 3 of 24 known letters, which is chance level. This text was earlier labelled a Carter edition. It is a different book and does not contain the passage that K3 paraphrases."
+scope_limitations = ["The other 117,213 start points in this text, which this record did not try", "Other texts, other cipher forms, and any letter rearrangement"]
+title = "Running key from a Project Gutenberg book on the Tutankhamun discovery, Variant Beaufort form (200 sampled start points)"
+
+# packD[1]
+[elimination."3ba88a9ad30b"]
+plain_summary = "Tried 200 of the 117,413 possible start points in a Project Gutenberg text (eBook 59783, Tutankhamen and the Discovery of His Tomb, by G. Elliot Smith) as a running key in Beaufort form, applied directly to the carved text. The count is of the file as downloaded, so it includes Project Gutenberg's own header and licence text. Best 3 of 24 known letters, which is chance level. This text was earlier labelled a Carter edition. It is a different book and does not contain the passage that K3 paraphrases."
+scope_limitations = ["The other 117,213 start points in this text, which this record did not try", "Other texts, other cipher forms, and any letter rearrangement"]
+title = "Running key from a Project Gutenberg book on the Tutankhamun discovery, Beaufort form (200 sampled start points)"
+
+# packD[10]
+[elimination."57da149673a5"]
+plain_summary = "Tried 200 of the 287,417 possible start points in an OCR copy of Howard Carter's The Tomb of Tut-ankh-Amen, vol. 1, as a running key in Variant Beaufort form, applied directly to the carved text. Best 4 of 24 known letters, which is chance level. Every start point of this text is covered by a later record (E-CARTER-TOMB-DEEP-01), in which no start point reached 8 of 24."
+scope_limitations = ["The other 287,217 start points, which this record did not try", "Any letter rearrangement before or after the key step"]
+title = "Running key from Carter's The Tomb of Tut-ankh-Amen, vol. 1 (OCR text), Variant Beaufort form (200 sampled start points)"
+
+# packC[32]
+[elimination."72+1 delimiter hypothesis"]
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packC[33]
+[elimination."72+1 delimiter hypothesis v2"]
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packD[9]
+[elimination."9b4589d90bba"]
+plain_summary = "Tried 200 of the 287,417 possible start points in an OCR copy of Howard Carter's The Tomb of Tut-ankh-Amen, vol. 1, as a running key in Vigenere form, applied directly to the carved text. Best 4 of 24 known letters, which is chance level. Every start point of this text is covered by a later record (E-CARTER-TOMB-DEEP-01), in which no start point reached 8 of 24."
+scope_limitations = ["The other 287,217 start points, which this record did not try", "Any letter rearrangement before or after the key step"]
+title = "Running key from Carter's The Tomb of Tut-ankh-Amen, vol. 1 (OCR text), Vigenere form (200 sampled start points)"
+
+# packE[39]
+[elimination."A1-SCORE-CONDITIONED-NULL"]
+category = "bespoke"
+plain_summary = "The search that had picked 17 'filler' positions in K4 was re-run on K4 and on 300 control texts of three kinds. K4's result (11 distinct letters at the chosen positions) was ordinary: 17% to 29% of control texts scored as low or lower. On this result the 7-letter palette and the 17-position mask were retired on 2026-04-01."
+title = "Re-running the search behind the 7-letter filler palette on control texts (pattern retired)"
+
+# packB[58]
+[elimination."AGENT-K4-KEYSTREAM-LANGUAGE-SCAN"]
+no_score = true
+plain_summary = "Compared the letter mix of the 24 key letters implied by the known words with several languages, on the idea that the key might be ordinary text, and slid four short stand-in texts written into the script (254 to 512 letters each) along K4 with no fit. This is a comparison on 24 letters. It ruled nothing out and found no key text."
+title = "Which language do the 24 known key letters look like? (letter-frequency comparison)"
+
+# packE[41]
+[elimination."ALL-LEADS-BLITZ-RESULTS"]
+category = "key-models"
+plain_summary = "A batch of 15 follow-up ideas, mostly texts used as running keys (speeches, the Carter excavation text, the tableau, the Morse text) plus keyword and grid-parameter sweeps. The record keeps only 55 results, from three of the ideas; the best matched 7 of 24 known letters."
+title = "Batch test of 15 follow-up ideas (running keys, tableau reads, keyword sweeps)"
+
+# packC[12]
+[elimination."AUDIT-SBP015-AMSCO-RECHECK"]
+plain_summary = "Re-check of an earlier claim about AMSCO, Nihilist and swapped columnar transpositions with a repeating key (561,280 rearrangements: every column order at width 8, and 20,000 sampled per type at each width from 9 to 13). No rearrangement checked can match more than 23 of the 24 known letters at key lengths 1 to 24. Full matches are possible only at key lengths 25 and 26, where a key fits almost any text. The earlier wording that no setting passes the Bean check is withdrawn, because that check does not hold after a rearrangement. Widths 9 to 13 are a sample, not a proof."
+title = "Re-check of AMSCO, Nihilist and swapped columnar at widths 8 to 13 with a repeating key"
+
+# packB[38]
+[elimination."BCL-PALETTE-KEYSTREAM"]
+no_score = true
+plain_summary = "Looked at the key letters a Beaufort cipher would need under BERLINCLOCK. Seven of the first eight fall in a seven-letter set (B, G, I, K, O, W, Z) once proposed as filler letters. That set was chosen after looking at the same data and was withdrawn in April 2026 as a selection artifact, so the count is not evidence about K4. This record is a letter count, not a search for the plaintext."
+scope_limitations = "Any cipher method: this record describes a letter pattern that was later withdrawn and rules nothing out"
+title = "Key letters under BERLINCLOCK compared with a withdrawn seven-letter filler set"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This analysis counted key letters against a seven-letter set of filler letters that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packB[6]
+# packD[32]: text-check notice
+[elimination."BEAN-KEYSTREAM/RESULTS"]
+correction_note = "The script behind this record used its own copy of the K1, K2 or K3 text, and that copy does not match the real text. Any part of the result that used that copy is withdrawn (text check closed 2026-11-30)."
+no_score = true
+plain_summary = "Starting from the 24 key letters implied by the known words, this filled in the other 73 by several rules (smooth interpolation, number sequences, and trial-and-error improvement) and scored the resulting text for how English-like it is. The known words are fixed in place by construction, so a count of known letters matched does not apply. The best outputs are not readable. This record rules nothing out."
+scope_limitations = "Any running-key cipher: with 73 free key letters any text can be produced, so this record rules nothing out; Anything that depends on the real K1 and K3 texts: the script used its own copies, which depart from the real texts; Key patterns other than the one used as a guide here (key values in multiples of five on the KRYPTOS alphabet), which was withdrawn in April 2026"
+title = "Filling in a full key from the 24 known key letters (search for readable text)"
+
+# packD[32]: text-check notice
+[elimination."BLITZ-WILDCARD/RESULTS"]
+correction_note = "The script behind this record used its own copy of the K1, K2 or K3 text, and that copy does not match the real text. Any part of the result that used that copy is withdrawn (text check closed 2026-11-30)."
+
+# packC[26]
+[elimination."BRUTEFORCE-7REMAINING-TASK3"]
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+title = "Every choice of 7 more filler letters added to the retired 17-position mask (full run, part 3)"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packC[27]
+[elimination."BRUTEFORCE-7REMAINING-TASKS12"]
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+title = "Choices of 7 more filler letters added to the retired 17-position mask (clustered subsets, parts 1 and 2)"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packC[25]
+[elimination."Brute-force 7 remaining null positions (consensus 17 fixed)"]
+plain_summary = "With the 17-position filler mask held fixed, tried all 231,917,400 ways to pick 7 more filler letters from the 56 other free positions, each decrypted with one fixed setting (width-7 columnar, then a Beaufort self-keying cipher keyed DEFECTOR). No choice scored above 15/24 known letters. The 17-position mask was withdrawn in April 2026, so this closes only that one model."
+title = "Every choice of 7 more filler letters added to the retired 17-position mask"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packE[43]
+[elimination."C7-SEGMENTED-PUBLIC-TAPE-2026-05-29"]
+category = "key-models"
+plain_summary = "Sixteen public texts (the K1 to K3 plaintexts and ciphertexts and the tableau, in two alphabets) were each used as a non-repeating key that is cut and restarted at a point between the two known words: 29 cut points, three cipher variants, 1,392 settings. The best matched 5 of 24 known letters, and no output read as English any better than outputs from random keys."
+title = "One public text as the key, cut and restarted between the two known words"
+
+# packB[32]
+[elimination."CIPHER-MODEL-CROSSSWEEP"]
+plain_summary = "Variations on one earlier setup: drop 24 letters assumed to be filler, undo a width-7 column rearrangement, then decipher with a self-keying Beaufort cipher started by the word DEFECTOR. That setup matches 15 of 24 known letters. 1,872 variations were tried. None scored above 15 of 24. The filler positions were chosen using the same known letters that the score counts, so 15 of 24 is not evidence, and that choice of positions was withdrawn in April 2026."
+scope_limitations = "Any arrangement of filler letters other than the 24-position masks assumed here (each is the proposed 17-position mask plus 7 more), a choice withdrawn in April 2026 as a selection artifact"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This test assumed a set of 24 filler positions, built on 17 positions that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packB[33]
+[elimination."CIPHER-MODEL-DEEP-STRUCTURAL"]
+plain_summary = "Variations on one earlier setup: drop 24 letters assumed to be filler, undo a width-7 column rearrangement, then decipher with a self-keying Beaufort cipher started by the word DEFECTOR. That setup matches 15 of 24 known letters. 11,886,547 variations were tried and none scored above 15 of 24. Most of them (11,881,376) were every possible five-letter starting key, which reached 5 of 24 at best. The filler positions were chosen using the same known letters that the score counts, so 15 of 24 is not evidence, and that choice of positions was withdrawn in April 2026."
+scope_limitations = "Any arrangement of filler letters other than the 24 positions assumed here (the proposed 17-position mask plus 7 more), a choice withdrawn in April 2026 as a selection artifact"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This test assumed a set of 24 filler positions, built on 17 positions that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packB[34]
+[elimination."CIPHER-MODEL-VARIATIONS-EXT"]
+plain_summary = "Variations on one earlier setup: drop 24 letters assumed to be filler, undo a width-7 column rearrangement, then decipher with a self-keying Beaufort cipher started by the word DEFECTOR. That setup matches 15 of 24 known letters. 421 variations were tried. Three reached 15 of 24 and none scored higher; the rest scored 8 or less. The filler positions were chosen using the same known letters that the score counts, so 15 of 24 is not evidence, and that choice of positions was withdrawn in April 2026."
+scope_limitations = "Any arrangement of filler letters other than the 24 positions assumed here (the proposed 17-position mask plus 7 more), a choice withdrawn in April 2026 as a selection artifact"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This test assumed a set of 24 filler positions, built on 17 positions that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packB[35]
+[elimination."CIPHER-MODEL-VARIATIONS-V1"]
+plain_summary = "Variations on one earlier setup: drop 24 letters assumed to be filler, undo a width-7 column rearrangement, then decipher with a self-keying Beaufort cipher started by the word DEFECTOR. That setup matches 15 of 24 known letters. 969 variations were tried. Only the starting setup reached 15 of 24; every other variation scored 6 or less. The filler positions were chosen using the same known letters that the score counts, so 15 of 24 is not evidence, and that choice of positions was withdrawn in April 2026."
+scope_limitations = "Any arrangement of filler letters other than the 24 positions assumed here (the proposed 17-position mask plus 7 more), a choice withdrawn in April 2026 as a selection artifact"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This test assumed a set of 24 filler positions, built on 17 positions that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packA[57]
+[elimination."COL6-DEFECTOR-PALETTE"]
+category = "bespoke"
+plain_summary = "Run on 73-letter texts made by removing 24 letters from K4, not on K4 as carved. The search itself chose which letters to remove, starting from 17 proposed filler positions, a proposal withdrawn in April 2026 as a selection artifact. Best match 15 of 24 known letters (keyword DEFECTOR, 7 columns), a level that searches this flexible can reach without the right key. The record supports no conclusion about K4 as carved."
+subcategory = "enrichment-analysis"
+title = "Column shuffles with keyword DEFECTOR on a 73-letter text"
+
+# packC[30]
+[elimination."COL8-NULL-MASK-TEST"]
+plain_summary = "Compared a column-based rule that marks 24 K4 letters as filler with the 17-position filler mask. The two share 8 positions. The 17-position mask was withdrawn in April 2026, so the comparison supports nothing."
+scope_limitations = "Any claim about filler letters in K4: the stored record is only a comparison with the 17-position filler mask, which was withdrawn in April 2026 as a selection artifact"
+title = "A column-based filler rule compared with the retired 17-position mask"
+
+# packE[19]
+[elimination."CORPUS_KEYSTREAM_SEARCH"]
+category = "key-models"
+correction_note = "This script's copies of the K1 and K3 plaintext depart from the real texts (found 2026-09-29), so the parts of the search that used them are withdrawn."
+plain_summary = "If K4 used a passage of text as its key (carved order, standard alphabet), that passage must contain the key letters implied at the known positions. This run searched 32 sources for them. The stored record lists no hits but also no explicit result. The parts that used this script's copies of the K1 and K3 plaintext are withdrawn."
+title = "Search of 32 sources for the key letters implied at the known positions (part withdrawn)"
+
+# packE[45]
+[elimination."CRIB-CEILING-DIRECT-PERIODIC"]
+category = "substitution"
+configs_tested = 19713600
+plain_summary = "For 136,900 pairings of keyword-mixed alphabets and three cipher variants, the run worked out whether any repeating key of a given length could match all 24 known letters at their carved positions. None can at key lengths 1 to 25 or 33 to 48. Lengths 26 and 30 to 32 leave some pairings standing, and 27 to 29 cannot be tested with 24 known letters."
+title = "Which key lengths can fit the known letters, for a repeating key with keyword-mixed alphabets?"
+
+# packD[18]
+[elimination."CRIB-CEILING-KEYWORD-TRANSPOSITION"]
+configs_tested = 12180960
+plain_summary = "For four families of keyword-driven letter rearrangement (369 theme keywords, both directions, both layer orders) combined with a repeating key, works out the most known letters any key of a given length could match. At key lengths 1 to 21 no setting can match all 24, for any key: those are ruled out exactly. At key lengths 22 to 30 the test loses force and 635,954 of 12.2 million settings are not ruled out, which is not evidence that any of them is right."
+scope_limitations = ["Key lengths 22 to 30", "Keywords outside the 369-word list", "Rearrangements outside the four families"]
+title = "Keyword transpositions (Myszkowski, AMSCO, Nihilist, swapped columnar) with a repeating key of length 1 to 30"
+verdict = "INCONCLUSIVE"
+
+# packE[46]
+[elimination."CRIB-CEILING-STACKED-NONPERIODIC-2026-08-25"]
+category = "multi-layer"
+configs_tested = 206934
+plain_summary = "A feasibility count, not a key search. With two stacked repeating keys behind 127 sampled transpositions, no setting can match all 24 known letters when the combined key length is 11 or less; 1,738 of 206,934 settings remain at longer lengths. On their declared grids, Porta, Gronsfeld and ciphertext-autokey settings cannot match the known letters; some progressive-key and plaintext-autokey settings can."
+title = "Feasibility count for two stacked repeating keys behind a transposition, and other cipher types"
+
+# packA[38]
+[elimination."CRIB-KEYSTREAM-TOPOLOGY"]
+plain_summary = "Part of the early-2026 analysis of a proposed set of 17 filler positions in K4 and the 7 letters found at them. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packC[54]
+[elimination."CRIB40-COLUMNAR-PERIODIC-CEILING"]
+plain_summary = "For 4,984,308 single and double columnar rearrangements (every column order at widths 2 to 9, samples at widths 10 to 14 and for double columnar), worked out the most known letters any repeating key of length 1 to 30 could match, in both layer orders and on the standard and KRYPTOS alphabets. For every rearrangement checked, no key of 20 letters or fewer can match all 24 known letters. Full matches first appear at key length 21 (2 settings) and number in the millions from key length 26, where the test cannot tell settings apart, so a full match there is not a candidate."
+title = "Columnar transposition with a repeating key: how many known letters any key can reach"
+
+# packE[47]
+[elimination."CRYPTOSCLUE-REPLICATION-20260513"]
+category = "bespoke"
+plain_summary = "An outside claim says K4 combined with the tableau panel, starting at one particular row, gives unusually English-like letter statistics. All 676 starting points, two letter encodings, and K4 with and without its first four letters were tried. The best score was matched or beaten by 36% of 1,000 shuffled-panel controls, so the reported peak is what picking the best of 676 starts produces by chance."
+title = "Replication of an outside claim that K4 combined with the tableau panel looks English-like"
+
+# packA[39]
+[elimination."DMPQ-EXCLUSION-RULE"]
+plain_summary = "Part of the early-2026 analysis of a proposed set of 17 filler positions in K4 and the 7 letters found at them. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packC[11]
+# rv1[5]
+[elimination."DRAGNET-V4"]
+confidence_tier = 3
+configs_tested = 0
+plain_summary = "Designed to try every column order for single columnar at widths 10 to 12 and for six double-columnar width pairs, plus keyword orders at widths 13 to 15, each with a repeating key of length 8 or 13 only. No detailed run output is kept, so the stated total of 667 billion settings and completion of the largest cases cannot be checked. Best recorded match: 18/24 known letters at key length 13, a score chance reaches at that key length."
+scope_limitations = "Designed to try every column order for single columnar at widths 10 to 12 and for six double-columnar width pairs (7x9, 9x7, 8x8, 8x9, 9x8, 9x9), plus dictionary-keyword orders at widths 13 to 15. No run output (checkpoint or results database) is kept in the repository, so how much of this was completed cannot be checked, and no count is shown: the 667 billion once given here was the planned size of the search, not a number a run reported. Only repeating-key lengths 8 and 13 were tried. That choice came from a Bean-constraint proof (E-FRAC-35) retracted on 2026-08-24, so other key lengths are untested here. Does not cover double columnar with widths of 10 or more, or non-columnar transpositions."
+
+# packC[29]
+[elimination."E-72PLUS1-POLYBIUS-SEMAPHORE"]
+correction_note = "Part of this test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so that part says nothing about K4 without that assumption."
+plain_summary = "Tried Polybius-square fractionation with SEMAPHORE and other keywords (30 in all), on the full K4 text and on versions with 24 assumed filler letters and one separator letter removed. No setting reached the run's reporting threshold."
+repro_note = "This command fails in the current repository. The script imports the withdrawn filler-mask constants from kryptos.kernel.constants, and they were moved to kryptos.kernel.retired on 2026-04-20."
+scope_limitations = "The parts of this test that remove filler letters first: they build on the proposed 17-position mask, which was withdrawn in April 2026 as a selection artifact"
+
+# packC[20]
+[elimination."E-ACCORDION-FOLD-01"]
+plain_summary = "Tested the idea that folding the K1-K2 coding chart like an accordion lines up letters that form the K4 key. Best match: 6/24 known letters, a chance-level score."
+scope_limitations = "Anything that depends on the real K2 text: this script uses its own copy of the K2 plaintext, which departs from the real text after 138 letters (found 2026-12-10)"
+title = "Hypothesis test: an accordion fold of the K1-K2 coding chart as the source of the K4 key"
+
+# packB[52]
+[elimination."E-AFFINE-MONO"]
+configs_tested = 312
+plain_summary = "An affine cipher replaces each letter by multiplying and shifting its position in the alphabet. There are only 312 keys on the standard alphabet and all were tried on the carved text. The best matched 5 of 24 known letters."
+title = "Affine cipher (one fixed multiply-and-shift alphabet), all 312 keys"
+
+# packC[4]
+# packD[32]: text-check notice
+[elimination."E-AUDIT-08"]
+correction_note = "The script behind this record used its own copy of the K1, K2 or K3 text, and that copy does not match the real text. Any part of the result that used that copy is withdrawn (text check closed 2026-11-30)."
+plain_summary = "Looked at where the letter X separates sentences in K2 and asked whether K4's two X's could be separators too. It is a note on one idea, not a decryption test, and it reached no conclusion."
+scope_limitations = "Anything that depends on the real K2 text: the published copy of this script uses its own copy of the K2 plaintext, which departs from the real text after 26 letters (found 2026-12-01)"
+
+# packB[8]
+[elimination."E-AUTOKEY-BIDIR"]
+plain_summary = "Tests a self-keying cipher in which the plaintext itself continues the key after a short starting key. For starting keys of 1 to 15 letters and three cipher variants (45 cases), the known words were used to work out other plaintext letters forwards and backwards. All 45 cases ran into a contradiction, so none can produce both known words in their carved positions on the standard A to Z alphabet."
+repro_command = "PYTHONPATH=src python3 -u scripts/polyalphabetic/e_autokey_bidirectional.py"
+scope_limitations = "Starting keys longer than 15 letters; Mixed or keyword alphabets; Versions where the ciphertext, not the plaintext, continues the key; Any method that moves or removes letters"
+title = "Self-keying cipher (autokey), starting keys of 1 to 15 letters, worked back from BERLINCLOCK"
+verdict = "ELIMINATED"
+
+# packD[4]
+[elimination."E-AUTOKEY-BIDIR-EXT"]
+plain_summary = "For each starting-key length from 1 to 96, checks whether a plaintext-keyed autokey cipher (Vigenere, Beaufort or Variant Beaufort on the standard alphabet, Vigenere on the KRYPTOS alphabet) applied directly to the carved text can agree with all 24 known letters. Lengths 1 to 26 and 30 to 52 contradict the known letters. Lengths 27 to 29 and 53 to 96 do not: at those lengths the known letters place no check on one another, so this test cannot decide them."
+scope_limitations = ["Starting keys of length 27 to 29 and 53 to 96", "Ciphertext-keyed autokey, which this record did not test", "Autokey combined with a letter rearrangement", "Alphabets other than the standard and KRYPTOS alphabets"]
+title = "Plaintext autokey applied directly, starting keys of length 1 to 96: which lengths the known letters rule out"
+verdict = "INCONCLUSIVE"
+
+# packD[21]
+[elimination."E-AUTOKEY-BOOTSTRAP-00"]
+description = "First version of the autokey chain check. One step scored 24 of 24 only because it used both known stretches to build the key and then scored against the same letters; that step is void and was redone in E-AUTOKEY-BOOTSTRAP-01."
+no_score = true
+plain_summary = "Follows a plaintext-keyed autokey cipher from EASTNORTHEAST toward BERLINCLOCK and back. The sound steps found a contradiction at every starting-key length from 1 to 13 and from 30 to 52, and ciphertext-keyed autokey at lags 1 to 15 matched at most 3 of 24 known letters. The step covering lengths 14 to 29 was circular and is void; see E-AUTOKEY-BOOTSTRAP-01 for the corrected test."
+title = "Autokey checked by chaining from one known stretch to the other (first version, one step flawed)"
+
+# packD[5]
+[elimination."E-AUTOKEY-BOOTSTRAP-01"]
+plain_summary = "Starts from EASTNORTHEAST, follows a plaintext-keyed autokey cipher forward for each starting-key length from 1 to 60, and checks the result against BERLINCLOCK (and the reverse). No length passed. The check has force only at lengths 1 to 26 and 30 to 52; at lengths 27 to 29 and 53 to 60 the two known stretches never meet, so those lengths are not ruled out. Ciphertext-keyed autokey was also tried: best 4 of 24."
+scope_limitations = ["Starting keys of length 27 to 29 and 53 or more", "Autokey combined with a letter rearrangement"]
+title = "Plaintext autokey applied directly: starting-key lengths 1 to 26 and 30 to 52 checked against both known stretches"
+
+# packD[48]
+[elimination."E-AUTOKEY-MUTATION"]
+plain_summary = "Asked whether a single carving error could hide an autokey cipher: changed each of the 97 letters to each of the other 25 in turn and tried autokey with starting keys of 1 to 8 letters (all keys of length 1 and 2, a sample of longer ones). Best 8 of 24 known letters, against 6 for the unchanged text. No single-letter change stood out."
+title = "Autokey after changing one ciphertext letter (2,425 single-letter changes)"
+
+# packD[16]
+[elimination."E-CARTER-TOMB-DEEP-01"]
+plain_summary = "Used an OCR text of Howard Carter's The Tomb of Tut-ankh-Amen, vol. 1, and a Project Gutenberg book about the discovery by G. Elliot Smith (with and without Project Gutenberg's header and licence text), as running keys at every start point in Vigenere, Beaufort and Variant Beaufort form, applied directly to the carved text. No start point reached 8 of 24 known letters. The 7 of 24 shown as the best score comes from a side test on 80 letters left after removing a 17-position filler-letter list that the project withdrew in April 2026."
+scope_limitations = ["Running keys combined with a letter rearrangement", "The KRYPTOS alphabet", "The 80-letter side test rests on a withdrawn filler-letter list"]
+title = "Carter's Tomb of Tut-ankh-Amen (vol. 1) as a running key at every start point"
+
+# packC[65]
+[elimination."E-CFM-03"]
+description = "Regular letter-picking patterns applied to the K4 text: every Nth letter, row acrostics, Fibonacci and prime positions, diagonals."
+
+# packD[34]
+[elimination."E-CFM-06"]
+no_score = true
+
+# packC[58]
+[elimination."E-CFM-07"]
+description = "K3-style grid rotation applied to K4, clockwise and counter-clockwise, with 0 to 5 padding letters."
+
+# packC[57]
+[elimination."E-CFM-08"]
+description = "Scores the key fragments implied by a transposition plus a running key, looking for the most English-like letter assignment (28 million random samples)."
+
+# packD[33]
+[elimination."E-CFM-09"]
+description = "Every start point in 73 Project Gutenberg books and 8 other texts (47.4 million letters) tried as a running key in three cipher forms, using the repeated EAST in the known plaintext as a fast first filter."
+no_score = true
+plain_summary = "Tried every start point in 73 Project Gutenberg books and 8 other texts (47.4 million letters) as a running key applied directly to the carved text, in three cipher forms on the standard alphabet. The repeated EAST in the known plaintext served as a fast first filter: 462 places passed it and none fitted all 24 known letters."
+
+# packD[32]: text-check notice
+[elimination."E-CHART-03-MISSPELLING"]
+correction_note = "The script behind this record used its own copy of the K1, K2 or K3 text, and that copy does not match the real text. Any part of the result that used that copy is withdrawn (text check closed 2026-11-30)."
+
+# packD[13]
+[elimination."E-CKM-02"]
+plain_summary = "Built keys by combining two keywords letter by letter (394 theme words against 1,394 theme and English words, six combining rules, shifted starts, 170 million settings), on the carved text and on three 73-letter versions with filler letters removed. Best 10 of 24 known letters, on a 73-letter version (best 9 on the carved text), a level a search of this size can reach by chance. The filler-letter list behind the 73-letter versions was withdrawn in April 2026."
+scope_limitations = ["Word pairs outside the two lists", "The three 73-letter versions rest on a filler-letter list withdrawn in April 2026"]
+subcategory = "keyword-derived"
+title = "Keys built by combining two keywords letter by letter"
+
+# packD[8]
+[elimination."E-CKM-03"]
+no_score = true
+plain_summary = "Built keys by combining K1, K2 or K3 plaintext with a keyword, letter by letter, under six construction rules (33 keywords, four ways of combining letters, 693 thousand settings), on the carved text and on three 73-letter versions with filler letters removed. No setting reached 8 of 24 known letters, and lower scores were not recorded. The script's copy of K2 is only the first 67 of 369 letters, and its copy of K3 holds 208 of 336 letters with the last 25 wrong, so settings that read beyond those points did not test the real texts."
+scope_limitations = ["K2 beyond its first 67 letters", "K3 beyond its first 183 letters: the script's copy reads ...ALITTLEINSERTEDACANDLEANDPEEREDIN where the real K3 plaintext has ...ALITTLEIINSERTEDTHECANDLEANDPEEREDIN, and it stops there", "The three 73-letter versions rest on a filler-letter list withdrawn in April 2026"]
+title = "Keys built by combining K1-K3 plaintext with a keyword"
+
+# packD[12]
+[elimination."E-CKM-03b"]
+plain_summary = "Built keys by combining K1, K2 or K3 plaintext, read from one of 20 starting points, with one of about 1,000 English words sampled from a word list, letter by letter (1.9 million settings), on the carved text and on three 73-letter versions with filler letters removed. Best 8 of 24 known letters, a level a search of this size can reach by chance. K2 was represented by its first 67 letters only."
+scope_limitations = ["K2 beyond its first 67 letters (the script's copy stops there and repeats)", "Words outside the sample of about 1,000", "The three 73-letter versions rest on a filler-letter list withdrawn in April 2026"]
+title = "Keys built by combining K1, K2 or K3 plaintext with one of about 1,000 sampled English words"
+
+# packA[62]
+[elimination."E-CODE-ROOM-TABLEAU-CYLINDER-01"]
+plain_summary = "Derived letter-substitution rules from the sculpture's letter table wrapped around a cylinder (2.3 million settings, 9,680 distinct rules). The 4,558 rules that differ from the standard sliding-alphabet ciphers were tested on the carved text with repeating keys of length 1 to 26. None fit all 24 known letters (best 11 of 24 at key lengths up to 7). The best fit was no better than chance: about 1 in 6 runs on shuffled copies of the cipher text did as well."
+title = "Letter table wrapped around a cylinder"
+
+# packA[63]
+[elimination."E-CODE-ROOM-TABLEAU-CYLINDER-01-HB"]
+plain_summary = "Follow-up to the wrapped letter-table test, with the settings written down before the run: the table's header and footer rows were added as key rows, at four cylinder sizes (100,960 settings). No rule fit all 24 known letters at any key length from 1 to 26. The best fit was no better than chance: about 1 in 5 runs on shuffled copies of the cipher text did as well."
+title = "Letter table wrapped around a cylinder: pre-registered follow-up"
+
+# packC[0]
+[elimination."E-COLUMNAR-GAP-CLOSURE"]
+plain_summary = "Tried columnar transposition with a repeating key at widths 2 to 4 (every column order) and at widths 16, 17, 19 and 20 (50,000 random column orders each, a tiny sample). Only 12 key lengths were tried (2, 3, 5, 7, 8, 13, 16, 19, 20, 23, 24 and 26), chosen by an argument about the Bean check that was withdrawn on 2026-08-24 because it does not hold once letters are rearranged. Every column order scored 23 or 24 of the 24 known letters, always at key length 24 or 26, where a key fits almost any text, and the run's random baseline scored the same. The run does not close these widths."
+scope_limitations = "Widths 16, 17, 19 and 20 beyond the 50,000 sampled column orders per width, and width 18, which was not run; Key lengths other than the 12 tried; Any conclusion drawn from the argument that no repeating key survives a transposition, which was withdrawn on 2026-08-24"
+title = "Columnar transposition with a repeating key at widths 2 to 4 and 16, 17, 19 and 20 (does not close these widths)"
+verdict = "INCONCLUSIVE"
+
+# packC[6]
+[elimination."E-COMPOSE-01"]
+plain_summary = "Tried 2,462 settings of six multi-step pipelines (letter rearrangements, reversal and keyed alphabets, each with a repeating key) at key lengths 8 and 13 only. None was recorded as fitting the known letters. Those two key lengths were picked by a rule (E-FRAC-35) that was withdrawn on 2026-08-24, and the code drops any fitting setting that fails a Bean check, which does not hold once letters are rearranged. The record does not show how many settings that check removed."
+scope_limitations = "Any key length other than 8 and 13, because the rule that picked them (E-FRAC-35) was withdrawn on 2026-08-24; Settings dropped by the Bean check, which is not valid after a rearrangement"
+
+# packC[10]
+[elimination."E-COMPOSE-03"]
+description = "Two repeating-key ciphers, one for each part of the message, with the split placed between the two known words (key lengths 2 to 13 on each part). The 522 settings recorded as fitting all 24 known letters all use a 13-letter key on the first part and an 11- to 13-letter key on the second. At those lengths each key letter is set by a single known letter, so any text would fit."
+scope_limitations = "Settings that use a different cipher form on each part: 1,044 of these also fit, and the script dropped them with a Bean check that does not apply across two separate ciphers"
+title = "Partitioned encryption: two systems on two message parts"
+
+# packE[49]
+[elimination."E-CRIB-28-CHALLENGE-RESPONSE-KEYSTREAM"]
+category = "bespoke"
+plain_summary = "A guessed opening for the plaintext was checked by working out the key letters it would imply under six cipher settings. The guess has the right length to end where EASTNORTHEAST begins, but the implied key shows no regular structure across the text. One coincidence met the run's advance threshold for 'notable': a simple key rule, run backwards from the known letters, predicts the letters XGO just before EASTNORTHEAST. It was then tested against shuffled text (see E-CRIB-29)."
+title = "A guessed opening (YES WONDERFUL THINGS, X, GO) and whether its implied key shows a pattern"
+
+# packE[50]
+[elimination."E-CRIB-29-XGO-NULL-TEST"]
+category = "bespoke"
+plain_summary = "One simple key rule, run backwards from the known letters, predicts XGO just before EASTNORTHEAST. In one million shuffled ciphertexts, some rule predicted exactly XGO about 1 time in 225, 'X plus a common two-letter word' about 1 time in 10, and some readable-looking three letters about 4 times in 5. The run recorded the coincidence as unremarkable. The 1 in 225 figure is the one that applies if exactly XGO was named before the key letters were worked out."
+title = "How surprising is a key rule that predicts XGO before EASTNORTHEAST?"
+
+# packA[18]
+[elimination."E-CRIB-30-OPENING-KEYSTREAM-DISCRIMINATOR"]
+category = "bespoke"
+plain_summary = "Asked whether a proposed 18-letter opening for K4 (YESWONDERFULTHINGS) implies a key that reads like English under a running-key cipher (three cipher rules, two alphabets). It did not stand out: depending on the setting, 16% to 87% of about 240 million 18-letter stretches of English text gave a more English-looking key. The keys implied by the known letters EASTNORTHEAST and BERLINCLOCK look no more English than random letters, so this test cannot confirm or reject any proposed opening."
+subcategory = "structural-analysis"
+title = "Does a proposed 18-letter opening give an English-looking key?"
+verdict = "INCONCLUSIVE"
+
+# packE[51]
+[elimination."E-CRIB-31-FILTER-POWER-ANALYSIS"]
+category = "bespoke"
+plain_summary = "A control for the project's feasibility filter. When extra guessed plaintext is added to the 24 known letters, the filter rejects random rearrangements of the text just as completely as real candidate ciphers (0 survivors in 3,000 random trials in each such case). So 'zero survivors' under a guessed plaintext says nothing about any one cipher family."
+title = "Control test of when a 'no key can fit' filter means anything"
+
+# packA[60]
+[elimination."E-CRIB-34-STEHLE-NULL"]
+plain_summary = "Recomputed the odds of a pattern in K4's cipher text: letters 56 to 64 (DIAWINFBN) show five equal differences in a row between letters four apart. Counting such a run at any spacing from 1 to 24, anywhere in the text, a random 97-letter text shows one about 1 time in 234. Fixing the spacing at 4 after seeing it gives a misleading 1 in 5,714."
+title = "Odds of the five-in-a-row difference pattern at letters 56 to 64"
+
+# packD[23]
+[elimination."E-CRIB-35-AUTOKEY-PEEL-CORRECTION"]
+plain_summary = "Re-checks an older claim that an autokey cipher combined with any letter rearrangement cannot match the known letters. For plaintext-keyed autokey under the 36 rearrangements tried (rail fence and in-order column readings), the best possible score is 23 of 24 at starting-key length 25 and 24 of 24 at length 26, where there are more free key letters than checks. So the older claim fails at length 26, and for shorter starting keys it is supported here only for these 36 rearrangements. Ciphertext-keyed autokey under 75 rearrangements reached at most 7 of 24."
+scope_limitations = ["Starting keys of 26 letters or more", "Rearrangements outside the 36 (plaintext-keyed) and 75 (ciphertext-keyed) tried"]
+title = "Correction: an older blanket claim about autokey after a letter rearrangement fails for starting keys of 26 letters"
+verdict = "INCONCLUSIVE"
+
+# packE[52]
+[elimination."E-CRIB-37-SINGLE-OMISSION-SWEEP"]
+category = "bespoke"
+plain_summary = "Every way of putting one missing letter back was tried: 98 places by 26 letters, 2,548 corrected texts, tested for a repeating key read directly and in grids 7 and 14 wide. No version fits at any key length up to 26. The fits that appear at lengths 27 to 30 appear just as often for shuffled text, so they are chance."
+title = "What if one letter was left out when K4 was carved? (98-letter versions)"
+
+# packB[49]
+[elimination."E-CRIB-38-OMISSION-QUAGMIRE-SEARCH"]
+plain_summary = "Tests the idea that K4 was carved with one letter left out or one letter wrong. Each corrected text was deciphered with the K1/K2 cipher type using 872 theme keywords, each keyword serving as both the alphabet keyword and the key. Two runs were made: one letter put back (2,548 texts, 2,221,856 trials) and one letter changed (2,425 texts, 2,114,600 trials). The stored record is the one-letter-changed run, whose best matched 7 of 24 known letters. The project log records that the missing-letter run never reached 8 of 24. Both are far below the alert level of 20 fixed before the run."
+scope_limitations = "More than one missing or wrong letter; Keywords outside the 872 tried; A different word for the alphabet and for the key, as K1 and K2 used; Other cipher types"
+title = "One letter missing from or wrong in the carved text, tested with the K1/K2 cipher type"
+
+# packA[36]
+[elimination."E-CROSSMODEL-PALETTE-01"]
+plain_summary = "Checked whether a proposed 7-letter filler set reappears when the search that produced it is rerun under five cipher models, including the original one. It did not: each run gave 10 to 14 different letters and none reproduced the set. The filler proposal was withdrawn in April 2026 as a selection artifact."
+
+# packE[53]
+[elimination."E-CRYPTIANA-POLYPHONIC-01"]
+category = "substitution"
+plain_summary = "In a polyphonic cipher one ciphertext letter can mean two or three different plaintext letters, and a second rule picks which. The known letters would force 9 ciphertext letters to carry two meanings each. 321 selection rules were tried and none reached the run's reporting threshold."
+title = "Polyphonic substitution, where one ciphertext letter stands for two or three plaintext letters"
+
+# packE[54]
+[elimination."E-CRYPTIANA-VATICAN-MATRIX-01"]
+category = "substitution"
+plain_summary = "Mixed alphabets were built by writing a keyword into a grid 5, 6 or 7 columns wide and filling it by columns, along diagonals or in a spiral (410 distinct alphabets from 41 keywords), then used for a repeating-key cipher with 25 fixed keys under three variants: 30,750 settings. None matched as many as 10 of 24 known letters."
+title = "Keyword alphabets built by filling a grid by columns, diagonals or a spiral"
+
+# packE[55]
+[elimination."E-CRYPTIANA-VLE-DIGIT-01"]
+category = "fractionation"
+plain_summary = "A two-step idea: turn each ciphertext letter into a digit, then read the digit stream with a straddling checkerboard, in which some letters take one digit and others two. 59 letter-to-digit maps and 45 prefix pairs (2,655 settings) were checked for the repeat pattern the known words would have to show. No setting showed it."
+title = "Letters to digits, then a straddling checkerboard"
+
+# packA[47]
+# packD[32]: text-check notice
+[elimination."E-CT80-CIPHER-ATTACK"]
+correction_note = "The script behind this record used its own copy of the K1, K2 or K3 text, and that copy does not match the real text. Any part of the result that used that copy is withdrawn (text check closed 2026-11-30)."
+plain_summary = "Tried keyword ciphers on the 80 letters left after removing 17 proposed filler positions from K4 (2,010 settings, nothing above the reporting threshold). That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packE[44]
+[elimination."E-CYLINDER-GEOM-01"]
+category = "bespoke"
+correction_note = "Of the 264 column read-out settings, 132 first removed 17 filler positions that the project has since withdrawn. Those settings say nothing about K4."
+description = ""
+plain_summary = "Three ideas based on wrapping the cipher text and tableau around a cylinder the size of the courtyard pool (taken as 66 inches across): a key that shifts by a fixed amount each row, a shift set by two different radii, and a column read-out on the wrapped grid. 10,638 settings; the best matched 6 of 24 known letters. Half of the column read-out settings rest on a withdrawn assumption."
+title = "Text and tableau wrapped around a pool-sized cylinder, row-offset keys and a column read-out"
+
+# packA[40]
+[elimination."E-ENRICHMENT-TOPOLOGY"]
+plain_summary = "Part of the early-2026 analysis of a proposed set of 17 filler positions in K4 and the 7 letters found at them. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packA[61]
+[elimination."E-GLOBAL-DELTA-SWEEP"]
+plain_summary = "Tested whether the letters at 17 proposed filler positions in K4 follow a constant-difference rule, at every spacing from 1 to 48 and each of the 26 differences (1,248 tests). The strongest result was ordinary: about 95 in 100 random placements of the filler positions did as well. The filler proposal itself was withdrawn in April 2026 as a selection artifact."
+title = "Constant-difference rule among proposed filler positions (spacings 1 to 48)"
+
+# packC[35]
+[elimination."E-GRID-ASYMMETRY-AUDIT"]
+plain_summary = "A statistical look at where the seven letters of the retired filler palette fall when K4 is written in grids of different widths. Width 14 stood out on one measure and not on another. The palette was withdrawn in April 2026 as a selection artifact, so this supports no claim about K4."
+scope_limitations = "Any claim about filler letters in K4: this is a statistical look at the seven-letter filler palette, which was withdrawn in April 2026 as a selection artifact"
+withdrawn_note = "This test assumed a set of seven filler letters (B, G, I, K, O, W, Z) that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packC[19]
+[elimination."E-GRILLE-01"]
+description = ""
+plain_summary = "Treated a fold of the sculpture, with the cipher side laid over the alphabet-chart side, as a card with holes. One test let the overlay pick out K4 letters. Another removed the letters Y, A and R to make holes over the alphabet chart. 316 settings were tried (220, then 48 and 48). None produced any of the known words."
+title = "Folded-panel overlay as a grille: which letters show through"
+
+# packD[32]: text-check notice
+[elimination."E-GRILLE-13"]
+correction_note = "The script behind this record used its own copy of the K1, K2 or K3 text, and that copy does not match the real text. Any part of the result that used that copy is withdrawn (text check closed 2026-11-30)."
+
+# packC[7]
+[elimination."E-HYBRID-04"]
+plain_summary = "Tested a Vigenère-family cipher before or after a columnar transposition, with keys worked out from the known letters (key lengths 4 to 13) and from a keyword list. 109.9 million settings were tried. Best keyword match: 9/24 known letters. In the first phase (64.1 million settings) the code keeps a key only if it also passes a Bean check, which is not valid after a rearrangement. That phase recorded no fitting key, and the record does not show whether the Bean check removed any."
+scope_limitations = "First-phase settings that fit the known letters but failed the Bean check, which is not valid after a rearrangement (corrected 2026-08-24) and whose rejections were not counted; Column orders at widths 10 to 15 beyond the 200,000 sampled per width; Key lengths other than 4 to 13"
+
+# packC[36]
+[elimination."E-INCOMPLETE-ROUTE-73"]
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+title = "Incomplete route transposition on 73 letters left after removing 24 assumed filler letters"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packE[4]
+[elimination."E-JOINT-NULL-SIMULATION"]
+category = "bespoke"
+plain_summary = "This simulation estimated how rarely 17 chosen positions in K4 would hold only 7 distinct letters, and reported very long odds. This test assumed a set of 17 filler positions that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+title = "Withdrawn chance estimate for a 7-letter filler palette at 17 chosen positions"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "The 17 positions were themselves picked by a search that this simulation did not replay, so its odds are not valid. A later test that did replay the search (A1-SCORE-CONDITIONED-NULL) found the pattern ordinary, and the project withdrew the 17 filler positions and the 7-letter palette."
+
+# packB[26]
+[elimination."E-K0-RUNNING-KEY-01"]
+description = "42 spellings and arrangements of the Morse text, every starting offset, three cipher variants, standard and KRYPTOS alphabets; on all 97 letters and on the 80 letters left after dropping a proposed 17-position filler mask."
+plain_summary = "Used the text of the sculpture's Morse-code panels as a long key for K4: 28,140 settings. The best matched 4 of 24 known letters on the full text and 5 of 24 on the shortened text, which is chance level. The shortened text assumes a 17-position filler mask that was withdrawn in April 2026."
+scope_limitations = "For the shortened-text half of the test: any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+title = "The sculpture's Morse-code text as a running key for K4"
+
+# packD[15]
+[elimination."E-K123-RUNNING-KEY"]
+plain_summary = "Used the plaintext and ciphertext of K1, K2 and K3 (forward, reversed and joined) as running keys for K4, in Vigenere, Beaufort and Variant Beaufort form on the standard and KRYPTOS alphabets, applied directly to the carved text, plus some two-step and keyword-hybrid variants (48,228 settings in all). Best 6 of 24 known letters, which is chance level. A later check on verified texts (E-CRIB-75, 2026-11-30) reached the same conclusion, with a best of 8 of 24 against 7 to 11 for shuffled text."
+scope_limitations = ["The Morse-code text: the copy used here is not the sculpture's Morse text, so that part tested nothing real", "Running keys combined with a letter rearrangement"]
+
+# packE[58]
+[elimination."E-K4-EXTEND-V2"]
+category = "key-models"
+plain_summary = "Follow-up checks on the key letters implied by the known words, at carved positions. No stretch of the ciphertext reproduces them, no rule of the form 'key = a times the cipher letter plus b' matches even 6 of the 24, and no repeating key of length 1 to 26 fits in the standard or the KRYPTOS alphabet. Two-keyword combinations fit only at combined lengths too long for the known letters to test."
+title = "Key letters at the known positions checked against autokey, affine, repeating and two-word keys"
+
+# packE[16]
+[elimination."E-KA-02-EXTENDED-GAPS"]
+category = "multi-layer"
+correction_note = "A fourth part of this run used the Bean equality to dismiss columnar orders. That check does not hold once letters are rearranged, so that part is withdrawn."
+plain_summary = "Three follow-up checks with the sculpture's KRYPTOS alphabet found nothing: Porta combined with columnar widths 5, 7, 8 and 9 (no column order fits at key length equal to the width), a word-list scan under Beaufort and Variant Beaufort (the record kept one word, at 7 of 24 known letters), and 51 extra keywords (best 5 of 24). A fourth part is withdrawn."
+title = "KRYPTOS-alphabet follow-ups (Porta with columnar transposition, word-list scan, more keywords)"
+
+# packB[27]
+[elimination."E-KA-03"]
+description = "Porta on the KRYPTOS alphabet at key lengths 15 to 26 with no rearrangement; Porta and digit-only keys after column rearrangements of width 5, 7, 8 and 9; and 363,794 words as keys in three cipher variants."
+plain_summary = "Fills gaps left by two earlier tests of ciphers built on the KRYPTOS alphabet. Porta at key lengths 15 to 26 applied directly: no key fits. Porta at key lengths 2 to 26 after every column order at widths 5, 7, 8 and 9: no survivors. Digit-only keys at key lengths 1 to 26, applied directly and after the same column orders: no hits. 363,794 words of 3 to 16 letters as keys in three cipher variants (1,091,382 trials): none both matched 10 or more of the 24 known letters and gave equal key letters at positions 28 and 66. The record also notes that two-square and four-square ciphers work on letter pairs and K4 has an odd number of letters."
+scope_limitations = "Column widths other than 5, 7, 8 and 9; Words outside the list used; Pair ciphers combined with a step that adds or removes a letter"
+title = "Remaining gaps for the KRYPTOS-alphabet tableau (Porta, digit keys with columns, word list)"
+
+# packE[2]
+[elimination."E-KEYSTREAM-ENGLISH-01"]
+category = "key-models"
+correction_note = "The part of this run that covered columnar transpositions of width 6, 8 and 9 was withdrawn on 2026-08-24. It discarded every column order with a Bean check that does not hold once letters are rearranged."
+description = ""
+plain_summary = "In carved order, the 24 key letters implied by the known plaintext look no more like English than random letters do (between the 36th and 82nd percentile of one million random samples, across three cipher variants). The part of this run that covered columnar transpositions is withdrawn."
+scope_limitations = "running keys combined with a columnar transposition (that part of the run is withdrawn); a running key in carved order, since 24 key letters in two short fragments give this check little power"
+title = "Do the key letters at the known positions read as English? (columnar part withdrawn)"
+
+# packE[6]
+[elimination."E-KEYSTREAM-FORENSICS"]
+category = "multi-layer"
+plain_summary = "First version of the key-letter study recorded as E-KEYSTREAM-FORENSICS-V2. It removed 24 letters from K4 with a filler-letter mask and examined the key letters implied at the known words, but read them at the wrong positions."
+title = "Withdrawn first version of a key-letter study on a withdrawn filler-letter mask (see V2)"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This first version took the key letters from the wrong positions, which the second version (E-KEYSTREAM-FORENSICS-V2) corrected. Both versions removed 24 letters from K4, 17 of them at filler positions that the project has since withdrawn, so neither says anything about K4 without that assumption."
+
+# packE[5]
+[elimination."E-KEYSTREAM-FORENSICS-V2"]
+category = "multi-layer"
+plain_summary = "This study removed 24 letters from K4 with a filler-letter mask, applied a width-7 columnar step, and examined the key letters then implied at the known words. It compared them with one keyword setting (15 of 24 matched) that was later classed as a false signal."
+title = "Withdrawn key-letter study on a 73-letter text made with a withdrawn filler-letter mask"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This study removed 24 letters from K4, 17 of them at filler positions that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packD[28]
+[elimination."E-KEYWORD-DECOUPLED-PALETTE-01"]
+plain_summary = "A control for the filler-letter palette idea (since withdrawn): reran the search that produced the palette with 20 other keywords and 2 nonsense strings in place of KRYPTOS. The letter sets found under the other keywords overlapped the palette about as much as the rerun with KRYPTOS did (0.35 on average against 0.46, on a scale from 0 to 1), so the palette does not single out KRYPTOS. This record tests no cipher key."
+scope_limitations = ["This is a control on a withdrawn idea. It tests no cipher and rules nothing out"]
+title = "Control test: does the withdrawn filler-letter palette depend on the keyword KRYPTOS?"
+
+# packE[21]
+[elimination."E-LEDGER-01"]
+hidden = true
+
+# packE[59]
+[elimination."E-MASONIC-01"]
+category = "substitution"
+plain_summary = "Pigpen replaces each letter with one fixed symbol, so by itself it is a simple substitution, which the known letters contradict. 236 keys derived from Pigpen symbol shapes were also tried as repeating and autokey keys; the best matched 4 of 24 known letters."
+
+# packD[45]
+[elimination."E-MODEL-B-RUNNING-KEY-SA"]
+plain_summary = "Fixed the key letters under the known plaintext and let a computer search fill the other 73 key positions to make the key or the plaintext look like English. With 73 free letters the search can always produce English-looking fragments, so its output shows nothing. An earlier 'signal' label on this record was withdrawn on 2026-05-15. No running key is ruled out by it."
+title = "Computer search for a readable running key under the Beaufort form (earlier 'signal' label withdrawn)"
+
+# packB[17]
+[elimination."E-MONO-SA"]
+no_score = true
+plain_summary = "In a simple substitution each ciphertext letter always stands for the same plaintext letter. The known words break that rule nine times: for example the carved F stands for E at position 22 and for O at position 72. At most 15 of the 24 known letters can be satisfied by any single substitution alphabet, so a simple substitution applied directly to the carved text is ruled out."
+scope_limitations = "Simple substitution combined with a step that moves or removes letters; Substitutions where one letter can stand for several (homophonic)"
+verdict = "ELIMINATED"
+
+# packD[37]
+[elimination."E-MORSE-EXTRA-E-KEYWORD-01"]
+description = "A reader's idea: count the extra E's before and after each Morse word and use the counts to pick letters from that word, spelling PALIMPSEST or ABSCISSA."
+no_score = true
+plain_summary = "Tested a reader's idea that the extra E's in the sculpture's Morse code pick out letters spelling the K1 and K2 keywords. None of the 68 combinations of letter-picking rule and Morse reading spelled PALIMPSEST, ABSCISSA or any other target word. The nearest were two outputs that contain the letters E, A, S, T in that order but not together. Picked letter strings with no gaps were also tried as keys for K4, and none matched 3 or more of the 24 known letters."
+title = "Do the extra E's in the Morse code point to the K1 and K2 keywords?"
+
+# packD[40]
+[elimination."E-NDYAHR-K123CT-DEEP"]
+plain_summary = "A follow-up that used the carved ciphertext of K1 to K3 (768 letters), rearranged in several ways, as key material for K4 (3,516 settings). Best 6 of 24 known letters, which is chance level."
+
+# packD[39]
+[elimination."E-NDYAHR-K123CT-UNIFIED"]
+plain_summary = "Used the carved ciphertext of K1 to K3 (768 letters), whole or with the letters N, D, Y, A, H and R taken out, as running-key material for K4 (1,674 settings). Best 6 of 24 known letters, which is chance level."
+
+# packC[21]
+[elimination."E-NDYAHR-NEIGHBOR-POINTER-09"]
+plain_summary = "Tested the idea that each N, D, Y, A, H or R in the 28-by-31 letter grid marks a neighbouring letter for deletion. Best match after deletion: 2/24 known letters."
+title = "Hypothesis test: the letters N, D, Y, A, H, R in the full grid point to neighbouring letters to delete"
+
+# packC[28]
+[elimination."E-NULL-ARITHMETIC-CENSUS"]
+repro_note = "This command fails in the current repository. The script imports the withdrawn filler-mask constants from kryptos.kernel.constants, and they were moved to kryptos.kernel.retired on 2026-04-20."
+title = "Letter-difference patterns at the 17 positions of the retired filler mask"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packA[34]
+[elimination."E-PALETTE-INDEX-MASK"]
+plain_summary = "Used a proposed 7-letter filler set as key material in 19 ways; the best matched 4 of 24 known letters. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packE[10]
+[elimination."E-PERIOD-27-29"]
+category = "substitution"
+description = ""
+plain_summary = "At key lengths 27 to 29 each of the 24 known letters falls in its own key slot, so a key of that length can always be chosen to fit them and they cannot rule these lengths out. The readability check this run planned recorded no score (minus infinity in all nine cases), so the run decides nothing."
+title = "Repeating keys of length 27 to 29 cannot be tested with the 24 known letters alone"
+verdict = "INCONCLUSIVE"
+
+# packB[14]
+[elimination."E-PLAYFAIR-01"]
+plain_summary = "Standard Playfair enciphers letters in pairs on a 5 by 5 grid of 25 letters and never produces a doubled pair. K4 has 97 letters (an odd number), uses all 26 letters, and has doubled pairs whichever way it is split into pairs (BB, SS, SS, ZZ starting from the first letter; QQ, TT starting from the second), so standard Playfair applied directly cannot have produced it. As a side check, 34 keyword grids were tried on the first 96 letters; the best matched 3 of 24 known letters."
+scope_limitations = "Playfair variants on larger grids (for example 6x6); Playfair combined with a step that adds, removes or moves letters; Other pair ciphers"
+title = "Standard 5x5 Playfair applied directly to the carved text"
+
+# packB[2]
+[elimination."E-POLY-01"]
+plain_summary = "Two checks for a repeating-key cipher applied directly to the carved text. The script computed letter statistics at key lengths 2 to 13 and tried 25 keywords in three cipher variants, with letters numbered by both the standard and the KRYPTOS alphabet (150 decryptions). No keyword matched 6 or more of the 24 known letters. The script also stated that repeating keys are ruled out at every key length whatever the alphabet. That statement rested on a proof that has since been withdrawn and on a check that holds only for the standard A to Z alphabet, so it is not claimed here."
+scope_limitations = "Keywords other than the 25 tried; Mixed or keyword alphabets in general; Any method that moves or removes letters before or after the key is applied"
+title = "Repeating-key checks on K4 (letter statistics at key lengths 2 to 13 and 25 keywords)"
+verdict = "NOISE"
+
+# packD[20]
+[elimination."E-POLY-02"]
+configs_tested = 396
+no_score = true
+plain_summary = "Tried 33 theme words (EQUINOX, LOOMIS, LANGLEY, WHIRLPOOL and others) as repeating keys in 12 chart forms, applied directly to the carved text (396 settings). Every setting scored 5 or fewer of the 24 known letters. It also listed the key letters the known plaintext would imply for each pairing of the standard and KRYPTOS alphabets, and they do not spell words. That reading is not a proof and rules nothing out beyond the 33 keywords."
+title = "33 more theme keywords as repeating keys, and the key letters implied under four chart pairings"
+verdict = "NOISE"
+
+# packE[60]
+[elimination."E-POLY-03"]
+category = "substitution"
+plain_summary = "35 further keywords, among them FOLD, OVERLAY, LUXOR and the city names on the Berlin world clock, were tried as repeating keys under three cipher variants and four alphabet pairings at carved positions. None reached the level the run records as worth keeping."
+title = "35 more keywords as repeating keys (fold, light and world-clock city names)"
+
+# packD[32]: text-check notice
+[elimination."E-POLYBIUS-COORD-01"]
+correction_note = "The script behind this record used its own copy of the K1, K2 or K3 text, and that copy does not match the real text. Any part of the result that used that copy is withdrawn (text check closed 2026-11-30)."
+
+# packB[44]
+[elimination."E-POLYBIUS-FRAC-NULLMASK"]
+scope_limitations = "Any arrangement of filler letters other than the sets of 23 to 25 positions assumed here, which belong to a filler-letter hypothesis withdrawn in April 2026"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This test assumed sets of filler positions from a filler-letter hypothesis that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packB[29]
+[elimination."E-POLYBIUS-ROW-CLUSTERING-AUDIT"]
+no_score = true
+plain_summary = "A statistical audit, not a decryption test. Written on a five-wide grid of the KRYPTOS alphabet, 10 of the 23 neighbouring pairs of known Beaufort key letters share a row, against about 4.4 expected. Taken alone that is about 1 in 190, but the pattern was noticed after looking, and after allowing for the 12 grid widths examined it is about 1 in 16. The audit rated it weak and not independent evidence. Related filler-letter claims were withdrawn in April 2026."
+title = "Audit of a claimed row pattern in the 24 known key letters"
+
+# packB[43]
+[elimination."E-PROCESS-CIPHERS"]
+scope_limitations = "For the variants run on a shortened text: any arrangement of filler letters other than the proposed 17-position mask, which was withdrawn in April 2026 as a selection artifact"
+
+# packE[61]
+[elimination."E-RECURRENCE-00"]
+category = "key-models"
+configs_tested = 1370928
+description = ""
+plain_summary = "Every key stream of the form 'next key letter = a times the last plus b times the one before' was tested: all 676 choices of a and b, all 676 starting pairs, three cipher variants, about 1.37 million settings at carved positions in the standard alphabet. None matched even 10 of the 24 known letters."
+title = "Key stream where each letter is computed from the two before it"
+
+# packB[9]
+[elimination."E-REF-02"]
+plain_summary = "Models the text being cut into strips, the strips rearranged, and a repeating key of length 1 to 7 applied. 86.5 million settings were generated (strip arrangements in two reading directions and three cipher variants, some strip counts by random sampling) and none passed. However, the script threw away any arrangement in which the key letters at positions 28 and 66 differed. That rule holds only when no letters are moved. With moved letters it is automatic only at key lengths 1 and 2; at key lengths 3 to 7 a correct arrangement would usually have been thrown away, so this record rules out little beyond key lengths 1 and 2."
+scope_limitations = "Key lengths 3 to 7, which the script's filter mostly discarded; Key lengths of 8 or more; Strip arrangements outside the random samples; Mixed alphabets"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This test threw away every strip arrangement in which the key letters at positions 28 and 66 differed. That rule holds only when no letters are moved, and this test moves them, so its result is withdrawn for key lengths 3 to 7."
+
+# packA[66]
+[elimination."E-ROMAN-01"]
+title = "Roman numeral keys (second record of the same run)"
+
+# packD[38]
+[elimination."E-ROMAN-04"]
+plain_summary = "Wrote the 97 letters into small three-dimensional grids and read them out along different axes, alone or with a keyword key (1.28 million settings). Best 8 of 24 known letters, which is chance level for a search of this size. The idea came from a description of threaded beadwork in Howard Carter's book; no book text was used as a key."
+title = "Three-dimensional grid rearrangement (from a beadwork description in Carter's book)"
+
+# packB[13]
+[elimination."E-S-09"]
+plain_summary = "A first check of whether a Bifid cipher on a 6 by 6 grid, applied directly to the carved text, can produce the known words. It found contradictions at 10 block lengths (3, 7, 9, 13, 15, 23, 25, 27, 29, 31) and none at the other 38 between 2 and 49, because it used only part of the information in the known letters. This record alone therefore leaves 38 block lengths standing."
+scope_limitations = "The 38 block lengths between 2 and 49 where this check found no contradiction; Block lengths above 49; Blocks that do not start at the first letter; Bifid combined with a step that moves or removes letters"
+title = "6x6 Bifid applied directly, block lengths 2 to 49 (first contradiction check)"
+
+# packE[1]
+[elimination."E-S-10"]
+category = "key-models"
+description = ""
+plain_summary = "If each key letter were a row value plus a column value on a grid, the 24 known letters contradict the rule at most grid widths (carved positions, standard alphabet). The stored record shows a contradiction at every width from 2 to 48 except 22 and 26 to 31. At those seven widths the known letters split into separate groups on the grid and the stored check examined only one group, so the record does not settle them."
+scope_limitations = "grid widths 22 and 26 to 31, which the stored check did not settle; keyword-mixed alphabets; any model with a transposition"
+title = "Row-plus-column grid key, contradicted at most grid widths from 2 to 48"
+verdict = "INCONCLUSIVE"
+
+# packE[3]
+[elimination."E-S-106"]
+best_score = 8
+category = "multi-layer"
+description = ""
+plain_summary = "This run was labelled 'K3's method as an outer layer', but the layer it applied (a width-7 columnar keyed KRYPTOS plus a PALIMPSEST repeating key) is not how K3 was enciphered: K3 is a transposition made by two grid rotations, with no key. Across all parts of the run, which combined that layer with Caesar, Atbash, keyword and columnar inner ciphers, the best result matched 8 of 24 known letters."
+title = "Width-7 KRYPTOS columnar plus PALIMPSEST key as outer layer (mislabelled as K3's method)"
+
+# packE[62]
+[elimination."E-S-110"]
+best_score = 8
+category = "key-models"
+description = ""
+plain_summary = "Five ideas for a key that depends on position were tried: a quadratic formula, two keywords interleaved (with and without a width-7 transposition), two keywords combined at their joint length, and K1 to K3 ciphertext as key. The best matched 8 of 24 known letters, in the part with 604,800 settings."
+title = "Position-dependent key ideas (quadratic key, interleaved keywords, combined key lengths)"
+
+# packB[20]
+[elimination."E-S-13"]
+plain_summary = "Rearranged the text using single and double column orders derived from 89 keywords, then counted how many known letters agree with some repeating key. The best of 11,684 settings reached 17 of 24, in 9 settings at key lengths 12 and 13. With keys that long about 13 of 24 agree by chance (the script's own estimate), so 17 as the best of thousands of settings is weak. The test did not produce or read any plaintext, so this record neither supports nor rules out the method."
+title = "Does a keyword-derived rearrangement expose a repeating key? (89 keywords, 11,684 settings)"
+
+# packE[63]
+[elimination."E-S-14"]
+category = "bespoke"
+description = ""
+plain_summary = "Each of the 24 known-letter positions was shifted one place left or right, or dropped, and the two known words were also shifted as blocks, to see whether a repeating key (length 3 to 13) then fits better. The best gain was one letter, which the run itself records as likely noise."
+title = "Could one known-letter position be off by one?"
+
+# packD[32]: text-check notice
+[elimination."E-S-145-DRYAD-MATRIX"]
+correction_note = "The script behind this record used its own copy of the K1, K2 or K3 text, and that copy does not match the real text. Any part of the result that used that copy is withdrawn (text check closed 2026-11-30)."
+
+# packD[32]: text-check notice
+[elimination."E-S-15"]
+correction_note = "The script behind this record used its own copy of the K1, K2 or K3 text, and that copy does not match the real text. Any part of the result that used that copy is withdrawn (text check closed 2026-11-30)."
+
+# packB[55]
+[elimination."E-S-151-HILL-W9-YART"]
+description = "Hill cipher with YAR-derived matrix parameters (width 9): every width-9 column order with any 2x2 Hill matrix (both layer orders) or any 3x3 Hill matrix (one layer order only). Also a 100,000-order sample at width 10 with a 2x2 Hill cipher, and 56 specific 2x2 matrices built from the raised YAR letters, tried directly and with every width-9 column order. No setting fits all 24 known letters. The script records only whether a setting fits all 24, so no partial score is recorded."
+no_score = true
+
+# packA[22]
+# packD[32]: text-check notice
+[elimination."E-S-152-NATO-PROTOCOL"]
+confidence_tier = 3
+correction_note = "The script behind this record used its own copy of the K1, K2 or K3 text, and that copy does not match the real text. Any part of the result that used that copy is withdrawn (text check closed 2026-11-30)."
+
+# packE[64]
+[elimination."E-S-17"]
+category = "bespoke"
+description = ""
+plain_summary = "The ciphertext was read in non-standard ways (every Nth letter, prime, Fibonacci and square positions, reversed, by letter class) to look for hidden English words. The stored record lists no words at all, including none in the plain ciphertext, where the project's word list does find short strings such as SOLI. So the run that produced the record had no word list loaded, and its empty result shows nothing either way."
+title = "Hidden words in the ciphertext itself (every Nth letter, special positions, reversals)"
+verdict = "INCONCLUSIVE"
+
+# packD[36]
+[elimination."E-S-24"]
+no_score = true
+plain_summary = "Tried 153 keys built from dates, place names, people, phrases and coordinates tied to the publicly released clues, as repeating keys and as running keys applied directly to the carved text, in Vigenere and Beaufort form, many of them also with every constant shift added (29,202 settings). No unshifted setting reached 8 of 24 known letters and no shifted setting reached 10. Lower scores were not recorded. No letter rearrangement was tested."
+
+# packE[65]
+[elimination."E-S-25-CT-STRUCTURAL"]
+category = "bespoke"
+plain_summary = "A descriptive survey, not a decryption test. K4's letters are spread about as evenly as random text (index of coincidence 0.036) and no three-letter group repeats. The largest oddity is nine pairs of equal letters 7 places apart, against 3.5 expected; a later audit (2026-10-07) put the chance of a count that high at some spacing from 2 to 48 at about 1 in 8."
+title = "Letter statistics of the K4 ciphertext (frequencies, repeats and spacing)"
+
+# packC[8]
+[elimination."E-S-26-BEAN-MANIFOLD-SA"]
+plain_summary = "This run was meant to search letter rearrangements with a 7-letter repeating key, starting only from keys that pass the Bean consistency check. It found no such starting key in 100 tries for either cipher form, so no search took place. The Bean check does not hold once letters are rearranged (corrected 2026-08-24), so this record rules nothing out."
+title = "Annealing search limited to Bean-consistent 7-letter keys (did not run)"
+verdict = "INCONCLUSIVE"
+
+# packE[14]
+[elimination."E-S-27"]
+category = "multi-layer"
+description = ""
+plain_summary = "This run claimed the Bean constraints rule out a repeating key followed by a transposition. A follow-up (E-S-28) showed the check was true by construction and proved nothing."
+verdict = "INCONCLUSIVE"
+withdrawn_note = "A follow-up (E-S-28) showed that the Bean check this run relied on is true by construction for the known letters and proves nothing. The related 'universal period proof' (E-FRAC-35) was retracted on 2026-08-24."
+
+# packE[15]
+[elimination."E-S-28"]
+category = "multi-layer"
+description = ""
+plain_summary = "Follow-up to E-S-27. The Bean constraints involve only the 24 known-letter positions, and the key letters derived there in carved order satisfy them automatically. So a 'Bean pass' adds no information beyond matching the known letters, and E-S-27's exclusion of a repeating key plus transposition was withdrawn."
+title = "In carved order the Bean check adds nothing beyond the 24 known letters (corrects E-S-27)"
+verdict = "INCONCLUSIVE"
+
+# packE[35]
+[elimination."E-S-29"]
+category = "bespoke"
+plain_summary = "K4 was cut at its five W's into six segments, and alternate segments were grouped and compared. Each group's letter statistics match random text (index of coincidence 0.0386), and the run recorded no verdict. A later audit (2026-09-04) found that the W's cannot all stand for one separator letter under any repeating key applied in carved order."
+title = "Do the five W's split K4 into separately enciphered segments?"
+
+# packD[32]: text-check notice
+[elimination."E-S-30"]
+correction_note = "The script behind this record used its own copy of the K1, K2 or K3 text, and that copy does not match the real text. Any part of the result that used that copy is withdrawn (text check closed 2026-11-30)."
+
+# packB[53]
+[elimination."E-S-36"]
+configs_tested = 5040
+plain_summary = "Tests a key made only of digits 0 to 9 with length 7 (Vigenere and Beaufort), applied directly and combined with each of the 5,040 column orders at width 7 in both orders of the two steps. No setting gives an all-digit key that agrees with the known letters."
+scope_limitations = "Other widths and key lengths; Mixed alphabets"
+title = "Digit-only key of length 7 with every width-7 column order"
+
+# packB[18]
+[elimination."E-S-37"]
+plain_summary = "Tests a width-7 column rearrangement, applied once or twice, followed by a repeating key of length 5 to 10 with freely chosen mixed alphabets. About 6.15 million settings passed the test, because freely chosen alphabets have enough freedom to fit the 24 known letters in very many settings. The test therefore cannot decide: it neither rules this method out nor supports it."
+verdict = "INCONCLUSIVE"
+
+# packE[33]
+[elimination."E-S-40"]
+category = "bespoke"
+plain_summary = "K4 has nine pairs of equal letters exactly 7 places apart. This run tried to use that in a search over arbitrary rearrangements with free keys. Such a search can always produce English-looking key fragments, so it decides nothing. A later audit (2026-10-07) put the chance of a count this high at some spacing from 2 to 48 at about 1 in 8."
+title = "Nine equal letters seven places apart, explored with a free-key search"
+verdict = "INCONCLUSIVE"
+
+# packB[54]
+[elimination."E-S-41"]
+plain_summary = "Tests a Hill cipher (letters enciphered in blocks of 2 or 3 by matrix arithmetic) combined with a column rearrangement at widths 5 to 8, with each block alignment. Blocks of 2 were tried in both orders of the two steps; blocks of 3 only with the Hill step first. No setting reproduces the known letters."
+scope_limitations = "Column widths outside 5 to 8; Blocks of 3 with the column step first; Larger Hill blocks; Mixed alphabets"
+
+# packB[10]
+[elimination."E-S-42"]
+plain_summary = "Checks whether a Bifid cipher on a 6 by 6 grid, applied directly to the carved text, can produce the known words. For block lengths 9, 10, 12, 13 and 14, in both reading conventions, the known letters force two different letters into the same grid cell, which cannot happen. Block length 11 is not covered by this record. A Trifid side check at block length 9 was left undecided."
+scope_limitations = "Block length 11 and block lengths outside 9 to 14; Blocks that do not start at the first letter; Bifid combined with a step that moves or removes letters; Grids that are not one letter per cell"
+title = "6x6 Bifid applied directly, block lengths 9, 10, 12, 13 and 14 (contradiction check)"
+verdict = "ELIMINATED"
+
+# packB[11]
+[elimination."E-S-42b"]
+plain_summary = "Checks whether a Trifid cipher (27-cell cube), applied directly to the carved text, can produce the known words. At each block length from 9 to 14 the known letters force two different letters into the same cell, which cannot happen."
+scope_limitations = "Block lengths outside 9 to 14; Blocks that do not start at the first letter; Trifid combined with a step that moves or removes letters; Cubes that are not one letter per cell"
+title = "Trifid applied directly, block lengths 9 to 14 (contradiction check)"
+verdict = "ELIMINATED"
+
+# packB[12]
+[elimination."E-S-44"]
+plain_summary = "Checks whether a Trifid cipher (27-cell cube) with block length 16, applied directly to the carved text, can produce the known words. The known letters force two different letters into the same cell, which cannot happen."
+scope_limitations = "Other block lengths (9 to 14 are in record E-S-42b); Blocks that do not start at the first letter; Trifid combined with a step that moves or removes letters; Cubes that are not one letter per cell"
+title = "Trifid applied directly, block length 16 (contradiction check)"
+
+# packE[34]
+[elimination."E-S-45"]
+category = "bespoke"
+plain_summary = "Simulations asked how often nine or more equal-letter pairs appear 7 places apart: about 1 time in 145 for a cipher with a random key, about 1 in 8 for plain English or a 7-letter repeating key. But the spacing was chosen after looking. Across all spacings from 2 to 48 the chance is about 1 in 8 (audit 2026-10-07), and that audit found that no 7-letter repeating substitution, with any alphabets, fits the known letters at their carved positions."
+title = "Nine equal letters seven places apart, and which kinds of cipher produce that"
+
+# packE[66]
+[elimination."E-S-46"]
+category = "substitution"
+plain_summary = "Four families in which the cipher alphabet changes from position to position were tried with sculpture keywords: mixed-alphabet tables, progressively shifted alphabets, Beaufort with mixed alphabets, and autokey with mixed alphabets. 11,114 settings; the best matched 5 of 24 known letters."
+title = "Alphabets that change with position (four model families)"
+
+# packE[67]
+[elimination."E-S-47"]
+category = "multi-layer"
+plain_summary = "If the letters were first rearranged in an unknown way and then enciphered with a 7-letter repeating key, the known letters exclude very little: about 7.4 billion of the 8.0 billion possible keys per cipher variant remain possible under the check used here. This count does not decide the model."
+title = "Can the known letters exclude any 7-letter repeating key after an unknown transposition?"
+
+# packA[19]
+[elimination."E-S-47b"]
+plain_summary = "Model: the letters are rearranged, then a 7-letter repeating key is applied. With any rearrangement allowed, the first 101 keys examined all passed a loose compatibility check against the 24 known letters, and the check was stopped there, so the known letters do not narrow this model. A separate test of 3,640 keyword-based column orders matched at most 6 of 24."
+title = "7-letter repeating key combined with a transposition (E-S-47b)"
+verdict = "INCONCLUSIVE"
+
+# packE[12]
+[elimination."E-S-54-PRE-ENE"]
+category = "bespoke"
+plain_summary = "The first 21 letters repeat letters about as often as English does (index of coincidence 0.067), but about 1 in 24 random 21-letter strings do the same. Caesar, affine and simple-substitution readings of the stretch gave no text. Treated as chance."
+title = "Are the first 21 letters (before EASTNORTHEAST) enciphered differently?"
+verdict = "NOISE"
+
+# packE[0]
+[elimination."E-S-57"]
+category = "multi-layer"
+plain_summary = "This run counted the 7-letter repeating keys that could fit K4 when combined with an unknown transposition, and reported that none of the 308,915,776 keys it enumerated could. Every key was discarded by the Bean constraints, which were worked out for letters in carved order and do not hold once the letters are rearranged."
+title = "Withdrawn claim that no 7-letter repeating key fits under any transposition (see E-S-57b)"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This run applied the Bean constraints after the letters had been rearranged, where they do not hold. The corrected run (E-S-57b) dropped that check and ruled nothing out."
+
+# packE[13]
+[elimination."E-S-57b"]
+category = "multi-layer"
+plain_summary = "This run corrects E-S-57. If K4 were a 7-letter repeating key combined with an unknown rearrangement of the letters, which keys would the known letters exclude? None in this count: all 8,031,810,176 keys (26 to the 7th) pass the slot-by-slot check used here. Interactions between slots were not checked, so the count is an upper bound and the run decides nothing."
+title = "A 7-letter repeating key after an unknown transposition, what the known letters allow"
+verdict = "INCONCLUSIVE"
+
+# packE[11]
+[elimination."E-S-59"]
+category = "multi-layer"
+plain_summary = "For each of the 5,040 column orders of a width-7 columnar transposition, the key letters implied at the 24 known positions were compared with a sample of alignments of the Carter text (best 9 of 24 in the stored record). The English-likeness score is 0.0 for every stored entry, so that check recorded nothing. The run's 'no signal' label also relied on a Bean check that does not hold once letters are rearranged. The run does not rule this model out."
+title = "Width-7 columnar with a non-repeating key, checking whether implied key letters look like text"
+verdict = "INCONCLUSIVE"
+
+# packD[19]
+[elimination."E-S-60"]
+plain_summary = "Tried keys built from K2's coordinates, compass directions and the years 1986, 1989 and 1990: as repeating key numbers, as column orders at width 7, combined with every one of the 5,040 width-7 column orders, and as fixed-step or squared-step keys. Best 8 of 24 known letters, which is chance level for a search of this size. The script is marked as superseded and kept as a historical record."
+verdict = "NOISE"
+
+# packC[3]
+[elimination."E-S-61"]
+plain_summary = "Tried 50,646 settings of width-7 rearrangements that are not plain columnar (disrupted columnar, double columnar, Myszkowski, rail fence and routes), each with a repeating key of length 2 to 14 in Vigenère and Beaufort form. Best match: 18/24 known letters at key lengths 12 to 14, a level that searches like this can reach without the right key. No setting matched all 24. The script is marked deprecated. It reports a Bean check but does not use it to discard anything, and that check does not hold after a rearrangement (corrected 2026-08-24)."
+scope_limitations = "Other widths and other rearrangements; Key lengths above 14; Variant Beaufort keys; Any conclusion drawn from the Bean results this run reports, which do not hold after a rearrangement"
+verdict = "NOISE"
+
+# packE[68]
+[elimination."E-S-BERLIN-EXTEND"]
+category = "key-models"
+plain_summary = "Starting from the key letters implied by the known words, a step-by-step search tried to extend the plaintext after BERLINCLOCK, before EASTNORTHEAST and between the two, under three cipher variants, and tried likely phrases next to BERLINCLOCK. It produced only repetitive filler such as ACTIONATIONATION. No repeating key of length 1 to 26 and no digits-only key fits the known key letters."
+title = "Extending the plaintext outward from BERLINCLOCK letter by letter"
+
+# packB[51]
+[elimination."E-SEETHROUGH-BEAUFORT-KA-COLUMNAR-01/RESULTS"]
+plain_summary = "Every column order at widths 2 to 10 (16,151,648 rearrangements, counting four ways of filling and reading the columns) was combined, in both orders of the two steps, with a repeating Beaufort key of length 1 to 26 on the KRYPTOS alphabet. Nothing fits the known letters at key lengths up to 13. From key length 22 some settings fit K4, as they do for shuffled text from key length 20. At key length 24 K4 had more fits (8,854) than any of 20 shuffled texts (at most 7,842). Every one of K4's fits (759,752 in all) was put through a language test and none gave readable English."
+scope_limitations = "Widths above 10; Rearrangements other than columns; Other alphabets; Key lengths 14 to 26, where settings fit by chance and only a language test separates them"
+title = "Beaufort on the KRYPTOS alphabet combined with a column rearrangement (widths 2 to 10)"
+
+# packC[49]
+[elimination."E-SEMAPHORE-COLUMNAR-72"]
+repro_note = "This command fails in the current repository. The script imports the withdrawn filler-mask constants from kryptos.kernel.constants, and they were moved to kryptos.kernel.retired on 2026-04-20."
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packE[69]
+[elimination."E-SOLVE-01-RESULTS"]
+category = "key-models"
+plain_summary = "Five ideas were run in one batch: a row-plus-column grid key, two ciphers interleaved, a KRYPTOS-alphabet step before or after a standard cipher, sculpture texts as running keys, and position formulas. The stored record keeps hit lists only, with no totals and no verdict. Four of the five lists are empty. The grid-key list holds 1,175 entries, 624 of them at 24 of 24 for grid widths of 52 and above, where the known letters cannot test the model. The record gives no more."
+title = "Batch of five ideas (grid key, interleaved ciphers, alphabet step, running keys, formulas)"
+
+# packE[70]
+[elimination."E-SOLVE-02-RESULTS"]
+category = "key-models"
+plain_summary = "Five ideas were run in one batch. The only stored result is a sine-curve key that matched 7 of 24 known letters; the other four lists are empty. The record keeps no totals, so the size of the search is not known."
+title = "Batch of five ideas (sine key, split systems, key from ciphertext, two keywords, 98 letters)"
+
+# packE[71]
+[elimination."E-SOLVE-03-RESULTS"]
+category = "key-models"
+correction_note = "In the affine part, two of the eight running keys were this script's own copies of the K1 and K3 plaintext, which depart from the real texts (found 2026-09-29). The settings that used those two keys are withdrawn."
+plain_summary = "Four of five ideas found nothing above the run's noise level: mixed-alphabet tables (5,130 settings, best 5 of 24), two stacked keys (3,130, best 4), an affine rule with a running key (624, best 4) and known words at rearranged positions (231,065, none above the noise level). The fifth part reports 24 of 24 for almost every key it built, which is a fit by construction from the known letters and is not a result."
+title = "Batch of five ideas (mixed alphabets, two keys, affine key, moved known words, short keys)"
+
+# packE[72]
+[elimination."E-SOLVE-04-RESULTS"]
+best_score = 6
+category = "key-models"
+configs_tested = 124716
+plain_summary = "Five ways of producing a non-repeating key by a procedure were tried: a phrase written in a grid and read by columns, a path walked through the tableau, a key computed from the ciphertext, two short keywords interleaved, and a keyword combined with position. About 124,700 settings in all; the best matched 6 of 24 known letters."
+title = "Batch of five ways to generate a key by procedure"
+
+# packE[73]
+[elimination."E-SOLVE-05-RESULTS"]
+category = "key-models"
+configs_tested = 283358
+plain_summary = "The main idea: write a repeating keyword into a grid and read it out by columns, giving a key that does not visibly repeat. 277,392 combinations of grid (5 to 15 columns) and keyword length (2 to 7) were checked against the Vigenère key letters implied by the known words; none is consistent with them. Two smaller ideas, combining two keywords through the tableau (1,900 settings) and reading the tableau in unusual orders (4,066), reached at most 6 of 24 known letters."
+title = "Key made by transposing a repeating keyword, and two tableau-based keys"
+
+# packB[56]
+[elimination."E-SOLVE-12"]
+no_score = true
+plain_summary = "Tests a key made by taking a short repeating key (length 2 to 13) and rearranging it by columns (widths 3 to 12) before use, in Vigenere and Beaufort. All 9,818,640 settings at widths 3 to 9 were checked one by one, and widths 10 to 12 by a search that drops dead ends early. None gave key values that agree with the known letters."
+
+# packE[74]
+[elimination."E-SPLIT-00"]
+category = "key-models"
+description = ""
+plain_summary = "The idea: the key is put together from separate pieces tied to the site, such as names (KRYPTOS, LOOMIS, BOWEN, LANGLEY and others) and numbers (the K2 coordinates, survey-marker data). 51,534 combinations were tried; the best matched 6 of 24 known letters."
+title = "Keys combined from several site-related sources (key-split idea)"
+
+# packC[50]
+[elimination."E-STEHLE-WIDTH21-INTERACTION"]
+scope_limitations = "Any claim about filler letters in K4: this analysis marks letters with the 17-position filler mask and 7-letter palette, both withdrawn in April 2026 as selection artifacts"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packE[77]
+[elimination."E-TEAM-BOOK-CIPHER"]
+category = "key-models"
+plain_summary = "Keys were pulled out of reference texts in non-sequential ways (every Nth word or letter, first letters of sentences, prime and Fibonacci positions, grid diagonals) and tried under three cipher variants: 5,271 settings. The best matched 6 of 24 known letters."
+
+# packC[64]
+[elimination."E-TEAM-HOMO-CONTRADICTION-SEARCH"]
+plain_summary = "Looked for a letter rearrangement after which no cipher letter has to stand for two different plaintext letters among the 24 known letters (9 such clashes exist in the carved order). Of about 1.6 million rearrangements tried, including every column order at widths 5 to 8, none removed every clash. The best left one."
+
+# packC[51]
+[elimination."E-TOP3-MASK-CIPHER-ATTACK"]
+repro_note = "This command fails in the current repository. The script imports the withdrawn filler-mask constants from kryptos.kernel.constants, and they were moved to kryptos.kernel.retired on 2026-04-20."
+scope_limitations = "Anything that depends on the real K1 text: this script used its own copy, which departs from the real text partway through (found 2026-09-29); Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packC[40]
+[elimination."E-TS-CYLINDRICAL-ROTATION"]
+correction_note = "Part of this test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so that part says nothing about K4 without that assumption."
+scope_limitations = "The six 73-letter variants, each built by adding 7 letters to the 17-position filler mask that was withdrawn in April 2026 as a selection artifact"
+
+# packC[52]
+[elimination."E-WIDTH21-MASK-RESOLUTION"]
+repro_note = "This command fails in the current repository. The script imports the withdrawn filler-mask constants from kryptos.kernel.constants, and they were moved to kryptos.kernel.retired on 2026-04-20."
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+title = "Choosing among 3,432 ways to complete the retired 17-position filler mask by a width-21 letter-pair count"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packD[35]
+[elimination."E-WTZ-00"]
+no_score = true
+plain_summary = "Used the city names on the Berlin World Clock (Weltzeituhr), their initials, name lengths and time-zone offsets, read in both directions, as running-key material applied directly to the carved text. Each candidate key first had to pass a quick check that any fully correct running key must pass (a fixed pattern in the key letters under the repeated EAST). None both passed that check and matched 6 or more of the 24 known letters. Scores were not kept for the rest."
+
+# packC[41]
+[elimination."EXHAUSTIVE-PALETTE-MASK-01"]
+repro_note = "This command fails in the current repository. The script imports the withdrawn filler-mask constants from kryptos.kernel.constants, and they were moved to kryptos.kernel.retired on 2026-04-20."
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packB[48]
+[elimination."EXP-LECARRE-RK-001"]
+plain_summary = "Slid K4 along seven texts (two Berlin speeches, a CIA mission text, the 1947 National Security Act, the Universal Declaration of Human Rights, a Project Gutenberg book on the Tutankhamun discovery and volume 1 of Howard Carter's account of the tomb), using each stretch of text as the key in two cipher variants: 507,938 positions. The best matched 7 of 24 known letters, which is chance level. The le Carre novels this test was named for were not available and were not tested."
+repro_command = ""
+scope_limitations = "The le Carre novels and any text other than the seven listed; Mixed alphabets; Any method that moves or removes letters"
+title = "Running key taken from seven public texts (speeches, official documents, Tutankhamun books)"
+
+# packD[3]
+[elimination."F-CARTER-GUT-NONDIRECT-01"]
+best_score = 6
+description = "One letter rearrangement (rows of 14 read back and forth) followed by a Vigenere running key on the standard alphabet, taken from Project Gutenberg eBook 59783 (Tutankhamen and the Discovery of His Tomb, by G. Elliot Smith) at each of its 101,827 forward start points."
+plain_summary = "Tried one letter rearrangement (rows of 14 read back and forth) followed by a Vigenere running key taken from a Project Gutenberg book about the Tutankhamun discovery (G. Elliot Smith, eBook 59783), at each of its 101,827 start points. Best 6 of 24 known letters, no better than the same search on shuffled text. The book is not Howard Carter's own account and does not contain the passage K3 paraphrases."
+scope_limitations = ["Any other rearrangement (only one was tried)", "Beaufort and Variant Beaufort forms, and the KRYPTOS alphabet", "Any other text, including Carter's own book (see F-CARTER-TAPE-NONDIRECT-01)"]
+title = "Running key from a Project Gutenberg book on the Tutankhamun discovery, after one back-and-forth row reading (width 14)"
+
+# packD[17]
+[elimination."F-CARTER-TAPE-NONDIRECT-01"]
+best_score = 11
+configs_tested = 89674104
+description = "Howard Carter's The Tomb of Tut-ankh-Amen, vol. 1 (OCR text), used as a running key at each of 287,417 start points, after undoing each of 52 grid reading orders, in Vigenere, Beaufort and Variant Beaufort form on the standard and KRYPTOS alphabets."
+plain_summary = "Tried Howard Carter's The Tomb of Tut-ankh-Amen, vol. 1, as a running key at every start point, combined with 52 ways of rearranging the letters by reading a grid, in three cipher forms and two alphabets (89,674,104 settings). Best 11 of 24 known letters; the same search on control rearrangements reached 10, so this is chance level."
+scope_limitations = ["Rearrangements outside the 52 tried", "Texts other than this one", "Running keys that skip or repeat letters"]
+title = "Carter's Tomb of Tut-ankh-Amen (vol. 1) as a running key after 52 grid reading orders"
+
+# packC[60]
+[elimination."F-COLUMNAR-SUB-EXHAUSTIVE"]
+title = "Columnar transposition (widths 5 to 13) with a Vigenère-family cipher: result withdrawn"
+
+# packB[25]
+[elimination."F-CRYPTONYM-CRIB-01"]
+description = "Three cryptonym words noted on Sanborn's worksheets, tried as plaintext at chosen places in K4, with the key letters each placement implies checked for word-like fragments under simple-key and K1/K2-type settings."
+no_score = true
+plain_summary = "Three CIA cryptonym words were tried as plaintext at chosen places in K4, and the key letters each placement would imply were checked for word-like fragments: 5,040 settings. Every tier came out at the level expected by chance under rules fixed before the run. The naming rule itself is an observation from the worksheets, not a result about K4."
+title = "CIA cryptonym words tried as plaintext, with the implied key checked for word fragments"
+
+# packB[23]
+[elimination."F-EFRAC54-COLDSTART-01"]
+description = "Planted-message test of one detector for a simple substitution plus a rearrangement plus a running key, with the 73 unknown plaintext letters left to the search."
+plain_summary = "Six test messages were enciphered with a three-step method (simple substitution, rearrangement, running key). With the 73 unknown plaintext letters and the substitution both left to the search, the detector flagged none of the six: real and shuffled texts scored alike. This shows the limits of this detector at 97 letters. It does not rule the method in or out for K4."
+title = "Detector test for a three-step cipher at K4's length, with the unknown plaintext left to the search"
+verdict = "INCONCLUSIVE"
+
+# packB[22]
+[elimination."F-EFRAC54-JOINT-GONOGO-01"]
+description = "Planted-message test of one detector for a simple substitution plus a rearrangement plus a running key, at K4's length of 97 letters."
+plain_summary = "Eight test messages were enciphered with a three-step method (simple substitution, rearrangement, running key) and one detector was asked to tell them from shuffled text, even when given the true plaintext and rearrangement. It flagged 4 of the 8, which is not reliable enough to use. This shows the limits of this detector at 97 letters. It does not rule the method in or out for K4."
+title = "Can one statistical detector find a three-step cipher in a text as short as K4? (not reliably)"
+
+# packC[1]
+[elimination."F-FLEISSNER-Q2-AUTOKEY-V1"]
+plain_summary = "A simulated-annealing search (a sample, not every setting) over which 24 letters of K4 to treat as filler, with a turning grille on 9x9 and 8x10 grids and a self-keying cipher with five keywords. Best match: 13/24 known letters, a level that searches like this can reach without the right key. The record was once marked eliminated on two grounds that do not apply: a withdrawn filler-letter mask that this search does not use, and an argument that rules out self-keying ciphers only when they are applied directly to the carved text. Neither rules this method out."
+title = "Turning grille plus self-keying cipher with 24 filler letters (annealing sample)"
+verdict = "NOISE"
+
+# packC[15]
+[elimination."F-FREE-ALIGN-CLASSICAL-01"]
+description = "Six groups of classical ciphers, including running keys from 742,705 words of text and columnar transposition with an additive key in both layer orders, scored with the known plaintext words allowed to land anywhere in the output and not only at their carved positions."
+plain_summary = "Tried 5,968,842 settings of classical ciphers and looked for the known words anywhere in the output. No setting reached the score of 11 fixed before the run as the threshold. The best was 10."
+title = "Classical ciphers scored with the known words allowed anywhere in the output"
+
+# packE[38]
+[elimination."F-GAP10-POSITIONAL-01"]
+category = "bespoke"
+description = ""
+no_score = true
+plain_summary = "Three measurements fixed in advance: repeating-key consistency by key length, letter statistics in the unknown stretches, and tests for a change of method at the boundaries of the known words. All three came out at chance level."
+title = "Three measurements on the stretches between and around the known words"
+
+# packB[24]
+[elimination."F-MONO-INVARIANT-DETECTOR-01"]
+description = "Planted-message test of the detector, then a descriptive run on K4."
+plain_summary = "A detector was built to spot a running key even when an unknown simple substitution sits on top of it. On planted test messages of K4's length it found none in one test layout and at most 2 of 10 in the other, so its reading on the real K4 (about 1 in 4.5 against shuffled text) is descriptive only. The method is neither ruled out nor supported."
+title = "Detector for a running key hidden under an unknown simple substitution (too weak at K4's length)"
+
+# packD[25]
+[elimination."F-PERIOD6-AUTOKEY-FEASIBILITY-V1"]
+plain_summary = "On a 73-letter version of K4 made by removing 24 letters as filler, checked for each of the 720 width-6 column orders and starting-key lengths 1 to 24 whether a plaintext-keyed or ciphertext-keyed autokey cipher could agree with the known letters. No setting with at least five checkable links between known letters agreed, and settings with fewer links were not counted. The best keyword setting scored 6 of 24. The filler list rests on a 17-position list withdrawn in April 2026."
+scope_limitations = ["The 97 carved letters as they stand: this record assumes filler letters chosen from a list the project withdrew in April 2026 as a selection artifact", "Settings with fewer than five checkable links between known letters"]
+title = "Autokey after a width-6 column step, on 73 letters left after removing 24 letters as filler"
+
+# packA[48]
+[elimination."F-PERIOD6-COMPREHENSIVE-V1"]
+plain_summary = "Run on a 73-letter text made by removing 24 proposed filler positions from K4, not on K4 as carved. Best match 16 of 24 known letters, at a key length of 13 with a 6-column shuffle, a level that searches this flexible can reach without the right key. The filler model has no independent support (the 17-position proposal it grew from was withdrawn in April 2026), so the record supports no conclusion about K4 as carved."
+title = "Repeating-key searches on a 73-letter text (24 proposed filler letters removed)"
+
+# packA[49]
+[elimination."F-PERIOD6-P13-DEEP-V1"]
+plain_summary = "Run on a 73-letter text made by removing 24 proposed filler positions from K4, not on K4 as carved. The filler model has no independent support (the 17-position proposal it grew from was withdrawn in April 2026), so the record supports no conclusion about K4 as carved."
+
+# packB[36]
+[elimination."F-PERIODIC-BEAUFORT-KEYWORD-SWEEP-73CHAR"]
+configs_tested = 8152072
+plain_summary = "Every word in a 1,019,009-word English list was tried as a repeating key on the 73 letters left after dropping 24 letters assumed to be filler (Beaufort and Vigenere, standard and KRYPTOS alphabets, with and without undoing a width-7 column rearrangement: 8,152,072 trials). No word matched 10 or more of the 24 known letters. The result holds only for that one choice of filler positions, which was withdrawn in April 2026."
+scope_limitations = "Any arrangement of filler letters other than the 24 positions assumed here (the proposed 17-position mask plus 7 more), a choice withdrawn in April 2026 as a selection artifact"
+title = "1,019,009 English words as a repeating key on K4 with 24 assumed filler letters removed"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This test assumed a set of 24 filler positions, built on 17 positions that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packB[19]
+[elimination."F-QTAB-AXIS-450"]
+description = "Tableau alphabets built from PALIMPSEST, ABSCISSA, LATITUDE, MAGNETIC and COMPASS: 330 settings applied directly and 120 after undoing a back-and-forth route at width 7 or 14."
+plain_summary = "An earlier run tried the K1/K2 cipher type only with the KRYPTOS alphabet. This run filled the gap for five other keyword alphabets: 450 pre-listed settings. The best matched 6 of 24 known letters, which is chance level. Only these 450 settings are covered."
+scope_limitations = "Other tableau keywords, key words and route shapes; Scoring that lets the known words sit anywhere in the output"
+title = "K1/K2 cipher type with five other tableau keywords (450 settings left untested by an earlier run)"
+verdict = "NOISE"
+
+# packE[79]
+[elimination."F-RAGGED-TURN-V1-T1"]
+category = "multi-layer"
+configs_tested = 30264
+plain_summary = "K3 was enciphered by writing the text in a grid and turning it. Here K4 was written into every grid width from 1 to 97, turned clockwise or anticlockwise, combined with a repeating key of length 1 to 26 in both layer orders and three variants: 30,264 settings. No setting fits at the key lengths 7 to 11 chosen in advance; the 196 fits are all at key lengths 24 to 26, in line with the roughly 211 expected by chance."
+title = "Ragged grid with one quarter turn, then a repeating key"
+
+# packE[80]
+[elimination."F-RAGGED-TURN-V1-T2"]
+category = "multi-layer"
+configs_tested = 5871216
+plain_summary = "K3 was enciphered by writing the text in a grid and turning it. Here K4 was written into every pair of grid widths from 1 to 97, each turned clockwise or anticlockwise, combined with a repeating key of length 1 to 26 in both layer orders and three variants: 5,871,216 settings. No setting fits at the key lengths 7 to 11 chosen in advance; the 15,998 fits are all at key lengths 22 to 26, in line overall with the roughly 16,242 expected by chance (at length 22 there were 47 against about 17 expected)."
+title = "Ragged grid with two quarter turns, then a repeating key"
+
+# packE[81]
+[elimination."F-RAGGED-TURN-VOCAB-S1"]
+category = "multi-layer"
+configs_tested = 242112
+plain_summary = "A wider version of the grid-turn test: 4 ways of filling a grid and 4 ways of reading it, applied in one step, then a repeating key of length 1 to 26: 242,112 settings. No setting fits at key lengths up to 20; the 465 fits are all at lengths 24 to 26, fewer than the roughly 655 expected by chance."
+title = "Grid fill-and-read orders from K3 (one step), then a repeating key"
+
+# packE[82]
+[elimination."F-RAGGED-TURN-VOCAB-S2"]
+category = "multi-layer"
+configs_tested = 23484864
+plain_summary = "A wider version of the grid-turn test: 4 ways of filling a grid and 4 ways of reading it, applied in two steps with the same fill and read order both times, then a repeating key of length 1 to 26: 23,484,864 settings. No setting fits at key lengths up to 20; the 24,254 fits are all at lengths 21 to 26, fewer than the roughly 38,480 expected by chance."
+title = "Grid fill-and-read orders from K3 (two steps), then a repeating key"
+
+# packC[16]
+[elimination."F-ROUTE-QIII-POSTTRANS-01"]
+description = "52 route transpositions (serpentine, spiral, diagonal, back-and-forth) as the outer layer, with the keyed-alphabet cipher used for K1 and K2 as the inner layer, scored after undoing the route."
+plain_summary = "Tried 25,272 settings fixed in advance. Best match: 6/24 known letters, no better than the 6.46 average of a matched chance baseline."
+title = "Route transposition combined with the K1/K2 type of keyed cipher (52 routes)"
+
+# packD[14]
+[elimination."F-RUNNING-KEY-73CHAR-OVERNIGHT"]
+best_score = 8
+plain_summary = "Tried 14 texts (K1-K3 plaintext, Howard Carter's account of the tomb, a second book about the discovery by G. Elliot Smith, and other documents and speeches) as running keys on a 73-letter version of K4 made by removing 24 letters as filler, with and without a width-7 column step. Best 8 of 24 known letters, which is chance level. Two cautions: the filler list rests on a 17-position list withdrawn in April 2026, and the script's copy of K2 leaves out the sentence THIS WAS HIS LAST MESSAGE and ends with the corrected reading X LAYER TWO, so K2 and the joined texts that include it were not tested as carved."
+scope_limitations = ["The full 97 carved letters", "K2 as carved: the copy used omits 21 letters (THISWASHISLASTMESSAGE) and ends XLAYERTWO where the carving ends IDBYROWS", "Other ways of choosing filler letters"]
+title = "Running keys on a 73-letter text with 24 letters removed as filler"
+
+# packD[32]: text-check notice
+[elimination."F-SCULPTURE-PATH-SEARCH-V1"]
+correction_note = "The script behind this record used its own copy of the K1, K2 or K3 text, and that copy does not match the real text. Any part of the result that used that copy is withdrawn (text check closed 2026-11-30)."
+
+# packC[17]
+[elimination."F-SOLVER-CLUE-BOUNDED-DIRECT-01"]
+description = "An automated solver wrote 484 bounded tests of two- and three-layer cipher combinations, scored with the known letters at their carved positions."
+plain_summary = "All 250,348 settings of the 484 machine-written tests were run. Best match: 7/24 known letters, which the record describes as the chance ceiling."
+title = "Automated solver, first run: 484 machine-written two- and three-layer tests"
+
+# packC[18]
+[elimination."F-SOLVER-FREE-ALIGN-01"]
+description = "The 484 machine-written tests of two- and three-layer cipher combinations, scored again with the known plaintext words allowed to land anywhere in the output."
+plain_summary = "All 250,348 settings were scored again with the known words allowed anywhere in the output. No setting reached the score of 11 fixed before the run as the threshold."
+title = "Automated solver: the same 484 tests rescored with the known words allowed anywhere"
+
+# packE[36]
+[elimination."F-TABP-EXTENDED-PERIOD-V3"]
+category = "multi-layer"
+configs_tested = 6165
+plain_summary = "For 6,165 transpositions followed by a repeating key of length 27 to 50, only the letters whose key slot is fixed by the known plaintext were decrypted and scored. None of the 242 candidates that passed the first screen reads as English. At these key lengths the known letters fix only part of the key, so this run cannot rule the lengths out."
+title = "Transposition then a repeating key of length 27 to 50, with partial decryptions scored"
+
+# packE[83]
+[elimination."F-TABP-TRANSPOSITION-OUTER-V1"]
+category = "multi-layer"
+configs_tested = 6165
+plain_summary = "The plaintext is assumed to be rearranged first and then enciphered with a repeating key of length 1 to 26 (standard alphabet, three variants). Tested on 6,165 transpositions (columnar widths 5 and 7 in full, keyword columnar widths 10 to 13, Myszkowski, rail fence and grid routes). The run reports no fit at key lengths 1 to 25. At length 26, where some fits are expected by construction, none of the 900 candidates kept comes close to English-like text. Settings that left more than three key letters undetermined were skipped."
+title = "Transposition first, then a repeating key (standard alphabet)"
+
+# packE[84]
+[elimination."F-TABP-TRANSPOSITION-OUTER-V2-KA"]
+category = "multi-layer"
+configs_tested = 6165
+plain_summary = "The plaintext is assumed to be rearranged first and then enciphered with a repeating key of length 1 to 26 (KRYPTOS alphabet, three variants). Tested on the same 6,165 transpositions as the standard-alphabet run. Keys that fit the 24 known letters were scored for English on the other 73 letters: none of the 300 candidates kept comes close to English-like text, and the best 25 are at key length 26, where a fit by chance is expected. Settings that left more than three key letters undetermined were skipped."
+title = "Transposition first, then a repeating key (KRYPTOS alphabet)"
+
+# packE[85]
+[elimination."F-TABP-TRANSPOSITION-OUTER-V2B-MULTILAYER"]
+category = "multi-layer"
+configs_tested = 252840
+plain_summary = "The plaintext is assumed to be rearranged twice and then enciphered with a repeating key of length 1 to 26 (standard alphabet, three variants). Tested on 252,840 pairs of transpositions (a rail fence or grid route combined with a columnar of width 5 or 7). Keys that fit the 24 known letters were scored for English on the other 73 letters: none of the 575 candidates kept comes close to English-like text, and the best 25 are at key length 26, where a fit by chance is expected. Settings that left more than three key letters undetermined were skipped."
+title = "Two transpositions first, then a repeating key (standard alphabet)"
+
+# packE[86]
+[elimination."F-TABP-TRANSPOSITION-OUTER-V2C-MULTILAYER-KA"]
+category = "multi-layer"
+configs_tested = 252840
+plain_summary = "The plaintext is assumed to be rearranged twice and then enciphered with a repeating key of length 1 to 26 (KRYPTOS alphabet, three variants). Tested on the same 252,840 pairs of transpositions as the standard-alphabet run. Keys that fit the 24 known letters were scored for English on the other 73 letters: none of the 776 candidates kept comes close to English-like text, and the best 25 are at key lengths 24 and 26, where a fit by chance is expected. Settings that left more than three key letters undetermined were skipped."
+title = "Two transpositions first, then a repeating key (KRYPTOS alphabet)"
+
+# packC[13]
+[elimination."F-W-DELIMITER-NULL-V1"]
+plain_summary = "Tested the idea that the five W's in K4 are separators, by scoring candidate plaintext for the short gaps next to the known words against random, dictionary and grammatical fill-ins (453,177 candidates). 633 candidates stood out on several measures at once, but none passed the stricter bar that allows for how many were tried. The idea is not ruled out."
+title = "W as a separator: chance baseline for the gaps next to the known words"
+
+# packC[42]
+[elimination."F-WIDTH10-17-DEEP-INVESTIGATION"]
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+title = "Repeated letter pairs at grid widths 10 and 17 in 73 letters left after removing 24 assumed filler letters"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packC[43]
+[elimination."F-WIDTH21-BIGRAM-73CHAR"]
+correction_note = "Part of this test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so that part says nothing about K4 without that assumption."
+scope_limitations = "The 73-letter half of this test: it removes the 17-position filler mask (withdrawn in April 2026 as a selection artifact) plus 7 more letters"
+
+# packA[46]
+[elimination."FRESH-MCMC-ATTACK"]
+plain_summary = "An annealing search for a readable decryption that started from 17 proposed filler positions in K4. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packE[23]
+[elimination."Filter 396 masks: secondary analysis of DEFECTOR:AZ_beau+col7"]
+category = "multi-layer"
+plain_summary = "A follow-up on a result already classed as a false signal. 396 different ways of deleting 24 letters each let one keyword setting match 15 of the 24 known letters; all 396 miss the same nine known letters and none reads as English. It shows how easily a free choice of deleted letters produces a partial match. Each mask removes 24 letters, 17 of them at filler positions that the project has since withdrawn, so the result says nothing about K4 without that assumption."
+title = "Follow-up on a false signal, 396 letter-deletion masks that each reach 15 of 24"
+
+# packA[45]
+[elimination."GAP-FILLING-FOUR-TASKS-20260316"]
+plain_summary = "Four follow-up checks from early 2026. Three were built on a proposed set of filler positions in K4 that was withdrawn in April 2026 as a selection artifact, so they support no conclusion about K4. The fourth, a running-key scan with Polish, Hungarian and German texts, matched at most 7 of 24 known letters."
+
+# packD[7]
+# packD[32]: text-check notice
+[elimination."GKO-RUNNING-KEY-SEARCH"]
+correction_note = "The script behind this record used its own copy of the K1, K2 or K3 text, and that copy does not match the real text. Any part of the result that used that copy is withdrawn (text check closed 2026-11-30)."
+plain_summary = "An analysis, not a key search. Under the Beaufort form, 12 of the 24 key letters implied by the known plaintext are G, K or O, and this script looked for running-key text that could explain that. It ran no new decryption test (it cites E-K123-RUNNING-KEY for that). Its counts for K2 and K3 used copies of those texts that depart from the real ones, so that part is withdrawn."
+scope_limitations = ["Anything that depends on the real K2 or K3 text. This script used its own copies, which depart from the real texts (its K2 copy is right for 327 of 369 letters), and results from them are withdrawn (text check closed 2026-11-30)"]
+title = "Why G, K and O are common among the key letters under the known plaintext (analysis, partly withdrawn)"
+
+# packE[87]
+[elimination."HYP-219A3117FC06"]
+category = "multi-layer"
+configs_tested = 1352
+plain_summary = "A 4-letter key whose letters go up in equal steps was combined with a columnar transposition 21 wide. 1,352 candidates were tested; the best matched 2 of 24 known letters and none read as English."
+title = "Key letters in steady steps (4-letter cycle) with a width-21 columnar transposition"
+
+# packA[55]
+[elimination."INTERRUPTED-KEY-VIG-20260324"]
+plain_summary = "Tried repeating-key ciphers whose key skips, stalls or reverses depending on the cipher letter (8 rules, 3 cipher types), with 8 keywords, every key of 1 to 4 letters and some longer families. Of 14.7 million settings, none matched 10 or more of the 24 known letters. Lower scores were not recorded."
+title = "Repeating key that skips, stalls or reverses (interrupted key)"
+
+# packE[24]
+[elimination."K0-FM-PHASE-01"]
+category = "bespoke"
+plain_summary = "This test concerns the Morse code panels beside the sculpture, not K4. It asked whether the Morse marks, read in groups of three, fall out of step at DIGETAL and back into step after INTERPRETATIU. Under the tests fixed in advance the idea was not supported: random arrangements of the same material did as well or better in 39% of trials on one measure and 93% on the other."
+title = "Morse panels, not K4, testing whether two misspellings shift the code by one group of three"
+
+# packA[64]
+[elimination."K3-NDYAHR-FOLLOWUP"]
+plain_summary = "Checked whether removing the letters N, D, Y, A, H and R from the K3 cipher text leaves a second message in the remaining 218 letters. The checks run (column rearrangements up to 8 columns wide, a substitution reading, position patterns) recorded no readable text. Because K3 is a rearrangement of its plaintext, the remainder is simply the K3 plaintext letters without those six, in a different order."
+
+# packA[21]
+[elimination."LETTER-SHAPE-NULL-CORRELATION"]
+plain_summary = "Asked whether the shapes of letters predict which of K4's positions belong to a proposed set of 17 filler positions. That filler proposal was withdrawn in April 2026 as a selection artifact, so the correlations found here carry no weight and the record is kept for history only."
+title = "Letter shapes compared with proposed filler positions (withdrawn premise)"
+verdict = "NOISE"
+
+# packE[88]
+[elimination."MASKED-NONPERIODIC-TAPE-BROADEN-20260525-150435"]
+category = "multi-layer"
+configs_tested = 45615960
+plain_summary = "285 ways of deleting a block of letters (one block of 4 to 12, or a few from each end) were combined with keys generated by a cubic formula or a Fibonacci-style rule, two alphabets and three variants: 45.6 million settings. The best matched 9 of 24 known letters. Twenty shuffled control texts reached 7 to 9, two of them also reaching 9, so this is chance."
+title = "Deleting a block of letters, then a formula-generated key (wider run)"
+
+# packE[89]
+[elimination."MASKED-QUADRATIC-TAPE-PROBE-20260525-144800"]
+category = "multi-layer"
+configs_tested = 3849144
+plain_summary = "73 ways of deleting regularly spaced letters (every 3rd to every 12th, leaving the known letters in place) were combined with every key generated by a quadratic formula (17,576 keys) under three cipher variants in the standard alphabet: 3,849,144 settings. The best matched 7 of 24 known letters; twenty shuffled control texts reached 6 to 8, so this is chance."
+title = "Deleting every Nth letter, then a quadratic-formula key"
+
+# packB[50]
+[elimination."MASKED-QUAGMIRE-III-PROBE-2026-05-25"]
+best_score = 7
+configs_tested = 2964600
+plain_summary = "Dropped letters from K4 by 915 simple position rules, then deciphered what was left with the K1/K2 cipher type using 3,240 keys: 2,964,600 trials. The best matched 7 of 24 known letters. Twenty shuffled copies of K4 run the same way averaged a best of 6.65, so the result is at chance level. Given their keywords, the same code turns K1 and K2 back into their known solutions."
+title = "K1/K2 cipher type after dropping letters by simple position rules (May 2026)"
+
+# packA[17]
+[elimination."MEMORY-AUDIT-20260325"]
+hidden = true
+
+# packC[61]
+[elimination."MITM-MONO-TRANSPOSITION"]
+plain_summary = "Checked about 4.2 million structured letter rearrangements (every column order at widths 2 to 10, keyword columnar, rail fence, routes, fixed-step readings and others) for whether a single fixed substitution alphabet could then produce the 24 known letters. None could: in every case one cipher letter would have to stand for two plaintext letters, or two for one."
+title = "One fixed substitution alphabet after structured letter rearrangements (consistency filter)"
+
+# packC[62]
+[elimination."MITM-PERIODIC-TRANSPOSITION"]
+plain_summary = "Checked about 4.2 million structured letter rearrangements (every column order at widths 2 to 10, keyword columnar, rail fence, routes, fixed-step readings and others) for whether a repeating key of length 2 to 20 could then produce the 24 known letters, in Vigenère, Beaufort and Variant Beaufort form. No setting was consistent."
+title = "Repeating key after structured letter rearrangements (consistency filter)"
+
+# packA[58]
+[elimination."MOD35-POSITIONAL-KEYING"]
+plain_summary = "Tested whether the key at each position could come from a lookup table indexed by the position's remainders on division by 7 and by 5, an idea taken from the filler-position work withdrawn in April 2026. Under the one key rule tested (Beaufort), the known letters contradict that table, both on K4 as carved and on a 73-letter text with the proposed filler letters removed."
+
+# packA[44]
+[elimination."MOD35-TABLE-DERIVATION"]
+plain_summary = "Part of the early-2026 analysis of a proposed set of 17 filler positions in K4 and the 7 letters found at them. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packE[22]
+[elimination."MODEL-INVARIANCE-SWEEP-01"]
+category = "bespoke"
+plain_summary = "A diagnostic on the search that produced the filler-letter mask, not a decryption attempt. It asked whether that search finds a mask that works under three cipher variants at once. The recorded answer was mixed ('partially model-dependent'). The mask itself has since been withdrawn by the project."
+title = "Diagnostic on a withdrawn result, checking whether the filler-letter mask depends on the cipher"
+
+# packE[90]
+[elimination."NON-DIRECT-ALIGNMENT-CRIBFORCE-2026-05-28"]
+category = "multi-layer"
+plain_summary = "K4 was reordered in 52 ways (reversed, or read along grid routes at ten widths), and for key lengths 8, 13, 16, 19 and 26 the key was set to whatever makes the known words appear. Fifteen combinations allow that (those stored are all at length 26), but none of the resulting texts reads as English, and random reorderings did as well. Other key lengths were not run."
+title = "52 grid reading orders, then a repeating key forced to fit the known words"
+
+# packE[91]
+[elimination."NON-DIRECT-ALIGNMENT-PROBE-2026-05-25"]
+category = "multi-layer"
+configs_tested = 7488
+plain_summary = "K4 was reordered in 52 ways (reversed, or read along grid routes) and each result was deciphered with 144 keyword settings: 7,488 combinations. The best matched 6 of 24 known letters, the same as the best of 30 random reorderings."
+title = "52 grid reading orders, then a keyword cipher"
+
+# packE[92]
+[elimination."NON-DIRECT-ALIGNMENT-TAPE-INNER-2026-05-29"]
+category = "multi-layer"
+plain_summary = "K4 was reordered in 52 ways and each result was deciphered with 16 public texts as a non-repeating key (the K1 to K3 plaintexts and ciphertexts and the tableau, in two alphabets) under three variants: 2,496 settings. The best matched 6 of 24 known letters, and reorderings at grid widths held back as controls scored the same on average."
+title = "52 grid reading orders, then a public text as a non-repeating key"
+
+# packE[25]
+[elimination."NULL-BASELINES-PHASE5-STUB"]
+hidden = true
+
+# packA[23]
+[elimination."NULL-INSERTION-STRUCTURE"]
+plain_summary = "Part of the early-2026 analysis of a proposed set of 17 filler positions in K4 and the 7 letters found at them. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packB[37]
+[elimination."NULL-MASK-BEAUFORT-DEEP-20260404-115918"]
+no_score = true
+plain_summary = "Dropped letters assumed to be filler, then deciphered the rest with a Beaufort cipher on keyword-mixed alphabets, looking for the known words anywhere in the output. Six search phases (theme keywords, every key of 1 to 4 letters, varied filler masks, working back from the known words, near-standard alphabets, and alphabets from a word list) recorded no result at or above the reporting level of 11 of 24. The search is built on a 17-position filler mask that was withdrawn in April 2026."
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+title = "Beaufort with keyword-mixed alphabets after dropping assumed filler letters"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This test assumed a set of 17 filler positions that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packC[46]
+[elimination."NULL-MASK-PROVENANCE-01"]
+repro_note = "This command fails in the current repository. The script imports the withdrawn filler-mask constants from kryptos.kernel.constants, and they were moved to kryptos.kernel.retired on 2026-04-20."
+scope_limitations = "Any claim about filler letters in K4: this is a statistical study of the 17-position filler mask and 7-letter palette, both withdrawn in April 2026 as selection artifacts"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packC[47]
+[elimination."PALETTE-CONTROLS-01"]
+repro_note = "This command fails in the current repository. The script imports the withdrawn filler-mask constants from kryptos.kernel.constants, and they were moved to kryptos.kernel.retired on 2026-04-20."
+scope_limitations = "Any claim about filler letters in K4: this is a statistical study of the 17-position filler mask and 7-letter palette, both withdrawn in April 2026 as selection artifacts"
+withdrawn_note = "This test assumed a set of seven filler letters (B, G, I, K, O, W, Z) that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packA[25]
+[elimination."PALETTE-DEEP-FOLLOWUP"]
+plain_summary = "Part of the early-2026 analysis of a proposed set of 17 filler positions in K4 and the 7 letters found at them. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packA[26]
+[elimination."PALETTE-DEEP-INVESTIGATION"]
+plain_summary = "Part of the early-2026 analysis of a proposed set of 17 filler positions in K4 and the 7 letters found at them. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packC[48]
+[elimination."PALETTE-EXHAUSTIVE-NULL-MASK"]
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+title = "All 3,432 ways to complete the retired 17-position filler mask from 14 palette positions"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packA[27]
+[elimination."PALETTE-KA-ROW-EXTREMENESS"]
+plain_summary = "Part of the early-2026 analysis of a proposed set of 17 filler positions in K4 and the 7 letters found at them. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packA[28]
+[elimination."PALETTE-MOD35-TIEBREAKER"]
+plain_summary = "Part of the early-2026 analysis of a proposed set of 17 filler positions in K4 and the 7 letters found at them. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packA[29]
+[elimination."PALETTE-NDYAHR-INVESTIGATION"]
+plain_summary = "Part of the early-2026 analysis of a proposed set of 17 filler positions in K4 and the 7 letters found at them. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packA[30]
+[elimination."PALETTE-NULL-SEPARATOR"]
+plain_summary = "Part of the early-2026 analysis of a proposed set of 17 filler positions in K4 and the 7 letters found at them. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packA[31]
+[elimination."PALETTE-NULL-SEPARATOR-V2"]
+plain_summary = "Part of the early-2026 analysis of a proposed set of 17 filler positions in K4 and the 7 letters found at them. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packA[32]
+[elimination."PALETTE-POSITION-RULE-HUNT"]
+plain_summary = "Part of the early-2026 analysis of a proposed set of 17 filler positions in K4 and the 7 letters found at them. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packA[33]
+[elimination."PALETTE-REVERSE-SPECIFICITY-01"]
+plain_summary = "Part of the early-2026 analysis of a proposed set of 17 filler positions in K4 and the 7 letters found at them. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packB[39]
+[elimination."POLYBIUS-ROW-SELECTION-MASK"]
+no_score = true
+plain_summary = "An analysis of where seven letters once proposed as filler (B, G, I, K, O, W, Z) sit when the KRYPTOS alphabet is written five letters to a row. It reported a pattern at about 1 in 1,700 by simulation. The pattern was looked for after the letter set had been chosen from the same data, and the whole filler-letter hypothesis, including this row pattern, was withdrawn in April 2026. This record is a pattern analysis, not a search for the plaintext."
+scope_limitations = "Any cipher method: this record describes a letter pattern that was later withdrawn and rules nothing out"
+title = "Row pattern of a withdrawn seven-letter filler set on a five-wide alphabet grid"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This analysis described a pattern in a seven-letter set of filler letters that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packE[26]
+[elimination."PROCEDURAL-SWEEP-20260426-152221"]
+hidden = true
+
+# packB[16]
+[elimination."QUAGMIRE3-EXACT-SWEEP"]
+no_score = true
+plain_summary = "Tests the cipher type used for K1 and K2 (one mixed alphabet plus a repeating key) applied directly to K4, for every possible mixed alphabet at once. With the 24 released known letters, no alphabet and key work at key lengths 1 to 22, 24 and 25. Key lengths 23 and 26 to 30 are not contradicted, which means not ruled out, not that a candidate was found. Run on K1 and K2 for key lengths 1 to 20, the same test accepts their true key lengths and multiples of them and rejects every other length."
+scope_limitations = "Key lengths 23 and 26 to 30, and anything above 30; Two different mixed alphabets; Any method that moves or removes letters"
+title = "K1/K2 cipher type (Quagmire III) with any mixed alphabet, key lengths 1 to 30, exact test"
+verdict = "INCONCLUSIVE"
+
+# packE[93]
+[elimination."ROUTE-GEOMETRIC-PERIODIC-CEILING"]
+category = "multi-layer"
+configs_tested = 47451600
+plain_summary = "A feasibility count over 65,905 route transpositions (rail fence, serpentine, spiral, diagonal, grid turns, with rotations and reflections), four alphabet pairings, three variants and both layer orders: 47.5 million settings. None can place all 24 known letters at key lengths 1 to 19. Fits begin at length 20 (1 setting) and become common from 26 up, where the known letters test little; the record has no comparison with random rearrangements."
+title = "Which key lengths can fit the known letters, for 65,905 grid routes with a repeating key?"
+
+# packD[27]
+[elimination."RUNNING-KEY-PALETTE-FILTER-01"]
+plain_summary = "Slid a window over 491 source texts (1.47 billion windows, 30 settings each) looking for a passage that matches the key letters implied by the known plaintext, on versions of K4 with filler letters removed. Best 9 of 24 positions. With about 44 billion tries a 9 is expected by chance many times over, so it means nothing. The filler choices came from a letter-palette idea withdrawn in April 2026."
+scope_limitations = ["The 97 carved letters as they stand: this record assumes filler letters chosen from a list the project withdrew in April 2026 as a selection artifact"]
+title = "Search of 491 texts for a running key, on filler-removed versions of K4"
+
+# packA[53]
+[elimination."SAWTOOTH-MASK-20260324"]
+plain_summary = "Tried removing a rising-and-falling (sawtooth) pattern of letter shifts, with heights 1 to 13, before a repeating-key cipher with key lengths 1 to 26. 28,392 settings were ranked by a statistical screen and the 339 that stood out were tested against the known letters under three cipher rules. For none of them was any repeating key consistent with all 24 known letters. The other settings were not tested against the known letters."
+title = "Sawtooth shift pattern under a repeating-key cipher"
+
+# packA[54]
+[elimination."SAWTOOTH-MASK-20260328"]
+plain_summary = "Tried removing a rising-and-falling (sawtooth) pattern of letter shifts, with heights 1 to 13, before a repeating-key cipher with key lengths 1 to 26. 28,392 settings were ranked by a statistical screen and the 339 that stood out were tested against the known letters under three cipher rules. For none of them was any repeating key consistent with all 24 known letters. The other settings were not tested against the known letters."
+title = "Sawtooth shift pattern under a repeating-key cipher"
+
+# packE[94]
+[elimination."SLIP-TOLERANT-1SLIP"]
+category = "substitution"
+plain_summary = "A repeating key of length 1 to 26 in which the encipherer slipped one step forward or back in the key once was checked in full at carved positions (standard alphabet): 5,018 cases. None fits at key lengths below 26. The 34 fits are all at length 26. At length 26 only one pair of known letters shares a key slot, so a single slip is enough to fit."
+title = "Repeating key where the encipherer lost their place once"
+
+# packE[95]
+[elimination."SLIP-TOLERANT-2SLIP"]
+category = "substitution"
+plain_summary = "A repeating key of length 1 to 26 in which the encipherer slipped one step forward or back in the key up to twice was checked in full at carved positions (standard alphabet): 479,258 cases. None fits at key lengths below 26. The 3,584 fits are all at length 26. At length 26 only one pair of known letters shares a key slot, so a single slip is enough to fit."
+title = "Repeating key where the encipherer lost their place up to twice"
+
+# packE[96]
+[elimination."SLIP-TOLERANT-3SLIP"]
+category = "substitution"
+plain_summary = "A repeating key of length 1 to 26 in which the encipherer slipped one step forward or back in the key up to three times was checked in full at carved positions (standard alphabet): 30,198,298 cases. None fits at key lengths below 25. The 221,060 fits are all at lengths 25 and 26. At those lengths few known letters share a key slot, so a few slips are enough to fit."
+title = "Repeating key where the encipherer lost their place up to three times"
+
+# packA[3]
+[elimination."STATISTICAL-APPENDIX-BEAN"]
+hidden = true
+
+# packA[24]
+[elimination."STATISTICAL-VALIDATION-V1"]
+plain_summary = "Part of the early-2026 analysis of a proposed set of 17 filler positions in K4 and the 7 letters found at them. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packA[56]
+[elimination."STEHLE-DELTA4-COMPREHENSIVE"]
+plain_summary = "Studied a pattern in K4's cipher text (five equal differences in a row between letters four apart, at letters 56 to 64) and tried 4-letter repeating keys suggested by it; the best matched 7 of 24 known letters. The odds stored in this record were later recomputed with the search for the pattern counted in: about 1 in 234 for a random text, taking spacings 1 to 24."
+title = "Five-in-a-row difference pattern at letters 56 to 64 (March 2026 study)"
+
+# packC[14]
+[elimination."TEST-6F4ADE3ECF9F-BOUSTROPHEDON"]
+plain_summary = "An automated run of 19,344 settings, labelled 'boustrophedon' (back-and-forth row reading). The record does not keep the settings themselves. Its best output has the 24 known letters in place, but its letter-pair score (-3.41) is below the run's own threshold (-2.8), so it is not a solution."
+title = "Automated run 6f4ade3ecf9f (labelled boustrophedon)"
+
+# packE[29]
+[elimination."TEST-FOLD-OVERLAY-W21"]
+category = "bespoke"
+plain_summary = "K4 was laid out 21 letters wide and folded onto itself in 112 ways. The stored record marks every setting as failing its first screen (best ratio 0.15 where a fit needs 1) and gives no more detail. No script is linked to this record."
+title = "Folding a 21-wide layout of K4 onto itself (112 settings)"
+
+# packD[29]
+[elimination."TKAS_running_key_v1"]
+plain_summary = "On a 73-letter version of K4 with 24 letters removed as filler, tried running keys behind letter rearrangements (mostly column orders, many of them sampled). The key texts were K1-K3 plaintext, the K4 letters themselves, Howard Carter's account of the tomb, a second book about the discovery by G. Elliot Smith, the project's other reference notes and nine repeated keywords. Best 11 of 24 known letters among more than 9 million settings that scored 6 or more, a level a search this wide can reach by chance. No chance comparison was run in this record. The filler list rests on a 17-position list withdrawn in April 2026."
+scope_limitations = ["The 97 carved letters as they stand", "Rearrangements and texts outside those tried"]
+title = "Running key behind a column rearrangement, on 73 letters left after removing filler"
+
+# packA[50]
+[elimination."TKAS_v1"]
+plain_summary = "Run on a 73-letter text made by removing proposed filler positions from K4, not on K4 as carved. Searched for a reordering of those letters that lines the key values up as a short repeating key. Best match 19 of 24 known letters, a level that searches this flexible can reach without the right key. The result depends entirely on that filler model, which has no independent support, so the record supports no conclusion about K4 as carved."
+
+# packA[0]
+# rv1[2]
+[elimination."WHEATSTONE-CLOCK-20260324"]
+confidence_tier = 4
+description = "Withdrawn. This search used a model of the Wheatstone cryptograph with a 27-place plaintext ring and a 26-place cipher ring that cannot be reversed: two plaintext places can give the same cipher letter. It does not count as a test of the device."
+no_score = true
+plain_summary = "This record is withdrawn. The program's model of the Wheatstone device could not be reversed, so the search does not count as a test of that cipher and rules nothing out."
+scope_limitations = "This run rules out no form of the Wheatstone cryptograph: its model of the device was not a working cipher."
+title = "Wheatstone clock (withdrawn)"
+verdict = "INCONCLUSIVE"
+
+# packA[1]
+# rv1[3]
+[elimination."WHEATSTONE-CLOCK-20260328"]
+confidence_tier = 4
+description = "Withdrawn. This search used a model of the Wheatstone cryptograph with a 27-place plaintext ring and a 26-place cipher ring that cannot be reversed: two plaintext places can give the same cipher letter. It does not count as a test of the device."
+no_score = true
+plain_summary = "This record is withdrawn. The program's model of the Wheatstone device could not be reversed, so the search does not count as a test of that cipher and rules nothing out."
+scope_limitations = "This run rules out no form of the Wheatstone cryptograph: its model of the device was not a working cipher."
+title = "Wheatstone clock (withdrawn)"
+verdict = "INCONCLUSIVE"
+
+# packA[2]
+# rv1[4]
+[elimination."WHEATSTONE-CLOCK-20260403"]
+confidence_tier = 4
+description = "Withdrawn. This search used a model of the Wheatstone cryptograph with a 27-place plaintext ring and a 26-place cipher ring that cannot be reversed: two plaintext places can give the same cipher letter. It does not count as a test of the device."
+no_score = true
+plain_summary = "This record is withdrawn. The program's model of the Wheatstone device could not be reversed, so the search does not count as a test of that cipher and rules nothing out."
+scope_limitations = "This run rules out no form of the Wheatstone cryptograph: its model of the device was not a working cipher."
+title = "Wheatstone clock (withdrawn)"
+verdict = "INCONCLUSIVE"
+
+# packA[51]
+[elimination."WILSON-PRIME-MASK-20260324-163542"]
+no_score = true
+plain_summary = "Tried key streams made from the decimal and binary digits of 1/5, 1/13 and 1/563 (5, 13 and 563 are the three known Wilson primes): single digits, digit pairs, 5-bit binary groups and two ways of combining the three streams, each under three cipher rules. Of 5,148 settings, none matched 10 or more of the 24 known letters. Lower scores were not recorded."
+title = "Key streams from the digits of 1/5, 1/13 and 1/563 (Wilson primes)"
+
+# packA[52]
+[elimination."WILSON-PRIME-MASK-20260328-142008"]
+no_score = true
+plain_summary = "Tried key streams made from the decimal and binary digits of 1/5, 1/13 and 1/563 (5, 13 and 563 are the three known Wilson primes): single digits, digit pairs, 5-bit binary groups and two ways of combining the three streams, each under three cipher rules. Of 5,148 settings, none matched 10 or more of the 24 known letters. Lower scores were not recorded."
+title = "Key streams from the digits of 1/5, 1/13 and 1/563 (Wilson primes)"
+
+# packE[18]
+[elimination."YAR-OUTPUT-VERIFICATION"]
+category = "bespoke"
+plain_summary = "The positions of Y, A and R in the K4 ciphertext were compared with the known-letter positions and with the key letters implied there. 3 of the 9 positions fall inside the known words, against about 2.2 expected by chance. Two further comparisons used a filler-letter mask and palette that the project has since withdrawn and are not counted."
+title = "Do the positions of the letters Y, A and R in K4 line up with anything?"
+
+# packA[65]
+[elimination."YAR_ANOMALY_AUDIT"]
+plain_summary = "Review of the letters Y, A and R at the start of the K3 cipher text, reported as raised above their row, and of earlier attempts to use them as key material. Only Y, A and R rest on a first-hand record (rubbings taken at the sculpture in 2002); longer readings such as DYAHR or NDYAHR have no such record. The direct uses tested matched at most 6 of 24 known letters, and whether the raised letters carry cipher information is undetermined."
+title = "Review of the raised letters YAR"
+
+# packE[40]
+[elimination."accel_mono_trans_sweep"]
+category = "multi-layer"
+configs_tested = 2400
+plain_summary = "A sampled search, not an exhaustive one: 200 column orders at each of six widths (7, 8, 10, 11, 13, 14), each with a hill-climbed substitution alphabet. The best result matched 10 of 24 known letters, which a search with this much freedom reaches without the right key."
+title = "Simple substitution plus columnar transposition, sampled search (widths 7 to 14)"
+
+# packD[0]
+[elimination."b7fe304c6b01"]
+plain_summary = "Tried 200 of the 117,413 possible start points in a Project Gutenberg text (eBook 59783, Tutankhamen and the Discovery of His Tomb, by G. Elliot Smith) as a running key in Vigenere form, applied directly to the carved text. The count is of the file as downloaded, so it includes Project Gutenberg's own header and licence text. Best 4 of 24 known letters, which is chance level. This text was earlier labelled a Carter edition. It is a different book and does not contain the passage that K3 paraphrases."
+scope_limitations = ["The other 117,213 start points in this text, which this record did not try", "Other texts, other cipher forms, and any letter rearrangement"]
+title = "Running key from a Project Gutenberg book on the Tutankhamun discovery, Vigenere form (200 sampled start points)"
+
+# packD[11]
+[elimination."d75ae4130c37"]
+plain_summary = "Tried 200 of the 287,417 possible start points in an OCR copy of Howard Carter's The Tomb of Tut-ankh-Amen, vol. 1, as a running key in Beaufort form, applied directly to the carved text. Best 3 of 24 known letters, which is chance level. Every start point of this text is covered by a later record (E-CARTER-TOMB-DEEP-01), in which no start point reached 8 of 24."
+scope_limitations = ["The other 287,217 start points, which this record did not try", "Any letter rearrangement before or after the key step"]
+title = "Running key from Carter's The Tomb of Tut-ankh-Amen, vol. 1 (OCR text), Beaufort form (200 sampled start points)"
+
+# packB[45]
+[elimination."digraph_anchored_search"]
+scope_limitations = "Any arrangement of filler letters other than the masks built here from the proposed 17-position mask and seven-letter set, both withdrawn in April 2026 as selection artifacts"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This test assumed sets of 24 filler positions built from 17 positions and a seven-letter set that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packB[46]
+[elimination."digraph_constrained_sa"]
+scope_limitations = "Any arrangement of filler letters other than the masks built here from the proposed 17-position mask and seven-letter set, both withdrawn in April 2026 as selection artifacts"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This test assumed sets of 24 filler positions built from 17 positions and a seven-letter set that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packD[47]
+[elimination."e_aaa_runkey_bijection_08c"]
+plain_summary = "Tested a three-part model on 73-letter versions of K4 (24 letters removed as filler): a running key from one of 11 texts read on ten chart forms, then a column rearrangement, then a letter-for-letter substitution. The texts were Howard Carter's account of the tomb (loaded twice), a second book about the discovery by G. Elliot Smith, five public documents and speeches, K2 and K3 plaintext, and a file of the project's own notes. For each of 1,385 combinations of filler split and column setting and every start point, it checked whether any consistent substitution exists. None survived. The filler model rests on a 17-position list and a letter palette withdrawn in April 2026."
+scope_limitations = ["The 97 carved letters as they stand", "Texts and column settings outside those tried"]
+title = "Running key on keyword-mixed charts, with a column step and a letter substitution on top (11 texts)"
+
+# packE[17]
+[elimination."e_alexandria_street_key_01"]
+category = "key-models"
+no_score = true
+plain_summary = "Street names from Old Town Alexandria (initials and full names, in several orders) were tried as repeating and running keys, 230 settings in all. Neither known word appeared anywhere in any output. Some settings first deleted 24 letters using a filler-letter mask the project has since retired; those settings say nothing about K4."
+title = "Old Town Alexandria street names as key material"
+
+# packD[22]
+[elimination."e_autokey_k4"]
+plain_summary = "Tried autokey ciphers on the carved text with every starting key of 1 to 3 letters and a list of theme keywords, in plaintext-keyed, ciphertext-keyed and mixed forms on two alphabets: 293,168 settings, none above the script's chance threshold. An earlier version of this record was labelled a full match. That came from a step that builds the starting key out of the known letters themselves, so the 24 of 24 was guaranteed and decrypted nothing, and the label was withdrawn on 2026-05-15. This record does not rule out autokey in general."
+title = "Autokey applied directly to K4 with short and keyword starting keys (earlier 24-of-24 label withdrawn)"
+
+# packE[48]
+[elimination."e_bc_gap_analysis"]
+category = "substitution"
+plain_summary = "A set of checks on the key letters implied by the known words, at carved positions in the standard alphabet. A Porta cipher is contradicted (16 of the 24 known letter pairs break its rule), and a 26-letter Vigenère key is contradicted by one pair of letters (letters 22 and 74 would need the same key letter and do not have it)."
+title = "Key letters at BERLINCLOCK, with Porta and a 26-letter repeating key checked"
+
+# packE[7]
+[elimination."e_beam_search_pt_extension"]
+category = "bespoke"
+description = ""
+plain_summary = "A step-by-step search that tried to extend the plaintext rightward from EASTNORTHEAST and leftward from BERLINCLOCK, skipping 17 positions it treated as filler. The stored record holds only the settings (500 candidates kept per step, 12 allowed key values) and no outcome."
+title = "Step-by-step plaintext extension from the known words, skipping withdrawn filler positions"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This test assumed a set of 17 filler positions that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packE[42]
+[elimination."e_bean_fragility_01"]
+category = "bespoke"
+description = ""
+plain_summary = "Each of the 97 ciphertext letters was changed to each of the 25 other letters (2,425 changes) and the Bean constraints were re-checked under Beaufort. No change satisfies them better than the carved text. Changes away from the 24 known positions cannot affect them, so the check could only expose a transcription error at those positions; it found none."
+title = "Bean constraints under single-letter changes to the ciphertext"
+
+# packB[0]
+[elimination."e_bifid_5x6_ka"]
+no_score = true
+plain_summary = "The test wrote the 26 letters into a grid of 6 rows and 5 columns, but Bifid mixes row and column numbers, and a row number of 5 has no matching column. The code wrapped or clipped such values, so different inputs could give the same output and the step could not be undone. The stored score of 7 of 24 therefore says nothing about K4. The idea also rested on filler-letter patterns that were withdrawn in April 2026."
+repro_command = ""
+scope_limitations = "Any Bifid variant on a 5x6 or 6x6 grid: this record tests none of them correctly; Anything that depends on the real K1-K3 texts: this script used its own copies, which depart from the real texts partway through (found 2026-09-29)"
+title = "Bifid on a 5x6 grid (withdrawn)"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "The test code for this cipher could turn different inputs into the same output, so its steps could not be undone and it did not test a real cipher. Found in an August 2026 audit; the result is withdrawn."
+
+# packB[40]
+[elimination."e_constrained_keystream_mcmc"]
+scope_limitations = "Any arrangement of filler letters other than the 24 positions assumed here (the proposed 17-position mask plus 7 more), a choice withdrawn in April 2026 as a selection artifact"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This test assumed a set of 24 filler positions, built on 17 positions that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packD[41]
+[elimination."e_crib_only_keyword_sweep"]
+plain_summary = "For 12 keywords, let a computer search freely rearrange the 97 letters to make the known words appear after decryption. It reached 24 of 24, which is expected: with the letter order free, almost any keyword can be made to fit the 24 known letters. The rest of each output is gibberish. This shows the scoring can be fooled, not that any keyword is right."
+title = "12 keywords with a free letter rearrangement tuned to the known letters"
+
+# packC[31]
+[elimination."e_csp_p23_w15_beau_01"]
+plain_summary = "On the 73 letters left after removing 24 assumed filler letters, tried 196,911 filler choices with a width-15 columnar transposition and a 23-letter Beaufort key. The best outputs match all 24 known letters, which is expected: a 23-letter key is checked against only 24 known letters and can fit almost any text. None of the outputs reads as English. The filler mask this builds on was withdrawn in April 2026."
+repro_note = "This command fails in the current repository. The script imports the withdrawn filler-mask constants from kryptos.kernel.constants, and they were moved to kryptos.kernel.retired on 2026-04-20."
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+title = "23-letter Beaufort key plus width-15 columnar on a 73-letter filler model"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packB[31]
+[elimination."e_ct_mutation_nullmask_beaufort"]
+configs_tested = 19400
+plain_summary = "Changed one carved letter at a time (2,425 single-letter changes) and re-ran eight decryption setups that drop 24 letters assumed to be filler: 19,400 decryptions. Scores ran from 13 to 16 of 24 against a starting score of 15. The filler positions were chosen using the same known letters that the score counts, so 16 of 24 is an uninformative near miss and not a sign of a carving error. The filler-letter hypothesis behind the masks was withdrawn in April 2026."
+scope_limitations = "Any arrangement of filler letters other than the two 24-position masks assumed here, which belong to a filler-letter hypothesis withdrawn in April 2026"
+title = "One-letter changes to the carved text, re-tested under two filler-letter masks"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This test assumed two sets of 24 filler positions that were chosen using the known letters themselves, one of them built on 17 positions that the project has since withdrawn. Its result says nothing about K4 without that assumption."
+
+# packE[56]
+[elimination."e_e0b_noncrib_filter"]
+category = "bespoke"
+plain_summary = "Bean (2021) reported that at the ten known positions whose plaintext letter is one of K, R, Y, P, T, O, S, the ciphertext letter lies unusually close to it in the alphabet (average distance 2.1). This run asked whether 1,102 candidate plaintexts stored by earlier searches show the same closeness outside the known positions. Among candidates that match all 24 known letters, the lowest average stored is 4.06. A few candidates that do not fit the known letters score 2.1 or lower; the lowest is the ciphertext itself, which scores 0 by construction."
+title = "A regularity in the known key letters, used as a filter on 1,102 earlier candidate plaintexts"
+
+# packD[49]
+[elimination."e_extend_xor_autokey_00"]
+plain_summary = "Worked out the 24 key letters implied by the known plaintext and checked two simple explanations, applied directly to the carved text on the standard alphabet. No repeating key of length 1 to 26 fits them, and no ciphertext-keyed autokey with lag 1 to 27 fits them."
+title = "Key letters under the known plaintext: repeating-key and ciphertext-autokey checks"
+
+# packC[34]
+[elimination."e_extended_bruteforce_34_41"]
+scope_limitations = "Any arrangement of filler letters other than the one assumed here: a filler at letter 37, taken from the 17-position mask withdrawn in April 2026 as a selection artifact, and up to two more among letters 39 to 42"
+
+# packC[63]
+[elimination."e_freq_homophonic_analysis"]
+plain_summary = "Among the 24 known letters there are 9 cases where one cipher letter would have to stand for two different plaintext letters (for example F for both E and O). So no cipher that swaps each letter one for one, or gives each plaintext letter several cipher letters, can produce the known words if it is applied directly to the carved text."
+
+# packA[43]
+[elimination."e_grid_key_generation"]
+plain_summary = "Tested whether the key values at the known letters could come from a 5-wide grid of the KRYPTOS alphabet: 13 ways of reading the grid as a key (338 settings, best 4 of 24) and 17,576 row-and-column formulas (best 6 of 24). No match. The idea was prompted by a 7-letter filler proposal that was withdrawn in April 2026 as a selection artifact."
+
+# packE[28]
+[elimination."e_isbn_hunt_01"]
+category = "bespoke"
+plain_summary = "Numbers connected with the sculpture were read as possible ISBN book numbers and looked up in an online catalogue. The stored record lists 624 candidate numbers and 66 books found. It records no test of any book against K4, so it says nothing about K4 either way."
+title = "Book search from sculpture-related numbers read as ISBNs (no K4 test recorded)"
+
+# packE[57]
+[elimination."e_k2_residuals_combined"]
+category = "key-models"
+description = ""
+plain_summary = "The numbers 44, 57 and 6.5 from the K2 coordinates were tried as cipher parameters. The stored conflict count for a 44-letter repeating key is not reliable (the script overwrote it before saving), so it is not quoted. At key length 57 no two known letters share a key slot, so that length cannot be tested this way. The record's 'key finding' is number play (57 minus 44 is 13) and is not evidence."
+title = "Numbers left over from the K2 coordinates (44, 57, 6.5) as key lengths"
+
+# packC[22]
+[elimination."e_k4_wheel_grid_24x4"]
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+title = "Hypothesis test: K4 in a 4-by-24 grid whose rows rotate to separate filler letters"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packD[42]
+[elimination."e_k_for_c_keywords"]
+plain_summary = "For 11 keywords spelled with K in place of C, let a computer search freely rearrange the letters to make the known words appear after decryption. It reached 24 of 24, which is expected with that much freedom. The rest of each output is gibberish. This is not evidence for any of the keywords."
+title = "11 keywords spelled with K for C (KOMPASS, KOLOPHON, KRYPTA and others) with a free letter search tuned to the known letters"
+
+# packD[32]: text-check notice
+[elimination."e_keystream_grid_coordinates"]
+correction_note = "The script behind this record used its own copy of the K1, K2 or K3 text, and that copy does not match the real text. Any part of the result that used that copy is withdrawn (text check closed 2026-11-30)."
+
+# packD[26]
+[elimination."e_mask_runkey_discriminator_01"]
+plain_summary = "For 3,432 ways of removing 24 letters as filler and about 5,900 column orders, looked at the key letters implied by the known plaintext and asked whether they form English-like fragments, as a running key from a book would. None of 61 million checks passed the preset English threshold. The filler choices were built around a 17-position list withdrawn in April 2026."
+scope_limitations = ["The 97 carved letters as they stand: this record assumes filler letters chosen from a list the project withdrew in April 2026 as a selection artifact"]
+title = "Do the key letters under the known plaintext read as English? 3,432 filler-letter choices with column rearrangements"
+
+# packE[30]
+[elimination."e_mixed_variant_bean"]
+category = "substitution"
+description = ""
+plain_summary = "A counting exercise. If each of the 24 known positions could use any of three variants (Vigenère, Beaufort, Variant Beaufort), 146,577,600 of the 282,429,536,481 possible variant choices satisfy the Bean constraints (about 1 in 1,927). The count neither supports nor rules out the idea."
+title = "Mixing three cipher variants position by position, counted against the Bean constraints"
+
+# packB[1]
+[elimination."e_modified_polybius_grids"]
+no_score = true
+plain_summary = "Every grid tried had 6 rows and 5 columns with only 26 of the 30 cells filled. The Bifid-style mixing step needs the same number of rows and columns; here the code wrapped around or landed on empty cells, so different inputs could give the same output. The stored result (8,374 settings, best 6 of 24) therefore says nothing about K4. The test also relied on a filler-letter set and key values that were withdrawn in April 2026."
+repro_command = ""
+scope_limitations = "Any modified-grid Bifid or Polybius method: this record tests none of them correctly"
+title = "Modified Polybius grids (withdrawn)"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "The grids in this test could not be decoded uniquely: different inputs could give the same output, so it did not test a real cipher. Found in an August 2026 audit; the result is withdrawn."
+
+# packE[8]
+[elimination."e_mono_sourcetext_bijection_01"]
+category = "multi-layer"
+plain_summary = "This run checked ten texts as running keys, combined with a transposition and a simple substitution, but only on 73-letter versions of K4 made by deleting letters according to a filler-letter mask and palette. It found no fit in 4.4 billion alignments."
+title = "Running key from ten texts, tested only on 73-letter texts built with a withdrawn mask"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This test assumed a set of 17 filler positions and a 7-letter filler palette that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packC[37]
+[elimination."e_morse_binary_null_mask_01"]
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packA[20]
+[elimination."e_morse_indexed_alphabet_01"]
+plain_summary = "Tried the alphabet in Morse-code tree order (ETIANMSURWDKGOHVFLPJBXCYZQ) as cipher material: to derive the key values at the known letters, as a 5-wide letter grid, to order the columns of a transposition (11 keywords), and as shift values (7 keywords). The best decryption matched 4 of 24 known letters. Other keywords and other uses of this ordering were not tested."
+title = "Alphabet in Morse-code order as cipher material"
+verdict = "NOISE"
+
+# packA[41]
+[elimination."e_null_char_assignment"]
+plain_summary = "Part of the early-2026 analysis of a proposed set of 17 filler positions in K4 and the 7 letters found at them. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packD[24]
+[elimination."e_null_extracted_keyword_sweep"]
+plain_summary = "Tried 972,205 words from a large word list as repeating keys (three cipher forms, two alphabets) on the 80 letters left after removing 17 carved letters as filler. Best 7 of 24 known letters, which is chance level. The 17 positions come from a filler-letter list withdrawn in April 2026, so this says nothing about the carved text itself."
+scope_limitations = ["The 97 carved letters as they stand: this record assumes filler letters chosen from a list the project withdrew in April 2026 as a selection artifact"]
+title = "Word-list keywords as repeating keys on 80 letters left after removing 17 letters as filler"
+
+# packC[44]
+[elimination."e_null_mask_csp_01"]
+repro_note = "This command fails in the current repository. The script imports the withdrawn filler-mask constants from kryptos.kernel.constants, and they were moved to kryptos.kernel.retired on 2026-04-20."
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packD[43]
+[elimination."e_opgold_berlin_tunnel_v2"]
+plain_summary = "Tried 37 keywords and 35 number keys tied to the Berlin Tunnel operation (Operation Gold) as keys for K4: on the carved text, on a 73-letter version with a fixed list of 24 letters removed as filler, and in a search that also chose which 24 letters to remove (1,356 settings recorded, with 250 search runs). The best score, 14 of 24 known letters, came from that last search, where the freedom to choose the filler letters lifts scores without the right key. No chance comparison was run for it, so the 14 is not evidence for any keyword. The fixed filler list was built on 17 positions withdrawn in April 2026."
+title = "Operation Gold / Berlin Tunnel keywords and number keys"
+
+# packC[24]
+[elimination."e_palette_transposition_key_01"]
+plain_summary = "Tried all 5,040 orders of the seven letters as a width-7 columnar key, alone and with a cipher step. Best match: 6/24 known letters, within chance. The letter set comes from a filler-letter idea that was withdrawn in April 2026."
+repro_note = "This command fails in the current repository. The script imports the withdrawn filler-mask constants from kryptos.kernel.constants, and they were moved to kryptos.kernel.retired on 2026-04-20."
+title = "The seven retired filler-palette letters (B, G, I, K, O, W, Z) as a width-7 columnar key"
+withdrawn_note = "This test assumed a set of seven filler letters (B, G, I, K, O, W, Z) that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packB[30]
+[elimination."e_polybius_split_coordinate"]
+plain_summary = "Tested the idea that K4 was keyed separately on the row and column numbers of a five-wide grid, with two columns of that grid marking filler letters. The best repeating row and column keys matched 7 of 24 known letters. The filler-letter premise was withdrawn in April 2026. The script imports values that have since been removed from the live code, so it no longer runs."
+repro_command = ""
+scope_limitations = "Any method that keys grid rows and columns separately: this record rests on a filler-letter premise withdrawn in April 2026 and rules nothing out"
+title = "Separate keys for grid rows and columns on a 5-wide KRYPTOS-alphabet grid (withdrawn premise)"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This test assumed a seven-letter set of filler letters that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packB[4]
+[elimination."e_pos34_35_bruteforce"]
+plain_summary = "Tried all 676 letter pairs for the two plaintext letters that follow EASTNORTHEAST (letters 35 and 36), assuming a Beaufort cipher, and ranked them by how well the two new key letters continued patterns then treated as real: clustering in the rows of a five-wide KRYPTOS-alphabet grid, a favoured set of key letters, a multiples-of-five pattern and repeated key letters, together with how English-like the pair was. Those patterns were found after the fact in the same 24 key letters. Most belong to the filler-letter hypothesis withdrawn in April 2026 and the row pattern was later rated weak, so the ranking is not evidence about K4. No decryption was produced."
+scope_limitations = "Any choice for these two letters: this record ranks guesses against withdrawn patterns and rules nothing out"
+title = "Guessing the two plaintext letters after EASTNORTHEAST by scoring key patterns later withdrawn"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This test ranked guesses by letter patterns from a filler-letter hypothesis that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packB[47]
+[elimination."e_row_gradient_analysis"]
+scope_limitations = "Any cipher method: this record is a pattern check on the 24 known key letters, partly tied to the seven-letter filler set withdrawn in April 2026, and rules nothing out"
+
+# packB[41]
+[elimination."e_row_markov_sa"]
+scope_limitations = "Any arrangement of filler letters other than the 24 positions assumed here (the proposed 17-position mask plus 7 more), a choice withdrawn in April 2026 as a selection artifact"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "This test assumed a set of 24 filler positions, built on 17 positions that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packE[9]
+[elimination."e_s_137"]
+category = "bespoke"
+description = ""
+plain_summary = "Each phrase was tried at every position that does not overlap the known letters, and the Bean check was applied to each placement. Every placement passed (61, 52 and 37 positions), because that check only involves the known-letter positions. The run neither supports nor rules out any placement."
+title = "Where could POINT, THE POINT or WHATS THE POINT sit in the plaintext? A placement check"
+verdict = "INCONCLUSIVE"
+
+# packD[46]
+[elimination."e_s_139"]
+plain_summary = "Placed eight guessed words at every free position in K4 and listed the key letters each placement would imply. This is an exploratory listing, not a decryption test; it stored no verdict and rules nothing in or out."
+title = "Guessed Berlin words (CHECKPOINT, BERLINWALL, THEWALL and others) placed at every position"
+
+# packE[32]
+[elimination."e_s_140"]
+category = "bespoke"
+description = ""
+plain_summary = "Six guessed words (SECRET, SECRETS, A SECRET, THE SECRET, REMINDER, A REMINDER) were tried at every position that does not overlap the known letters. No placement could be ruled out (49 to 58 positions each), so the run neither supports nor excludes any of them."
+title = "Where could SECRET or REMINDER sit in the plaintext? A placement check"
+verdict = "INCONCLUSIVE"
+
+# packC[38]
+[elimination."e_stego_cipher_brute"]
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packC[39]
+[elimination."e_stego_oracle_01"]
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packB[7]
+[elimination."e_straddling_checkerboard_k4"]
+best_score = 7
+
+# packA[42]
+[elimination."e_table_generation_deep"]
+plain_summary = "Part of the early-2026 analysis of a proposed set of 17 filler positions in K4 and the 7 letters found at them. That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packE[75]
+[elimination."e_team_artifact_cross"]
+category = "multi-layer"
+plain_summary = "60 keys derived from the sculpture and its surroundings were each combined with 112 grid-route transpositions under three cipher variants: 20,160 settings. The best matched 7 of 24 known letters, and none reached the level the run keeps for a second look (10)."
+title = "Sculpture-derived keys combined with grid-route transpositions"
+
+# packE[76]
+[elimination."e_team_artifact_keys"]
+category = "key-models"
+plain_summary = "Dates, coordinates, keywords and number sequences connected with the sculpture were tried as keys under three cipher variants, and the keywords also as columnar transposition keys: 7,767 settings. The best matched 5 of 24 known letters."
+title = "About 500 dates, coordinates and keywords from the sculpture as keys"
+
+# packE[20]
+[elimination."e_team_coding_chart"]
+category = "bespoke"
+plain_summary = "A desk analysis, with no key search, of five ways a lookup chart could work as the cipher. The analysis set two aside, judged two too open-ended to test, and treated one as equivalent to models already tested. It rules nothing out on its own."
+title = "Could a lookup chart be the cipher? Desk analysis of five models"
+verdict = "INCONCLUSIVE"
+
+# packC[53]
+[elimination."e_varying_null_resolution"]
+repro_note = "This command fails in the current repository. The script imports the withdrawn filler-mask constants from kryptos.kernel.constants, and they were moved to kryptos.kernel.retired on 2026-04-20."
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packB[42]
+[elimination."e_vic_beaufort_hybrid"]
+scope_limitations = "For the arms that drop filler letters: any arrangement other than the 24 positions assumed there (the proposed 17-position mask plus 7 more), a choice withdrawn in April 2026 as a selection artifact"
+
+# packE[78]
+[elimination."f_combined_defector_palimpsest_v1"]
+category = "multi-layer"
+plain_summary = "With a free choice of which 24 letters to delete from K4, the keywords DEFECTOR and PALIMPSEST had each reached about 15 of 24 known letters. This run combined them in several hundred ways to see whether the score would rise. It did not: the best stayed at 15 of 24, a level a free choice of deleted letters reaches without the right key."
+title = "Deleting 24 letters, then two keywords combined (DEFECTOR and PALIMPSEST)"
+
+# packC[9]
+[elimination."f_final_checklist_c1_c2"]
+plain_summary = "Meant to test two long texts (Howard Carter's tomb account, volume 1, and Kahn's The Codebreakers) as running keys combined with a columnar transposition at widths 6, 8 and 9. A Bean filter rejected all 403,920 column orders before any text position was tried. That filter was withdrawn on 2026-08-24 because it does not hold once letters are rearranged. No running-key position was ever tested, so this record rules nothing out."
+title = "Running keys from two books with a columnar transposition (nothing was tested)"
+
+# packC[59]
+[elimination."f_final_checklist_c6"]
+plain_summary = "Tried 838,350 three-layer combinations: a keyword step (Vigenère, Beaufort or plain keyword addition), then a Myszkowski, rail-fence, route or block transposition, then a second keyword step. Best match: 7/24 known letters, a chance-level score."
+title = "Three-layer combinations without a columnar step (checklist item C6)"
+
+# packD[44]
+[elimination."f_narrative_keyword_sweep_v1"]
+plain_summary = "Tried 99 spy, Cold War and Berlin keywords as keys for K4 (repeating and autokey forms on the carved text, keyword pairs and date keys), plus a search on a 73-letter version that also chose which 24 letters to remove as filler (2,740 settings recorded, with 320 search runs). The best score, 15 of 24 known letters, came from that search, where the freedom to choose the filler letters lifts scores without the right key. No chance comparison was run for it, so the 15 is not evidence for any keyword."
+title = "Spy, Cold War and Berlin keywords (99 words)"
+
+# packB[5]
+[elimination."f_null_beaufort_exhaustive_v1"]
+plain_summary = "A search from April 2026 for a Beaufort repeating key after removing letters assumed to be filler. It recorded no hits. Three of its four phases were anchored to a proposed 17-position filler mask that was withdrawn in April 2026. The other phase looked for both known words anywhere in the output of the full 97 letters; it was stopped at 45% (94.1 of 208.8 billion keys) when a separate exact check showed that none of the 44,400 combinations of known-word placement and key length 1 to 8 it was searching can be satisfied. The script imports values that have since been removed from the live code, so it no longer runs."
+repro_command = ""
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact; Key lengths above 8 in the stopped second phase"
+title = "Beaufort repeating key after dropping assumed filler letters (April 2026 run, withdrawn filler mask)"
+verdict = "INCONCLUSIVE"
+withdrawn_note = "Most of this search assumed a set of 17 filler positions that the project has since withdrawn, so its result says nothing about K4 without that assumption."
+
+# packC[23]
+[elimination."grid_shift_null_mask"]
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+title = "Four stacked 6-by-4 grids, each shifted independently, as a filler-letter rule (uses the retired filler palette)"
+withdrawn_note = "This test assumed a set of seven filler letters (B, G, I, K, O, W, Z) that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packC[2]
+[elimination."inclinare_stacked_null_mask"]
+plain_summary = "Tried 4,313 stacked-grid rules for marking filler letters in K4. The rules are built on the letters B, G, I, K, O, W and Z and were ranked by how well they agree with a 17-position filler mask. Both the letter set and the mask were withdrawn in April 2026 as selection artifacts, so agreement with them means nothing. The best decryption matched 6/24 known letters. This record neither supports nor rules out filler letters in K4."
+scope_limitations = "Any arrangement of filler letters other than the proposed 17-position mask assumed here, which was withdrawn in April 2026 as a selection artifact"
+title = "Stacked-grid filler-letter rules built on the retired filler palette"
+verdict = "NOISE"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packD[6]
+[elimination."k2_numberword_keywords"]
+plain_summary = "Tried 41 words (number and compass words from K2's plaintext, joined pairs of them, and six comparison keywords) and 8 number keys as repeating or self-keying (autokey) keys, alone or after a column rearrangement, on a 73-letter text made by dropping 24 carved letters as filler. In the 2,210 settings whose scores were kept, one scored 15 of 24 (the comparison keyword DEFECTOR, which is not a K2 word) and every other scored 5 or less. A further 3,900 settings repeated 13 keywords on six other filler choices and kept only the best score, also 15. The filler choices were built around a 17-position list that the project withdrew in April 2026 and were already known to give 15 with DEFECTOR, so the 15 is not evidence for or against these keywords."
+scope_limitations = ["The full 97 carved letters: this test ran on a 73-letter text built from a withdrawn filler-letter list", "Keywords and rearrangements other than those listed"]
+title = "Number words from K2 (THIRTY, EIGHT, SEVEN and others) as keywords"
+verdict = "NOISE"
+
+# packA[35]
+[elimination."leetspeak_palette_v1"]
+plain_summary = "Read the letters at 17 proposed filler positions as digits by visual resemblance and used them as key material (1,935 settings, best 5 of 24 known letters). That filler proposal was withdrawn in April 2026 as a selection artifact, so this record is kept for history and supports no conclusion about K4."
+
+# packB[21]
+[elimination."morse_misspelling_grid_key"]
+plain_summary = "Tried the wrong and corrected letters from the sculpture's known misspellings as key material for K4 in 535 settings. The best matched 5 of 24 known letters, which is chance level. The related idea that a digit-based checkerboard explains a change in length from 73 to 97 letters was not tested by a decryption. It assumes a 73-letter message, and the filler-letter claims offered in support of that were withdrawn in April 2026."
+title = "Do the misspelled letters in the Morse code and K1-K3 give key material for K4? (535 settings)"
+
+# packC[45]
+[elimination."null_mask_diversity_01"]
+repro_note = "This command fails in the current repository. The script imports the withdrawn filler-mask constants from kryptos.kernel.constants, and they were moved to kryptos.kernel.retired on 2026-04-20."
+scope_limitations = "Any claim about filler letters in K4: this is a statistical study of the 17-position filler mask and 7-letter palette, both withdrawn in April 2026 as selection artifacts"
+withdrawn_note = "This test assumed a set of 17 filler-letter positions that the project withdrew in April 2026, so its result says nothing about K4 without that assumption."
+
+# packB[3]
+[elimination."palette_gromark_primer"]
+best_score = 6
+configs_tested = 30240
+plain_summary = "Took the seven letters B, G, I, K, O, W, Z, once proposed as filler letters, turned them into numbers, and used every ordering of them as the starting key of a Gromark cipher on the full 97 letters. Of 756,000 planned settings only the 30,240 in base 26 were valid and run. The best matched 6 of 24 known letters. The seven-letter set was withdrawn in April 2026 as a selection artifact. This record says nothing about Gromark ciphers with other starting keys."
+scope_limitations = "Gromark ciphers with any other starting key, key length or number base; The seven-letter set itself, which was withdrawn in April 2026 as a selection artifact"
+title = "Seven letters once proposed as filler (B, G, I, K, O, W, Z) used as a Gromark starting key"
+verdict = "NOISE"
+
+# packA[37]
+[elimination."palette_reproducibility_audit_01"]
+plain_summary = "Audit of the earlier claim that 17 filler positions in K4 use only 7 letters. The claim did not reproduce: fresh runs of the same search gave 12 to 14 different letters, and the count of 7 was guaranteed by how the positions had been chosen. The claim was withdrawn in April 2026."
+
+# packE[27]
+[elimination."retroactive_significance_audit"]
+hidden = true
+
+# packE[31]
+[elimination."z3_multilayer_feasibility"]
+category = "multi-layer"
+plain_summary = "A constraint solver was asked whether a repeating key of length 7, 13 or 14 can fit the known letters. In carved order it cannot (9 of 9 cases). Combined with a columnar transposition of width 7, 10, 13 or 14 (key lengths 7 and 13, Vigenère and Beaufort), the solver gave no answer within its time limit in all 16 cases, so that part is undecided."
+title = "Solver check of repeating keys of length 7, 13 and 14, alone and with a columnar transposition"
+verdict = "INCONCLUSIVE"
+
+# packB[15]
+[elimination."z3_periodic_feasibility"]
+no_score = true
+plain_summary = "A solver was asked whether any repeating key can produce both known words in their carved positions on the standard A to Z alphabet. For every key length from 1 to 26 and all three cipher variants (78 cases) the answer was no. Four extra Beaufort cases were run: lengths 48 and 49 also fail, while lengths 73 and 97 fit trivially because such a long key never has to agree with itself."
+scope_limitations = "Key lengths 27 and above except 48 and 49 (Beaufort); Mixed or keyword alphabets, where this check does not hold; Any method that moves or removes letters"
+title = "Repeating key of length 1 to 26 applied directly on the standard alphabet (solver check)"
+verdict = "ELIMINATED"

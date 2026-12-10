@@ -60,9 +60,9 @@ CATEGORY_PLAIN_GUIDES = {
         "searched, but ruled out directly from the known plaintext. With any "
         "keyword-mixed alphabet used the way K1 and K2 use the KRYPTOS alphabet (the "
         "same mixed alphabet for plaintext and ciphertext), keys of 1 to 22, 24 and 25 "
-        "letters are ruled out the same way. Versions that use two different mixed "
-        "alphabets, and Gromark ciphers with mixed alphabets on both sides, are not "
-        "fully ruled out. A repeating key combined with a letter-rearrangement step "
+        "letters are ruled out the same way. With two different mixed alphabets, 18 of the "
+        "key lengths 1 to 26 are ruled out whatever the alphabets; the other eight, and Gromark "
+        "ciphers with two different mixed alphabets, are not fully ruled out. A repeating key combined with a letter-rearrangement step "
         "is a separate question (see Multi Layer)."
     ),
     "transposition": (
@@ -75,12 +75,13 @@ CATEGORY_PLAIN_GUIDES = {
     ),
     "fractionation": (
         "Bifid, Playfair, Four-Square and similar ciphers built on a 5×5 square are "
-        "impossible for K4 in their standard form, because the square holds only 25 "
+        "impossible for K4 in their standard form when no later step changes the letters, because the square holds only 25 "
         "letters (I and J are usually merged) but all 26 letters appear in K4's "
         "ciphertext. ADFGVX is ruled out for a different reason: its output uses only "
         "the six letters A, D, F, G, V and X and always has an even length, while K4 "
-        "uses all 26 letters and has 97. These are logical impossibilities, not just "
-        "search results."
+        "uses all 26 letters and has 97. These follow from the carved letters alone, not "
+        "from a search, and hold only when no later step changes the letters. Trifid "
+        "and Bifid on a 6×6 square are not covered by these arguments."
     ),
     "multi-layer": (
         "Combinations of two or more layers are one of the main remaining search areas "
@@ -118,13 +119,17 @@ CATEGORY_PLAIN_GUIDES = {
 
 
 def format_configs(n: int) -> str:
-    """Format a large number with B/M/K suffix."""
+    """Format a large number with B/M/K suffix.
+
+    Rounds DOWN: the trailing "+" says "at least this many", so the figure
+    printed must never exceed the true sum (54,650,436,425 is "54.6B+").
+    """
     if n >= 1_000_000_000:
-        return f"{n / 1_000_000_000:.1f}B+"
+        return f"{n // 100_000_000 / 10:.1f}B+"
     elif n >= 1_000_000:
-        return f"{n / 1_000_000:.1f}M+"
+        return f"{n // 100_000 / 10:.1f}M+"
     elif n >= 1_000:
-        return f"{n / 1_000:.0f}K+"
+        return f"{n // 1_000}K+"
     return str(n)
 
 
@@ -140,7 +145,14 @@ def _prepare_output_dir(output_dir: str) -> None:
 
     try:
         for entry in os.listdir(output_dir):
-            if entry in ("stats", "static"):
+            # static/ is kept so fonts/CSS/JS do not 404 mid-rebuild. stats/
+            # is deliberately NOT kept: it held a GoAccess access-log report
+            # (visitor IP addresses) that nginx used to password-protect.
+            # After the 2026-08-24 move to S3/CloudFront the deploy synced it
+            # as a public page, found 2026-12-10. Anything named stats/ in
+            # the output tree is now removed, and _check_no_log_report()
+            # fails the build if one reappears.
+            if entry == "static":
                 continue
             entry_path = os.path.join(output_dir, entry)
             if os.path.isdir(entry_path):
@@ -158,9 +170,6 @@ def _prepare_output_dir(output_dir: str) -> None:
         )
         os.rename(output_dir, rotated)
         os.makedirs(output_dir, exist_ok=True)
-        stale_stats = os.path.join(rotated, "stats")
-        if os.path.isdir(stale_stats):
-            shutil.copytree(stale_stats, os.path.join(output_dir, "stats"), dirs_exist_ok=True)
 
 
 
@@ -194,7 +203,9 @@ def _bean_frame_retracted_scripts() -> set:
     """
     import json as _json
     path = os.path.join(PROJECT_ROOT, "exhaustion_log.json")
-    out = set()
+    # Bean gate confirmed in the script source, with no retraction note in
+    # exhaustion_log.json (site review 2026-12-10).
+    out = {"e_compose_01_novel_pipelines"}
     try:
         with open(path) as fh:
             for sid, entry in _json.load(fh).items():
@@ -581,9 +592,9 @@ def build():
     print(f"  Build date: {_build_date} | newest research input: {_newest_result or 'unknown'}")
 
     # 6) Prepare output directory
-    #    Preserve stats/ (GoAccess) and static/ (avoid transient 404s for
-    #    fonts/CSS/JS while HTML pages are being regenerated — static assets
-    #    are overwritten in step 10 anyway).
+    #    Preserve static/ only (avoids transient 404s for fonts/CSS/JS while
+    #    HTML pages are being regenerated; static assets are overwritten in
+    #    step 10 anyway). A leftover stats/ log report is removed.
     _prepare_output_dir(OUTPUT_DIR)
 
     # 7) Build category browse data
@@ -615,7 +626,7 @@ def build():
 
     # Browse index
     _render(env, "browse.html", "browse/index.html", {
-        **global_ctx,
+        **_ad_free(global_ctx),
         "categories": categories_for_browse,
     })
     pages_built += 1
@@ -629,7 +640,7 @@ def build():
 
         display_name = cat_name.replace("-", " ").title()
         _render(env, "category.html", f"browse/{cat_name}/index.html", {
-            **global_ctx,
+            **_category_base_ctx(global_ctx, cat_name),
             "category": {
                 "name": display_name,
                 "slug": cat_name,
@@ -669,7 +680,7 @@ def build():
 
     # Submit
     _render(env, "submit.html", "submit/index.html", {
-        **global_ctx,
+        **_ad_free(global_ctx),
         "total_experiments": total_experiments,
     })
     pages_built += 1
@@ -719,7 +730,7 @@ def build():
 
     # About Me
     _render(env, "about_me.html", "about-me/index.html", {
-        **global_ctx,
+        **_ad_free(global_ctx),
         "total_experiments": total_experiments,
     })
     pages_built += 1
@@ -734,11 +745,11 @@ def build():
     pages_built += 1
 
     # VIC Workbench
-    _render(env, "vic_workbench.html", "vic-workbench/index.html", global_ctx)
+    _render(env, "vic_workbench.html", "vic-workbench/index.html", _ad_free(global_ctx))
     pages_built += 1
 
     # Cylinder Viewer (standalone HTML — Jinja2 corrupts inline JS)
-    _build_cylinder_viewer(global_ctx)
+    _build_cylinder_viewer(_ad_free(global_ctx))
     pages_built += 1
 
     # Archive Research Photos
@@ -754,7 +765,7 @@ def build():
     pages_built += 1
 
     # Challenge K4
-    _render(env, "challenge.html", "challenge/index.html", global_ctx)
+    _render(env, "challenge.html", "challenge/index.html", _ad_free(global_ctx))
     pages_built += 1
 
     # Report error
@@ -834,6 +845,7 @@ def build():
     for m in missing:
         print(f"  WARNING: referenced static asset not found, left unversioned: {m}")
 
+    _check_no_log_report(OUTPUT_DIR)
     _check_banned_phrases(OUTPUT_DIR)
 
     # 11) Summary
@@ -937,6 +949,19 @@ def _cache_bust_assets(output_dir: str) -> tuple[int, int, list[str]]:
                 files_changed += 1
 
     return files_changed, refs, sorted(missing)
+
+
+def _check_no_log_report(output_dir: str) -> None:
+    """Fail the build if an access-log report is in the output tree.
+
+    The deploy publishes every file under the output directory, so a traffic
+    report left there becomes a public page listing visitor IP addresses.
+    """
+    stats_dir = os.path.join(output_dir, "stats")
+    if os.path.exists(stats_dir):
+        print(f"\nBUILD FAILED: {stats_dir} exists. It would be published. Remove it.")
+        sys.exit(1)
+    print("  Log-report guard: clean")
 
 
 def _check_banned_phrases(output_dir: str) -> None:
@@ -1133,9 +1158,11 @@ def _build_cylinder_viewer(global_ctx: dict):
         '    The idea comes from two margin marks on Sanborn&rsquo;s K1/K2 encoding chart,\n'
         '    an arrow pointing right beside row 1 and one pointing left beside row 2, which\n'
         '    some read as rows sliding independently, like a Jefferson cipher wheel or\n'
-        '    combination lock. Our study of the chart found no non-letter mark on it that\n'
-        '    clearly points beyond ordinary place-keeping, so this viewer is for exploration,\n'
-        '    not a known method.\n'
+        '    combination lock. Our study of the chart found nothing to show these arrows are\n'
+        '    more than ordinary place-keeping, so this viewer is for exploration,\n'
+        '    not a known method. A separate December 2026 result rules out an actual cipher\n'
+        '    cylinder or strip device (Jefferson wheel, M-94 type) for K4 at its carved positions:\n'
+        '    on such a device no letter can stand for itself, and two of K4&rsquo;s known letters do.\n'
         '    On that chart, row 5 (starting IMVMZJA) holds 32 letters instead of 31\n'
         '    (<a href="/encoding-chart/">see the chart</a>).\n'
         '  </p>\n'
@@ -1230,6 +1257,9 @@ def _build_cylinder_viewer(global_ctx: dict):
       <li><a href="/submit/">Submit</a></li>
       <li><a href="/faq/">FAQ</a></li>
       <li><a href="/archive/">Archive Photos</a></li>
+      <li><a href="/encoding-chart/">Encoding Chart</a></li>
+      <li><a href="/crib-parity/">Crib Parity</a></li>
+      <li><a href="/challenge/">Challenge</a></li>
       <li><a href="/about-kryptos/">About</a></li>
     </ul>
   </nav>
@@ -1320,6 +1350,30 @@ def _unindexed(context: dict) -> dict:
     holds, so the records carry no ad code even after the site is approved.
     """
     return {**context, "show_ads": False, "noindex": True}
+
+
+def _ad_free(context: dict) -> dict:
+    """Context for a page that stays indexed but carries no AdSense tag.
+
+    For real pages that are thin on prose: the /browse/ index, the cylinder
+    viewer and VIC workbench tools, the challenge and submit forms, about-me,
+    and /browse/fractionation/ measured 240-696 words of main content on
+    2026-10-05, against 1,000+ for the articles. They are worth finding in
+    search, so unlike _unindexed() they keep indexing, but Google's inventory
+    policy forbids ads on low-content screens and a reviewer landing on one
+    should not see ad code there.
+    """
+    return {**context, "show_ads": False, "noindex": False}
+
+
+# Category pages render in one loop, so ad-free is decided per slug.
+# fractionation measured 696 words on 2026-10-05; the rest ran 1,300-3,800.
+_AD_FREE_CATEGORIES = frozenset({"fractionation"})
+
+
+def _category_base_ctx(context: dict, slug: str) -> dict:
+    """Base context for /browse/<slug>/: ad-free for the thin categories."""
+    return _ad_free(context) if slug in _AD_FREE_CATEGORIES else context
 
 
 def _render(env: Environment, template_name: str, output_path: str, context: dict):

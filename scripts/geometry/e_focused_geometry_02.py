@@ -16,6 +16,10 @@ Follow-up to e_comprehensive_geometry_01.py. Deep dives into:
 5. The LODESTONE→LOOMIS bearing (74.5°) ≈ position 74 (end of BC crib)
 6. Bearing-derived selection with DEFECTOR keyword
 7. Circular position mapping with lodestone deflection
+
+Datum fix (2026-10-06): items 1 and 5 were artifacts of using LOOMIS's NAD 27
+position with WGS84 imagery points. In one datum the angle at LOOMIS is 30.81 deg
+and LOOMIS->LODESTONE is 171.18 deg over 5.0 m. See reports/geometry_analysis.md.
 """
 # DEPRECATED: This script is retained as a historical artifact.
 # Superseded by newer analysis. Do not cite results as current.
@@ -43,7 +47,9 @@ def dms_to_dd(d, m, s):
 POINTS = {
     'KRYPTOS':   (dms_to_dd(38,57,8.16),  -dms_to_dd(77,8,44.68)),
     'LODESTONE': (dms_to_dd(38,57,6.06),  -dms_to_dd(77,8,48.11)),
-    'LOOMIS':    (dms_to_dd(38,57,5.82),  -dms_to_dd(77,8,49.22)),
+    # NAD 83(1993), NGS HV4826. Was the NAD 27 value (38,57,5.82 / 77,8,49.22) until
+    # 2026-10-06, a ~28 m datum mix with the WGS84 imagery points above.
+    'LOOMIS':    (dms_to_dd(38,57,6.22007),  -dms_to_dd(77,8,48.14192)),
     'K2_TARGET': (dms_to_dd(38,57,6.50),  -dms_to_dd(77,8,44.00)),
 }
 
@@ -203,7 +209,7 @@ def deep_dive_1():
     print(f"    → KRYPTOS:   {b_kryptos:.2f}°")
     print(f"    → LODESTONE: {b_lodestone:.2f}°")
     print(f"    → K2_TARGET: {b_k2:.2f}°")
-    print(f"    KRYPTOS-K2 gap: {b_k2 - b_kryptos:.2f}° = {angle_at_loomis:.2f}° (= 24!)")
+    print(f"    KRYPTOS-K2 gap: {b_k2 - b_kryptos:.2f}° = {angle_at_loomis:.2f}°")
 
     # What if we use the FOUR bearings to divide the 97 positions into groups?
     # Sort bearings and assign positions to sectors between them
@@ -479,7 +485,7 @@ def deep_dive_4():
     print(f"  KRYPTOS → LODESTONE: {b_kryptos_to_lodestone:.2f}°")
 
     # LOOMIS→LODESTONE = 74.46° ≈ position 74 (W, first position AFTER BERLINCLOCK)
-    print(f"\n  LOOMIS→LODESTONE bearing {b_loomis_to_lodestone:.1f}° ≈ position 74")
+    print(f"\n  LOOMIS→LODESTONE bearing {b_loomis_to_lodestone:.1f}° (74.5° only under the pre-2026-10-06 NAD 27 mix)")
     print(f"    Position 74 = '{CT[74]}' = W (first char after BERLINCLOCK crib)")
     print(f"    This W is in the consensus null set: {74 in CONSENSUS_NULLS}")
     print(f"    All 5 W positions: {W_POSITIONS}")

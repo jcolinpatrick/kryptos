@@ -15,7 +15,7 @@
   {% for cat in categories %}
   <div class="category-card">
     <h3><a href="/browse/{{ cat.slug }}/">{{ cat.name }}</a></h3>
-    <div class="count">{{ cat.count }} elimination{{ "s" if cat.count != 1 else "" }}</div>
+    <div class="count">{{ cat.count }} record{{ "s" if cat.count != 1 else "" }}</div>
     <p><small>{{ cat.description }}</small></p>
   </div>
   {% endfor %}

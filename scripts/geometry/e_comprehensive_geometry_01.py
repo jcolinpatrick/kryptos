@@ -16,8 +16,13 @@ angular spacing, and compass-rose selection patterns.
 Key installation points:
 - KRYPTOS sculpture (pool): 38°57'08.16"N 77°08'44.68"W
 - LODESTONE:                38°57'06.06"N 77°08'48.11"W
-- LOOMIS (destroyed 1984):  38°57'05.82"N 77°08'49.22"W
+- LOOMIS (destroyed 1984):  38°57'06.22007"N 77°08'48.14192"W  NAD 83(1993), NGS HV4826
 - K2 TARGET:                38°57'06.50"N 77°08'44.00"W
+
+Datum fix (2026-10-06): LOOMIS was 38°57'05.82"N 77°08'49.22"W, its NAD 27
+position, mixed with WGS84 imagery estimates for the other points (~28 m error).
+Every LOOMIS-derived number published from this script before that date is wrong;
+see reports/geometry_analysis.md "Datum correction".
 """
 # DEPRECATED: This script is retained as a historical artifact.
 # Superseded by newer analysis. Do not cite results as current.
@@ -50,7 +55,9 @@ def dms_to_dd(d, m, s):
 POINTS = {
     'KRYPTOS':  (dms_to_dd(38, 57, 8.16),  -dms_to_dd(77, 8, 44.68)),
     'LODESTONE': (dms_to_dd(38, 57, 6.06), -dms_to_dd(77, 8, 48.11)),
-    'LOOMIS':   (dms_to_dd(38, 57, 5.82),  -dms_to_dd(77, 8, 49.22)),
+    # NAD 83(1993) adjusted position, NGS datasheet HV4826. Same datum (to ~1 m) as the
+    # WGS84 imagery estimates above; the NAD 27 value used before 2026-10-06 was not.
+    'LOOMIS':   (dms_to_dd(38, 57, 6.22007),  -dms_to_dd(77, 8, 48.14192)),
     'K2_TARGET': (dms_to_dd(38, 57, 6.50), -dms_to_dd(77, 8, 44.00)),
 }
 

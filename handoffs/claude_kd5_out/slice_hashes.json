@@ -1,0 +1,149 @@
+{
+ "source": "handoffs/claude_kd5_out/k4.npz",
+ "rows": [
+  {
+   "class": 0,
+   "ct_alphabet": "KA",
+   "pt_alphabet": "KA",
+   "s": 1,
+   "systems": "all",
+   "slice_shape": [
+    3,
+    2,
+    6,
+    2,
+    849
+   ],
+   "slice_consistent": 9320090,
+   "slice_consistent_one_keyword": 192,
+   "slice_sha256": "951f8074e7f9884d250e576f1f8fda5baefc6040601316c4bad3f468d8cfbde1",
+   "full_consistent": 2204472584
+  },
+  {
+   "class": 1,
+   "ct_alphabet": "KA",
+   "pt_alphabet": "KA",
+   "s": -1,
+   "systems": "all",
+   "slice_shape": [
+    3,
+    2,
+    6,
+    2,
+    849
+   ],
+   "slice_consistent": 9317618,
+   "slice_consistent_one_keyword": 116,
+   "slice_sha256": "3022a94ca7166a1e4f1335809c5e493ae6053530ee57d7502f050d80cc9507d6",
+   "full_consistent": 2204753520
+  },
+  {
+   "class": 2,
+   "ct_alphabet": "AZ",
+   "pt_alphabet": "AZ",
+   "s": 1,
+   "systems": "all",
+   "slice_shape": [
+    3,
+    2,
+    6,
+    2,
+    849
+   ],
+   "slice_consistent": 9323360,
+   "slice_consistent_one_keyword": 76,
+   "slice_sha256": "aee58ce0736fa7f3f23cf71e197d142d7a96543d292098875345640c8d93907d",
+   "full_consistent": 2204981358
+  },
+  {
+   "class": 3,
+   "ct_alphabet": "AZ",
+   "pt_alphabet": "AZ",
+   "s": -1,
+   "systems": "all",
+   "slice_shape": [
+    3,
+    2,
+    6,
+    2,
+    849
+   ],
+   "slice_consistent": 9318858,
+   "slice_consistent_one_keyword": 96,
+   "slice_sha256": "4cd5fb5625f973870c43213c18bd9dd81843a8c2e87f4dcfd9d0924b18f87f77",
+   "full_consistent": 2204447350
+  },
+  {
+   "class": 4,
+   "ct_alphabet": "KA",
+   "pt_alphabet": "AZ",
+   "s": 1,
+   "systems": "one",
+   "slice_shape": [
+    3,
+    2,
+    6,
+    2,
+    69
+   ],
+   "slice_consistent": 96,
+   "slice_consistent_one_keyword": 96,
+   "slice_sha256": "483a591210b0135e977d9110774224d6b54dafe31b6b93879be259e81a494297",
+   "full_consistent": 71994
+  },
+  {
+   "class": 5,
+   "ct_alphabet": "KA",
+   "pt_alphabet": "AZ",
+   "s": -1,
+   "systems": "one",
+   "slice_shape": [
+    3,
+    2,
+    6,
+    2,
+    69
+   ],
+   "slice_consistent": 84,
+   "slice_consistent_one_keyword": 84,
+   "slice_sha256": "cdf51932997248028d55de85ccb7f2e9bb7689978bfaa87c55cd1e6a358e133b",
+   "full_consistent": 68768
+  },
+  {
+   "class": 6,
+   "ct_alphabet": "AZ",
+   "pt_alphabet": "KA",
+   "s": 1,
+   "systems": "one",
+   "slice_shape": [
+    3,
+    2,
+    6,
+    2,
+    69
+   ],
+   "slice_consistent": 134,
+   "slice_consistent_one_keyword": 134,
+   "slice_sha256": "9ea1f1c06542872c4fd8e326150fb56a95d8d80b9058941a08a2930fc9d453cb",
+   "full_consistent": 78656
+  },
+  {
+   "class": 7,
+   "ct_alphabet": "AZ",
+   "pt_alphabet": "KA",
+   "s": -1,
+   "systems": "one",
+   "slice_shape": [
+    3,
+    2,
+    6,
+    2,
+    69
+   ],
+   "slice_consistent": 60,
+   "slice_consistent_one_keyword": 60,
+   "slice_sha256": "f973d43027cdb0e8f9363463a7a056cddccff4aa768d0992f274f227c9f2f0a0",
+   "full_consistent": 74990
+  }
+ ]
+}

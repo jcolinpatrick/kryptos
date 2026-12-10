@@ -1,0 +1,22 @@
+{
+ "time": "2026-12-09 22:16:54 UTC",
+ "seconds": 1.1,
+ "workers": 22,
+ "orders": 9312,
+ "pairs_per_order": 342796,
+ "single_fits": 1930,
+ "single_fits_phrase1": 1930,
+ "single_fits_phrase2": 0,
+ "pairs_of_single_fits_apart": 0,
+ "level1_fits": 0,
+ "fits": [],
+ "single_fits_sha256": "b57cd52760f9dfc34ae6a09d099a69a828dffd2ef0b0e5ca7abff62271286bf8",
+ "record_sha256": "b57cd52760f9dfc34ae6a09d099a69a828dffd2ef0b0e5ca7abff62271286bf8",
+ "same_single_fits": true,
+ "same_digest": true,
+ "same_pairs": true,
+ "same_level1": true,
+ "python": "3.12.3",
+ "numpy": "2.4.3",
+ "agree": true
+}

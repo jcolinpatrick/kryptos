@@ -1,0 +1,18 @@
+  [PASS] frozen preregistration block hashes to the committed value 
+18:03:36 INFO dictionary indexes built in 9.6 s: 1018674 words, 123670399 triple-index entries
+  [PASS] kernel stage map == reference stage map (400 random stages, widths 2-20) mismatches=0
+  [PASS] K3: stage (42, identity, up) then (14, identity, up) maps plaintext to ciphertext, 336 of 336 
+  [PASS] K1: identity, one layer, returns PALIMPSEST at phase 0 hits=[('PALIMPSEST', 0, 0)]
+  [PASS] K2: identity, one layer, returns ABSCISSA at phase 0 hits=[('ABSCISSA', 0, 0)]
+  [PASS] kernel consistent counts == reference engine, per (cell, system), 3 blocks x 6 cells x 849 systems cells compared=15282 mismatches=0 reference survivors=0
+  [PASS] layer rejection never drops a system the reference keeps (6,000 reduced-crib systems) consistent=6000 reference-pass=4362 unsound=0 cross-checked against _layer_candidates=66
+  [PASS] where both layers have a 3-letter group, kernel verdict == reference layer candidates compared=3140 mismatches=0
+  [PASS] kernel-rejected systems: the reference engine agrees they are consistent and finds no word pair rejected=266341 sampled=2100 wrong=0 (24 s)
+  [PASS] planted keys recovered end to end with the right words, rotations and T 40/40 fails=[]
+  [PASS] plants cover every category of gate 4 {'1 layer': 6, '2 layer': 34, 'placement before': 28, 'placement between': 22, 'placement after': 24, 'period 3 or 4': 13, 'T != 0': 39, 'rotated key': 39, 'two layers, components >= 2': 13, 'wildcard residues': 13}
+  [PASS] same task twice gives identical counts transpositions per task=11824
+SELFTEST PASS
+
+real	3m56.232s
+user	3m48.689s
+sys	0m7.479s

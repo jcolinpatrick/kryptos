@@ -212,6 +212,9 @@ confidence_tier = 2
 repro_command = "PYTHONPATH=src python3 -u scripts/_uncategorized/e_opgold_01_keywords.py"
 
 [elimination.E-OPGOLD-03-BRITISH]
+hidden = true
+
+[elimination.E-OPGOLD-03]
 title = "British intelligence and codebreaking keywords (GCHQ, SIS, ENIGMA, TURING, etc.)"
 description = "British intelligence and codebreaking keywords (GCHQ, SIS, ENIGMA, TURING, etc.) as cipher keys, 42 words"
 category = "key-models"
@@ -407,7 +410,7 @@ research_questions = ["RQ-2", "RQ-3"]
 title = "Monoalphabetic + transposition + running key degrees of freedom analysis"
 category = "multi-layer"
 subcategory = "transposition-plus-substitution"
-scope_limitations = "Proves underdetermination, does not eliminate the model, shows it cannot be confirmed from 24 positions."
+scope_limitations = "The model itself: with a substitution alphabet, a transposition and a running key all free, the 24 known letters can neither confirm it nor rule it out."
 assumptions = "Monoalphabetic substitution as one layer; Identity transposition for self-encryption analysis"
 confidence_tier = 3
 verdict = "NOISE"
@@ -476,7 +479,7 @@ research_questions = ["RQ-1", "RQ-2"]
 title = "Transposition-guided running key fragment scoring (28M Monte Carlo, 28 cores)"
 category = "multi-layer"
 subcategory = "transposition-plus-substitution"
-scope_limitations = "Proves underdetermination, optimal transposition produces English-like key fragments by coincidence from C(97,24)≈3.5e22 assignment freedom."
+scope_limitations = "The model itself: there are about 3.5 x 10^22 ways to choose 24 of the 97 positions, so English-looking key fragments turn up by coincidence and this test cannot decide."
 assumptions = "Model A: CT = Trans(Vig(PT, K)); Vigenere running key; Quadgram scoring of 24-char key fragments"
 confidence_tier = 3
 verdict = "NOISE"
@@ -1292,7 +1295,7 @@ category = "key-models"
 confidence_tier = 2
 no_score = true
 description = "A repeating dictionary word combined with a 12-, 24- or 60-position clock ring. Executed: 7,188,480 dictionary-index lookups. The index joins cover 69,274,389,749,760 logical configurations (overlapping, not unique). Run in the private cryptolab standing campaign dot-standing-035 (verdict NULL_WITHIN_FROZEN_SCOPE_NONBLIND_UNATTESTED, 0 survivors); RESULTS.md sha256 fcfcd3452d1c. Evidence is held with SHA-256 manifests and is available from the owner on request."
-plain_summary = "Tests A repeating dictionary word combined with a 12-, 24- or 60-position clock ring, with the known plaintext at its carved positions. Every setting in scope was tested, and none was consistent with the 24 known plaintext letters."
+plain_summary = "Tests a repeating dictionary word combined with a 12-, 24- or 60-position clock ring, with the known plaintext at its carved positions. Every setting in scope was tested, and none was consistent with the 24 known plaintext letters."
 assumptions = [
   "The cribs EASTNORTHEAST and BERLINCLOCK sit at their carved positions (1-based 22-34 and 64-74)",
   "The cipher model named above applies directly to the 97 carved letters",
@@ -1337,7 +1340,7 @@ category = "key-models"
 confidence_tier = 2
 no_score = true
 description = "A running key from Howard Carter's book (vol. 1, OCR text), with the first 13-letter block exact and the second within offset +/-2 and edit distance 1. Executed: 470,594,176 dictionary-index lookups. The index joins cover 7,058,912,640 logical configurations (overlapping, not unique). Run in the private cryptolab standing campaign dot-standing-038 (verdict NULL_WITHIN_FROZEN_SCOPE_NONBLIND_UNATTESTED, 0 survivors); RESULTS.md sha256 e73db0726df0. Evidence is held with SHA-256 manifests and is available from the owner on request."
-plain_summary = "Tests A running key from Howard Carter's book (vol. 1, OCR text), with the first 13-letter block exact and the second within offset +/-2 and edit distance 1, with the known plaintext at its carved positions. Every setting in scope was tested, and none was consistent with the 24 known plaintext letters."
+plain_summary = "Tests a running key from Howard Carter's book (vol. 1, OCR text), with the first 13-letter block exact and the second within offset +/-2 and edit distance 1, with the known plaintext at its carved positions. Every setting in scope was tested, and none was consistent with the 24 known plaintext letters."
 assumptions = [
   "The cribs EASTNORTHEAST and BERLINCLOCK sit at their carved positions (1-based 22-34 and 64-74)",
   "The cipher model named above applies directly to the 97 carved letters",
@@ -1354,7 +1357,7 @@ category = "key-models"
 confidence_tier = 2
 no_score = true
 description = "A repeating dictionary word combined with a running key from Howard Carter's book (vol. 1, OCR text). Executed: 1,882,376,704 dictionary-index lookups. The index joins cover 272,103,067,926,942,720 logical configurations (overlapping, not unique). Run in the private cryptolab standing campaign dot-standing-039 (verdict NULL_WITHIN_FROZEN_SCOPE_NONBLIND_UNATTESTED, 0 survivors); RESULTS.md sha256 f664a9e4e370. Evidence is held with SHA-256 manifests and is available from the owner on request. Independently re-checked field by field on the server by a second agent (Claude)."
-plain_summary = "Tests A repeating dictionary word combined with a running key from Howard Carter's book (vol. 1, OCR text), with the known plaintext at its carved positions. Every setting in scope was tested, and none was consistent with the 24 known plaintext letters."
+plain_summary = "Tests a repeating dictionary word combined with a running key from Howard Carter's book (vol. 1, OCR text), with the known plaintext at its carved positions. Every setting in scope was tested, and none was consistent with the 24 known plaintext letters."
 assumptions = [
   "The cribs EASTNORTHEAST and BERLINCLOCK sit at their carved positions (1-based 22-34 and 64-74)",
   "The cipher model named above applies directly to the 97 carved letters",
@@ -1415,7 +1418,7 @@ category = "bespoke"
 confidence_tier = 2
 no_score = true
 description = "Circular stepping over K4's 97 letters or 98 cells, after Sanborn's \"compass\" and \"several directions\" remarks. Executed: 1,928,199,168 heavy dictionary-index lookups. 38,995 distinct reading orders, each also screened against whole periodic, monoalphabetic, K1-K3 and Carter key families. Run in the private cryptolab standing campaign dot-standing-045 (verdict NULL_WITHIN_FROZEN_SCOPE, 0 survivors); RESULTS.md sha256 868bd25cd646. Evidence is held with SHA-256 manifests and is available from the owner on request. Independently re-checked field by field on the server by a second agent (Claude)."
-plain_summary = "Tests whether K4's letters were rearranged by circular stepping over K4's 97 letters or 98 cells, after Sanborn's \"compass\" and \"several directions\" remarks before a standard cipher was applied. All 38,995 reading orders in scope were tested, and none was consistent with the 24 known plaintext letters."
+plain_summary = "Tests whether K4's letters were rearranged by circular stepping over K4's 97 letters or 98 cells, after Sanborn's \"compass\" and \"several directions\" remarks, as the last step, after a standard cipher had been applied. All 38,995 reading orders in scope were screened against repeating-key, single-alphabet, K1-K3 and Carter key families; no key tested fit the 24 known plaintext letters."
 assumptions = [
   "Cribs-in-place is not assumed: the cribs constrain the plaintext only after the rearrangement is undone",
   "K4 tested as 97 letters, and as 98 cells with the preceding '?' (dropped after the rearrangement, or kept as an unknown symbol in quick screens)",
@@ -1434,7 +1437,7 @@ category = "bespoke"
 confidence_tier = 2
 no_score = true
 description = "16- and 32-point compass roses: ring and spoke placements, all bearings, steps and radial directions, with inverses. Executed: 1,928,199,168 heavy dictionary-index lookups. 29,217 distinct reading orders, each also screened against whole periodic, monoalphabetic, K1-K3 and Carter key families. Run in the private cryptolab standing campaign dot-standing-046 (verdict NULL_WITHIN_FROZEN_SCOPE, 0 survivors); RESULTS.md sha256 493081d28d0e. Evidence is held with SHA-256 manifests and is available from the owner on request. Independently re-checked field by field on the server by a second agent (Claude)."
-plain_summary = "Tests whether K4's letters were rearranged by 16- and 32-point compass roses: ring and spoke placements, all bearings, steps and radial directions, with inverses before a standard cipher was applied. All 29,217 reading orders in scope were tested, and none was consistent with the 24 known plaintext letters."
+plain_summary = "Tests whether K4's letters were rearranged by 16- and 32-point compass roses: ring and spoke placements, all bearings, steps and radial directions, with inverses, as the last step, after a standard cipher had been applied. All 29,217 reading orders in scope were screened against repeating-key, single-alphabet, K1-K3 and Carter key families; no key tested fit the 24 known plaintext letters."
 assumptions = [
   "Cribs-in-place is not assumed: the cribs constrain the plaintext only after the rearrangement is undone",
   "K4 tested as 97 letters, and as 98 cells with the preceding '?' (dropped after the rearrangement, or kept as an unknown symbol in quick screens)",
@@ -1453,7 +1456,7 @@ category = "bespoke"
 confidence_tier = 2
 no_score = true
 description = "Compass direction programs across rectangles and the sculpture's carved 31-wide layout. Executed: 1,928,199,168 heavy dictionary-index lookups. 108,629 distinct reading orders, each also screened against whole periodic, monoalphabetic, K1-K3 and Carter key families. Run in the private cryptolab standing campaign dot-standing-047 (verdict NULL_WITHIN_FROZEN_SCOPE, 0 survivors); RESULTS.md sha256 69c6ae42634e. Evidence is held with SHA-256 manifests and is available from the owner on request. Independently re-checked field by field on the server by a second agent (Claude)."
-plain_summary = "Tests whether K4's letters were rearranged by compass direction programs across rectangles and the sculpture's carved 31-wide layout before a standard cipher was applied. All 108,629 reading orders in scope were tested, and none was consistent with the 24 known plaintext letters."
+plain_summary = "Tests whether K4's letters were rearranged by compass direction programs across rectangles and the sculpture's carved 31-wide layout, as the last step, after a standard cipher had been applied. All 108,629 reading orders in scope were screened against repeating-key, single-alphabet, K1-K3 and Carter key families; no key tested fit the 24 known plaintext letters."
 assumptions = [
   "Cribs-in-place is not assumed: the cribs constrain the plaintext only after the rearrangement is undone",
   "K4 tested as 97 letters, and as 98 cells with the preceding '?' (dropped after the rearrangement, or kept as an unknown symbol in quick screens)",
@@ -1472,7 +1475,7 @@ category = "bespoke"
 confidence_tier = 2
 no_score = true
 description = "Rectangles, the carved stub, rings and spirals, and two 7x7 layers. Executed: 1,928,199,168 heavy dictionary-index lookups. 7,287 distinct reading orders, each also screened against whole periodic, monoalphabetic, K1-K3 and Carter key families. Run in the private cryptolab standing campaign dot-standing-048 (verdict NULL_WITHIN_FROZEN_SCOPE, 0 survivors); RESULTS.md sha256 26a2ce8739f0. Evidence is held with SHA-256 manifests and is available from the owner on request. Independently re-checked field by field on the server by a second agent (Claude)."
-plain_summary = "Tests whether K4's letters were rearranged by rectangles, the carved stub, rings and spirals, and two 7x7 layers before a standard cipher was applied. All 7,287 reading orders in scope were tested, and none was consistent with the 24 known plaintext letters."
+plain_summary = "Tests whether K4's letters were rearranged by rectangles, the carved stub, rings and spirals, and two 7x7 layers, as the last step, after a standard cipher had been applied. All 7,287 reading orders in scope were screened against repeating-key, single-alphabet, K1-K3 and Carter key families; no key tested fit the 24 known plaintext letters."
 assumptions = [
   "Cribs-in-place is not assumed: the cribs constrain the plaintext only after the rearrangement is undone",
   "K4 tested as 97 letters, and as 98 cells with the preceding '?' (dropped after the rearrangement, or kept as an unknown symbol in quick screens)",
@@ -1491,7 +1494,7 @@ category = "bespoke"
 confidence_tier = 2
 no_score = true
 description = "Positional overlays derived from the physical tableau, including its extra L. Executed: 1,928,199,168 heavy dictionary-index lookups. 86,808 distinct reading orders, each also screened against whole periodic, monoalphabetic, K1-K3 and Carter key families. Run in the private cryptolab standing campaign dot-standing-051 (verdict NULL_WITHIN_FROZEN_SCOPE, 0 survivors); RESULTS.md sha256 7c1fbf5775a5. Evidence is held with SHA-256 manifests and is available from the owner on request. Independently re-checked field by field on the server by a second agent (Claude)."
-plain_summary = "Tests whether K4's letters were rearranged by positional overlays derived from the physical tableau, including its extra L before a standard cipher was applied. All 86,808 reading orders in scope were tested, and none was consistent with the 24 known plaintext letters."
+plain_summary = "Tests whether positional overlays derived from the physical tableau, including its extra L, were applied to K4 as the last step, after a standard cipher. All 86,808 overlays in scope were screened against repeating-key, single-alphabet, K1-K3 and Carter key families; no key tested fit the 24 known plaintext letters."
 assumptions = [
   "Cribs-in-place is not assumed: the cribs constrain the plaintext only after the rearrangement is undone",
   "K4 tested as 97 letters, and as 98 cells with the preceding '?' (dropped after the rearrangement, or kept as an unknown symbol in quick screens)",
@@ -1510,7 +1513,7 @@ category = "bespoke"
 confidence_tier = 2
 no_score = true
 description = "The 045 and 046 heavy primaries rerun with both uniform and shuffled decoys. Executed: 3,856,398,336 heavy dictionary-index lookups. 24 distinct reading orders, each also screened against whole periodic, monoalphabetic, K1-K3 and Carter key families. Run in the private cryptolab standing campaign dot-standing-053 (verdict NULL_WITHIN_FROZEN_SCOPE, 0 survivors); RESULTS.md sha256 e46f05ce100f. Evidence is held with SHA-256 manifests and is available from the owner on request. Independently re-checked field by field on the server by a second agent (Claude)."
-plain_summary = "Tests whether K4's letters were rearranged by the 045 and 046 heavy primaries rerun with both uniform and shuffled decoys before a standard cipher was applied. All 24 reading orders in scope were tested, and none was consistent with the 24 known plaintext letters."
+plain_summary = "Reruns the heavy dictionary searches of the two compass campaigns (DOT-STANDING-045 and 046) on their primary reading orders, with both uniform and shuffled decoy texts as controls. The rearrangement is taken as the last step, after a standard cipher. The 24 reading orders in scope were also screened against repeating-key, single-alphabet, K1-K3 and Carter key families. No key tested fit the 24 known plaintext letters."
 assumptions = [
   "Cribs-in-place is not assumed: the cribs constrain the plaintext only after the rearrangement is undone",
   "K4 tested as 97 letters, and as 98 cells with the preceding '?' (dropped after the rearrangement, or kept as an unknown symbol in quick screens)",
@@ -1529,7 +1532,7 @@ category = "bespoke"
 confidence_tier = 2
 no_score = true
 description = "The raised YAR letters as a positional anchor, with horizontal-gap walks. Executed: 2,892,298,752 heavy dictionary-index lookups. 360 distinct reading orders, each also screened against whole periodic, monoalphabetic, K1-K3 and Carter key families. Run in the private cryptolab standing campaign dot-standing-054 (verdict NULL_WITHIN_FROZEN_SCOPE, 0 survivors); RESULTS.md sha256 ac44b8dec85d. Evidence is held with SHA-256 manifests and is available from the owner on request. Independently re-checked field by field on the server by a second agent (Claude)."
-plain_summary = "Tests whether K4's letters were rearranged by the raised YAR letters as a positional anchor, with horizontal-gap walks before a standard cipher was applied. All 360 reading orders in scope were tested, and none was consistent with the 24 known plaintext letters."
+plain_summary = "Tests whether K4's letters were rearranged by the raised YAR letters as a positional anchor, with horizontal-gap walks, as the last step, after a standard cipher had been applied. All 360 reading orders in scope were screened against repeating-key, single-alphabet, K1-K3 and Carter key families; no key tested fit the 24 known plaintext letters."
 assumptions = [
   "Cribs-in-place is not assumed: the cribs constrain the plaintext only after the rearrangement is undone",
   "K4 tested as 97 letters, and as 98 cells with the preceding '?' (dropped after the rearrangement, or kept as an unknown symbol in quick screens)",
@@ -1548,7 +1551,7 @@ category = "bespoke"
 confidence_tier = 2
 no_score = true
 description = "A rotating 24-column band modelled on Berlin's Weltzeituhr (World Clock). Executed: 11,569,195,008 heavy dictionary-index lookups. 1,972 distinct reading orders, each also screened against whole periodic, monoalphabetic, K1-K3 and Carter key families. Run in the private cryptolab standing campaign dot-standing-056 (verdict NULL_WITHIN_FROZEN_SCOPE, 0 survivors); RESULTS.md sha256 a76860ae09ec. Evidence is held with SHA-256 manifests and is available from the owner on request. Independently re-checked field by field on the server by a second agent (Claude)."
-plain_summary = "Tests whether K4's letters were rearranged by A rotating 24-column band modelled on Berlin's Weltzeituhr (World Clock) before a standard cipher was applied. All 1,972 reading orders in scope were tested, and none was consistent with the 24 known plaintext letters."
+plain_summary = "Tests whether K4's letters were rearranged by a rotating 24-column band modelled on Berlin's Weltzeituhr (World Clock), as the last step, after a standard cipher had been applied. All 1,972 reading orders in scope were screened against repeating-key, single-alphabet, K1-K3 and Carter key families; no key tested fit the 24 known plaintext letters."
 assumptions = [
   "Cribs-in-place is not assumed: the cribs constrain the plaintext only after the rearrangement is undone",
   "K4 tested as 97 letters, and as 98 cells with the preceding '?' (dropped after the rearrangement, or kept as an unknown symbol in quick screens)",
@@ -1568,7 +1571,7 @@ category = "bespoke"
 confidence_tier = 2
 no_score = true
 description = "Two-pass letter masks over the tableau. Executed: 241,024,896 heavy dictionary-index lookups. 924 distinct reading orders, each also screened against whole periodic, monoalphabetic, K1-K3 and Carter key families. Run in the private cryptolab standing campaign dot-standing-057 (verdict NULL_WITHIN_FROZEN_SCOPE, 0 survivors); RESULTS.md sha256 009dc8502597. Evidence is held with SHA-256 manifests and is available from the owner on request. Independently re-checked field by field on the server by a second agent (Claude)."
-plain_summary = "Tests whether K4's letters were rearranged by two-pass letter masks over the tableau before a standard cipher was applied. All 924 reading orders in scope were tested, and none was consistent with the 24 known plaintext letters."
+plain_summary = "Tests whether K4's letters were rearranged by two-pass letter masks over the tableau, as the last step, after a standard cipher had been applied. All 924 reading orders in scope were screened against repeating-key, single-alphabet, K1-K3 and Carter key families; no key tested fit the 24 known plaintext letters."
 assumptions = [
   "Cribs-in-place is not assumed: the cribs constrain the plaintext only after the rearrangement is undone",
   "K4 tested as 97 letters, and as 98 cells with the preceding '?' (dropped after the rearrangement, or kept as an unknown symbol in quick screens)",
@@ -1587,7 +1590,7 @@ category = "bespoke"
 confidence_tier = 2
 no_score = true
 description = "Counting off the Morse-code inscription around a circle of K4 positions. Executed: 964,099,584 heavy dictionary-index lookups. 4,680 distinct reading orders, each also screened against whole periodic, monoalphabetic, K1-K3 and Carter key families. Run in the private cryptolab standing campaign dot-standing-058 (verdict NULL_WITHIN_FROZEN_SCOPE, 0 survivors); RESULTS.md sha256 1798290855e9. Evidence is held with SHA-256 manifests and is available from the owner on request. Independently re-checked field by field on the server by a second agent (Claude)."
-plain_summary = "Tests whether K4's letters were rearranged by counting off the Morse-code inscription around a circle of K4 positions before a standard cipher was applied. All 4,680 reading orders in scope were tested, and none was consistent with the 24 known plaintext letters."
+plain_summary = "Tests whether K4's letters were rearranged by counting off the Morse-code inscription around a circle of K4 positions, as the last step, after a standard cipher had been applied. All 4,680 reading orders in scope were screened against repeating-key, single-alphabet, K1-K3 and Carter key families; no key tested fit the 24 known plaintext letters."
 assumptions = [
   "Cribs-in-place is not assumed: the cribs constrain the plaintext only after the rearrangement is undone",
   "K4 tested as 97 letters, and as 98 cells with the preceding '?' (dropped after the rearrangement, or kept as an unknown symbol in quick screens)",
@@ -1605,7 +1608,7 @@ category = "key-models"
 confidence_tier = 2
 no_score = true
 description = "A running key from a cleaned copy of Howard Carter's book, with page headings, captions and page numbers removed: a rerun of DOT-STANDING-038. Executed: 462,635,264 dictionary-index lookups. The index joins cover 6,939,528,960 logical configurations (overlapping, not unique). Run in the private cryptolab standing campaign dot-standing-059 (verdict NULL_WITHIN_FROZEN_SCOPE, 0 survivors); RESULTS.md sha256 e2d7151804dc. Evidence is held with SHA-256 manifests and is available from the owner on request. Independently re-checked field by field on the server by a second agent (Claude)."
-plain_summary = "Tests A running key from a cleaned copy of Howard Carter's book, with page headings, captions and page numbers removed: a rerun of DOT-STANDING-038, with the known plaintext at its carved positions. Every setting in scope was tested, and none was consistent with the 24 known plaintext letters."
+plain_summary = "Tests a running key from a cleaned copy of Howard Carter's book, with page headings, captions and page numbers removed: a rerun of DOT-STANDING-038, with the known plaintext at its carved positions. Every setting in scope was tested, and none was consistent with the 24 known plaintext letters."
 assumptions = [
   "The cribs EASTNORTHEAST and BERLINCLOCK sit at their carved positions (1-based 22-34 and 64-74)",
   "The cipher model named above applies directly to the 97 carved letters",
@@ -1622,7 +1625,7 @@ category = "bespoke"
 confidence_tier = 2
 no_score = true
 description = "Successive letter apertures on the physical tableau, including the extra-L row (row N). Executed: 1,446,149,376 heavy dictionary-index lookups. 89,472 distinct reading orders, each also screened against whole periodic, monoalphabetic, K1-K3 and Carter key families. Run in the private cryptolab standing campaign dot-standing-063 (verdict NULL_WITHIN_FROZEN_SCOPE, 0 survivors); RESULTS.md sha256 e22918b849e3. Evidence is held with SHA-256 manifests and is available from the owner on request. Independently re-checked field by field on the server by a second agent (Claude)."
-plain_summary = "Tests whether K4's letters were rearranged by successive letter apertures on the physical tableau, including the extra-L row (row N) before a standard cipher was applied. All 89,472 reading orders in scope were tested, and none was consistent with the 24 known plaintext letters."
+plain_summary = "Tests whether K4's letters were rearranged by successive letter apertures on the physical tableau, including the extra-L row (row N), as the last step, after a standard cipher had been applied. All 89,472 reading orders in scope were screened against repeating-key, single-alphabet, K1-K3 and Carter key families; no key tested fit the 24 known plaintext letters."
 assumptions = [
   "Cribs-in-place is not assumed: the cribs constrain the plaintext only after the rearrangement is undone",
   "K4 tested as 97 letters, and as 98 cells with the preceding '?' (dropped after the rearrangement, or kept as an unknown symbol in quick screens)",
@@ -1641,7 +1644,7 @@ category = "bespoke"
 confidence_tier = 2
 no_score = true
 description = "Two successive rectangular readings in the style of K3's verified method (42 then 14 wide), plus the exact 7x14 and 14x7 rectangles. Executed: 3,615,373,440 heavy dictionary-index lookups. 1,340 distinct reading orders, each also screened against whole periodic, monoalphabetic, K1-K3 and Carter key families. Run in the private cryptolab standing campaign dot-standing-064 (verdict NULL_WITHIN_FROZEN_SCOPE, 0 survivors); RESULTS.md sha256 13ef6ca94c1b. Evidence is held with SHA-256 manifests and is available from the owner on request. Independently re-checked field by field on the server by a second agent (Claude)."
-plain_summary = "Tests whether K4's letters were rearranged by two successive rectangular readings in the style of K3's verified method (42 then 14 wide), plus the exact 7x14 and 14x7 rectangles before a standard cipher was applied. All 1,340 reading orders in scope were tested, and none was consistent with the 24 known plaintext letters."
+plain_summary = "Tests whether K4's letters were rearranged by two successive rectangular readings in the style of K3's verified method (42 then 14 wide), plus the exact 7x14 and 14x7 rectangles, as the last step, after a standard cipher had been applied. All 1,340 reading orders in scope were screened against repeating-key, single-alphabet, K1-K3 and Carter key families; no key tested fit the 24 known plaintext letters."
 assumptions = [
   "Cribs-in-place is not assumed: the cribs constrain the plaintext only after the rearrangement is undone",
   "K4 tested as 97 letters, and as 98 cells with the preceding '?' (dropped after the rearrangement, or kept as an unknown symbol in quick screens)",
@@ -1660,7 +1663,7 @@ category = "key-models"
 confidence_tier = 2
 no_score = true
 description = "A repeating dictionary word combined with a running key from the cleaned copy of Howard Carter's book: a rerun of DOT-STANDING-039. Executed: 1,850,541,056 dictionary-index lookups. The index joins cover 267,501,131,730,094,080 logical configurations (overlapping, not unique). Run in the private cryptolab standing campaign dot-standing-065 (verdict NULL_WITHIN_FROZEN_SCOPE, 0 survivors); RESULTS.md sha256 bd6f0c3cd6cd. Evidence is held with SHA-256 manifests and is available from the owner on request. Independently re-checked field by field on the server by a second agent (Claude)."
-plain_summary = "Tests A repeating dictionary word combined with a running key from the cleaned copy of Howard Carter's book: a rerun of DOT-STANDING-039, with the known plaintext at its carved positions. Every setting in scope was tested, and none was consistent with the 24 known plaintext letters."
+plain_summary = "Tests a repeating dictionary word combined with a running key from the cleaned copy of Howard Carter's book: a rerun of DOT-STANDING-039, with the known plaintext at its carved positions. Every setting in scope was tested, and none was consistent with the 24 known plaintext letters."
 assumptions = [
   "The cribs EASTNORTHEAST and BERLINCLOCK sit at their carved positions (1-based 22-34 and 64-74)",
   "The cipher model named above applies directly to the 97 carved letters",
@@ -1670,3 +1673,306 @@ scope_limitations = [
   "Arrangements in which the known plaintext is not at its carved positions",
   "Start points at the 42 plate anchors left unresolved in the cleaned copy",
 ]
+
+# >>> BEGIN generated block: K4 results 2026-09 to 2026-12 (do not edit by hand) >>>
+
+[elimination.E-CRIB-73]
+title = "Tableau ciphers with any mixed alphabet: which small settings can fit the known letters"
+category = "substitution"
+subcategory = "quagmire"
+confidence_tier = 2
+no_score = true
+verdict = "INCONCLUSIVE"
+description = "Exact feasibility test in the direct frame (carved letter i enciphers plaintext letter i). For each of 4,335 cells (cipher family, parameters, and Vigenere / Beaufort / variant Beaufort form) a CP-SAT solver decides whether any mixed alphabet (all 26!; 26!^2 for Quagmire IV) and any key satisfies all 24 known plaintext letters: 3,984 cells infeasible (closed), 351 feasible (open, which is not evidence for them), 0 solver time-outs. Families: Quagmire I-IV at periods 1-26, progressive key at periods 1-26, ciphertext autokey at lags 1-60, sum of two periodic keys (p1 < p2 <= 15; 45 of 91 pairs closed), and a double tableau (one repeating-key layer on the standard alphabet AZ and one on the Kryptos-keyed alphabet KA, either order) with both periods 1-12 (all 2,592 cells closed)."
+plain_summary = "Asks a yes or no question for each of 4,335 small cipher settings: could any mixed alphabet and any key at all turn the known plaintext letters (EASTNORTHEAST at letters 22-34, BERLINCLOCK at letters 64-74) into the carved letters, with nothing rearranged? The settings cover repeating-key tableau ciphers with one or two mixed alphabets (key lengths 1 to 26), a key that steps forward after each repeat, a self-keying cipher (autokey) driven by the ciphertext, a sum of two repeating keys, and two stacked repeating-key layers on the standard and Kryptos alphabets. 3,984 settings are impossible for every alphabet and every key. 351 remain possible. That is expected at larger key lengths and lags, where 24 known letters leave room for some alphabet to fit, and being possible is not evidence that a setting was used."
+repro_command = "PYTHONPATH=src python3 -u scripts/crib_analysis/e_crib_73_anyalphabet_cpsat_closures.py --families all --workers 22"
+repro_note = "Repeated on 2026-12-10 from a clean copy of the public repository, in a sandbox that could see no other project files and had no network: 4 min 19 s on 22 cores. Every count on this page matched. Add --summarize afterwards to print the closed and open settings."
+assumptions = [
+  "Direct frame: carved position i holds the cipher letter of plaintext letter i",
+  "The 24 known plaintext letters EASTNORTHEAST and BERLINCLOCK sit at their carved positions (1-based 22-34 and 64-74)",
+  "Each mixed alphabet is a permutation of the 26 letters; the key is free within the family's rule",
+  "Ciphertext and known letters are taken from kryptos.kernel.constants",
+]
+scope_limitations = [
+  "Direct frame only. Nothing here applies to a model with a transposition, route, grille or mask between the plaintext and the carved text.",
+  "Open (feasible for at least one of the three forms) and therefore NOT closed: Quagmire I at periods 13, 16, 19, 23, 24, 26; Quagmire II at 16, 19, 20, 23, 24, 26; Quagmire III at 23 and 26 (Beaufort form only); Quagmire IV at 8, 13, 16, 19, 20, 23, 24, 26; progressive key at 8, 10-13, 15-18, 20, 22-26.",
+  "Ciphertext autokey, open lags: key read through the mixed alphabet, back: 32, 34, 36, 37, 38, 41, 43, 46, 47, 48, 52, 54, 56, 57, 59, 60; mixed alphabet, forward: 30, 33, 36, 37, 41, 43, 44, 47, 48, 50, 51, 52, 57, 58, 60; AZ, back: 32, 34, 36-39, 41, 43-48, 51, 52, 54, 56, 57, 59, 60; KA, back: 34, 36-39, 41, 43-48, 51, 52, 54, 56, 57, 59, 60. Every lag 1-29 is closed in every configuration; AZ or KA forward is closed at every lag 1-60.",
+  "Sum of two periodic keys on one mixed alphabet: 46 of the 91 pairs with p1 < p2 <= 15 are open (the closed pairs are listed in the summary JSON).",
+  "Double tableau: only the fixed alphabets AZ then KA or KA then AZ, 9 form pairs, both periods 1 to 12.",
+  "A feasible (open) cell means at least one assignment exists. With 24 equations this is expected at larger parameters and is not evidence for the cell.",
+  "Parameters outside the stated ranges (periods above 26, lags above 60, sums with a period above 15) are not covered.",
+  "Risk recorded by the source: a future solver version could time out on the period-7 progressive cells within the 600 s default; they would then be reported as UNKNOWN, not as closed.",
+]
+
+[elimination.E-CRIB-74]
+title = "Gromark-type ciphers with a number key grown from a short primer, decided exactly"
+category = "substitution"
+subcategory = "gromark-vimark"
+confidence_tier = 2
+no_score = true
+verdict = "INCONCLUSIVE"
+description = "Generalized Gromark in the direct frame (carved letter i enciphers plaintext letter i): key digits k_i = (a*k_(i-n) + c*k_(i-n+j)) mod b over 729 rules (base 3-26, primer length 2-8 with b^n <= 300,000, (a,c) in {(1,1),(1,-1),(-1,1)}, every lag 1 <= j < n), 36,203,781 primers. Sweep (CP-SAT, two free mixed alphabets): 9,884 primers feasible, 308,602 pass the necessary filter, 0 time-outs. For those 9,884 keys: 0 fits with one alphabet from a thematic pool of 19,926 (includes the standard alphabet AZ and the Kryptos-keyed alphabet KA) and the other from a keyword pool of 1,547,991, either order, any constant shift, either key sign; 0 fits with the same keyword alphabet on both sides; 0 of 49,420 solves feasible with one free alphabet (all 26!) on both sides. Reproduces Bean 2021 for the classic rule (1,040 pass the filter, 39 feasible)."
+plain_summary = "Tests the Gromark family: ciphers whose key is a string of numbers grown from a short starting number by adding or subtracting earlier digits, with the letters read through two mixed alphabets. All 36,203,781 starting numbers under 729 growth rules were checked against the known plaintext letters at their carved positions; for 9,884 of them some pair of mixed alphabets can fit, which is expected with two free alphabets and is not evidence. None of those 9,884 fits when the same alphabet is used on both sides (any ordering of the 26 letters), and none fits when one alphabet comes from a themed list of 19,926 (including plain A to Z and the Kryptos alphabet) and the other from a list of 1,547,991 keyword-built alphabets. A Gromark with two different mixed alphabets from outside those lists is not ruled out."
+repro_command = "PYTHONPATH=src python3 -u scripts/crib_analysis/e_crib_74_gromark_generalized_exact.py --phase all --workers 22"
+repro_note = "Repeated on 2026-12-10 from a clean copy of the public repository, in a sandbox that could see no other project files and had no network: 3 min 6 s on 22 cores, about 760 MB of memory in the largest process. Every count on this page matched."
+assumptions = [
+  "Direct frame: carved position i holds the cipher letter of plaintext letter i",
+  "The 24 known plaintext letters sit at their carved positions (1-based 22-34 and 64-74)",
+  "Encipherment C(c_i) = P(p_i) + k_i (mod 26), with P and C the positions of plaintext and cipher letters in two mixed alphabets",
+  "Keyword alphabets are built two ways (keyword first then the rest of the alphabet; the ACA keyed-columnar construction) from every word of two or more letters in wordlists/english.txt and four thematic lists",
+]
+scope_limitations = [
+  "Direct frame only, and these 729 rules only.",
+  "Still possible: two different mixed alphabets that fall outside the tested pools. 9,884 primers are feasible for some pair of free alphabets; that is not evidence for Gromark, because two free alphabets have enough freedom to fit 24 letters.",
+  "The two-alphabet keyword lookup requires one alphabet from the thematic pool (19,926, including AZ and KA). Two keyword alphabets that are both outside the thematic pool are covered only when they are the same alphabet.",
+  "A straight alphabet (AZ) or KA on one side is tested only against partner alphabets from the keyword pool, not against every mixed alphabet.",
+  "Not imported and not claimed: the annealing stage that searched two free alphabets for a readable decrypt (its original notes carry a search-power caveat).",
+  "The free-shift arm of the shared-alphabet phase (0 of 29,652) is an extension added on import; the 2026-09-29 result is the no-shift arm (0 of 19,768).",
+]
+
+[elimination.E-CRIB-75]
+title = "Running keys taken from the sculpture's own texts, on verified transcriptions"
+category = "key-models"
+subcategory = "running-key"
+confidence_tier = 2
+best_score = 8
+verdict = "ELIMINATED"
+description = "Running-key test in the direct frame (carved letter i enciphers plaintext letter i, one key letter per K4 letter) with 31 sculpture texts (K1-K3 plaintext as carved and corrected, joined in sculpture and Antipodes order; K1-K3 ciphertext; the whole cipher panel; Antipodes ciphertext order; the tableau by rows and by columns with and without its extra letters; K0 Morse readings; the K2 coordinates spelled out), read forward or reversed, punctuation dropped or kept as a null key cell, every cyclic offset, plaintext / ciphertext / key letter each indexed in the standard alphabet (AZ) or the Kryptos-keyed alphabet (KA). Primary scope 24 conventions (1,008,768 configurations); extended scope 832 conventions with a fourth sign pattern and every constant shift (34,970,624 configurations). Best score 8 of 24 known plaintext letters in both scopes; shuffled-text and shuffled-K4 nulls (200 repeats of the whole search each) give p 0.32 to 1.0 for the maximum."
+plain_summary = "Tests whether K4's key is a stretch of text that is already on the sculpture, used one key letter per K4 letter with nothing rearranged. 31 texts were tried (the solved sections K1 to K3 as plaintext and as ciphertext, the whole cipher panel, the tableau, the Morse code text and the K2 coordinates spelled out), forward and backward, from every starting point, under 832 ways of using the standard and Kryptos alphabets: 34,970,624 combinations in all. The best combination gets 8 of the 24 known plaintext letters right, where a correct key would get all 24. When the letters of every text were shuffled and the whole search repeated 200 times, the best score was never lower: it ran from 8 to 11."
+repro_command = "PYTHONPATH=src python3 -u scripts/crib_analysis/e_crib_75_sculpture_running_key_verified.py --workers 22"
+repro_note = "Repeated on 2026-12-10 from a clean copy of the public repository, in a sandbox that could see no other project files and had no network: 48 s on 22 cores, including the 400 repeats on shuffled texts. Every count on this page matched."
+assumptions = [
+  "Direct frame: one key letter per K4 letter, carved position i holds the cipher letter of plaintext letter i",
+  "The 24 known plaintext letters sit at their carved positions (1-based 22-34 and 64-74)",
+  "Alphabets are AZ or KA for plaintext, ciphertext and key letter",
+  "The K1-K3 texts are verified before any search: K1 and K2 ciphertext decrypt to their plaintext under the known keys, K3 unscrambles by the known double rotation, and all agree with kryptosbot/panel_cribs.py",
+]
+scope_limitations = [
+  "Direct frame only. A transposition, mask or any other layer that moves the known letters is not covered.",
+  "Only the 31 listed texts. External texts (Carter, other books) are separate work.",
+  "Only AZ and KA as alphabets. A different mixed alphabet is not covered here.",
+  "The secondary counts of configurations scoring 6 or more (for example 4,062 against a shuffled-K4 mean of 2,318, p 0.040, extended scope) are exploratory, uncorrected for multiplicity and not a finding; the source attributes the excess to letter frequencies at the known-letter positions.",
+  "Physical overlay (each K4 cell paired with the tableau cell at the same row and column, or its mirror image) was tested only in those two pairings: at most 3 of 24 (primary) and 6 of 24 (extended).",
+]
+
+[elimination.E-CRIB-77]
+title = "K4 read from behind the cut-through copper, each carved row right to left"
+category = "bespoke"
+subcategory = "physical-sculpture"
+confidence_tier = 3
+no_score = true
+verdict = "NOISE"
+description = "Pre-registered test of one frozen reading: K4's carved letters in from-behind order (RKBO, then each 31-letter carved row reversed; the carved rows start at letters 1, 5, 36 and 67 of K4). T1, exact: periodic additive key, 8 cells (ciphertext and plaintext alphabet each the standard AZ or the Kryptos-keyed KA, times sign) x 2 layer orders, periods 1-11, and with up to 2 tableau-neighbour slips at periods 1-8: 0 survivors (all 176 configurations need more than 2 slips). T2, statistical: the 24 key letters implied by the known plaintext under 12 cells (the same alphabet choices times Vigenere, Beaufort or variant Beaufort) x 2 key orders, scored by English quadgrams, maximum over 24 configurations: -5.973 against a null mean of -5.986 from 1,000 shuffles, empirical p 0.419, measured power 1.000. Controls T1 200 of 200."
+plain_summary = "Tests the idea that K4 should be read from behind the copper sheet, whose letters are cut right through, so that each carved row runs right to left. In that reading order no repeating key of 1 to 11 letters on the standard or Kryptos alphabets fits the known plaintext letters, and none of 1 to 8 letters fits even when up to two one-step tableau slips are allowed. A second, statistical test asked whether the key letters implied by the known plaintext look like ordinary English, as they would with a running key: they score like shuffled text (418 of 1,000 shuffled texts scored at least as high, about 1 in 2.4)."
+repro_command = "PYTHONPATH=src python3 -u scripts/crib_analysis/e_crib_77_from_behind_reading.py --all"
+repro_note = "Repeated on 2026-12-10 from a clean copy of the public repository, in a sandbox that could see no other project files and had no network: 50 s on one core. Every count on this page matched."
+assumptions = [
+  "The carved rows start within K4 at letters 1, 5, 36 and 67 (so the from-behind order is RKBO, then each of the three 31-letter rows reversed)",
+  "The 24 known plaintext letters are at the standard positions (1-based 22-34 and 64-74) of the plaintext",
+  "AZ and KA alphabets only; periodic additive key (T1) or an English-like running key (T2)",
+  "T1 identification budget 56.41 bits; the reading itself is counted as 0 bits because it is a single frozen reading",
+  "T2 null: letter-preserving shuffles of the carved text (seeds 770001-771000) under the same reading",
+]
+scope_limitations = [
+  "Only this one reading. Other readings (whole-text reversal, bottom-to-top row order, Cyrillic look-alike substitution) were considered and not selected.",
+  "Keyword-mixed alphabets beyond AZ and KA.",
+  "Running keys that are not English-like (keyword-mixed or numeric sources, or a key read backwards).",
+  "Periodic keys above the identifiable periods (above 11 exact, above 8 with slips).",
+  "Further transposition layers on top of this reading; filler letters or masks; errors beyond 2 tableau slips.",
+  "T2 only detects English-like key fragments. A genuine running key whose fragments at the known letters happen to score poorly would be missed; the measured power of 1.000 applies to K1-K3-style English.",
+  "T1 is an exact zero; T2 is a statistical reading, which is why the overall verdict is the weaker one.",
+]
+
+[elimination.E-M94-01]
+title = "Cipher cylinders and strip devices (M-94, Bazeries, Jefferson wheel) at carved positions"
+category = "substitution"
+confidence_tier = 1
+no_score = true
+verdict = "ELIMINATED"
+description = "Model: text in consecutive blocks, each slot of a block using one fixed mixed alphabet (a disk or strip), the cipher line read r lines from the plain line with r not 0, one r per block. Deduction: on such a device no letter stands for itself, and K4's known plaintext equals the carved letter at letter 33 (S) and letter 74 (K), so the model is impossible for every alphabet set, disk order, block length of 2 or more and alignment; sending the plain line (r = 0) also fails because the neighbouring letters 32 and 34 are changed (A is carved K, T is carved S). Search with the 25 real M-94 disks, any disk order, alignments 0-24, lines 1-25 per block (existence of a distinct-disk assignment decided exactly by bipartite matching): 0 fits; 0 fits with the two self-standing letters ignored as errors; 0 of 1,000 letter-preserving shuffles fit; 200 of 200 planted settings recovered."
+plain_summary = "Tests cipher cylinders and strip devices such as the US Army M-94, the Bazeries cylinder and the Jefferson wheel, where a block of letters is lined up on one row and the cipher text is read off another row. On any such device no letter can stand for itself, yet in K4 two known plaintext letters do: letter 33 (S) and letter 74 (K) are the same in the carved text and in the known plaintext. So a device of this kind, with any set of alphabets, cannot have produced K4 with the letters in their carved positions. A separate search of the real M-94 disks, treating those two letters as mistakes, also found no setting that fits."
+repro_command = "PYTHONPATH=src python3 -u scripts/polyalphabetic/e_m94_01_cylinder_strip_devices.py --run --out results/e_m94_01"
+repro_note = "Repeated on 2026-12-10 from a clean copy of the public repository, in a sandbox that could see no other project files and had no network: 13 s on one core. Every count on this page matched. The main result is a deduction; the command checks the two facts it rests on and runs the search of the real M-94 disks."
+assumptions = [
+  "The letters are in their carved positions: the known plaintext EASTNORTHEAST and BERLINCLOCK sits at letters 22-34 and 64-74 of the carved text",
+  "Device model: consecutive blocks; slot s of every block uses the same alphabet for the whole message; one cipher line per block, a nonzero number of lines from the plain line",
+  "For the search: the 25 M-94 disk alphabets as tabulated at jproc.ca (the Crypto Museum table repeats letters in rows F and Z), block length 25",
+  "For the relaxed search only: the two self-standing known letters (letters 33 and 74) are treated as errors and ignored",
+]
+scope_limitations = [
+  "A cipher line that changes letter by letter (then any letter pair fits some disk: not decidable from 24 letters).",
+  "A device followed or preceded by a transposition (the self-standing letters would then sit elsewhere, so the deduction does not apply).",
+  "Wrong letters other than the two ignored in the relaxed search.",
+  "Disk sets other than the real M-94 disks in the relaxed search.",
+  "The deduction needs a block length of 2 or more and one cipher line per block.",
+]
+
+[elimination.E-WH]
+title = "Wheatstone cryptograph with any pair of disks"
+category = "bespoke"
+confidence_tier = 1
+no_score = true
+verdict = "ELIMINATED"
+description = "Wheatstone cryptograph in carved order: any outer disk and any inner disk (all 26! x 26! pairs), any number of blanks, any gearing, silent visits to the blank at word spaces, either disk used for the plaintext. A deduction, not a search: the short hand's travel between two written letters depends only on the two plaintext letters, so on one device a repeated pair of neighbouring plaintext letters is either always or never written as a doubled letter. The known words hold S,T twice, at letters 24-25 (carved R,V) and at letters 33-34 (carved S,S): once two different letters, once a doubled letter, a contradiction. The same argument covers any cipher in which the step from one cipher letter to the next on a fixed cipher alphabet is a function of the two plaintext letters alone. A check script (5 checks, all pass) reads the two facts from the kernel constants, shows a literal simulator is reversible, confirms the rule on 4,000 random devices and finds 0 of 200,000 random outer disks consistent with the first known word for any inner disk. Replaces an earlier Wheatstone search (its script header gives about 327 million configurations) whose model was declared void on 2026-08-24 (not reversible)."
+plain_summary = "The Wheatstone cryptograph is a clock-like device with two hands over two rings of letters, in which the outer ring has one extra blank place, so the pairing of the rings shifts as the message is written. On any such device a given pair of neighbouring plaintext letters always moves the inner hand by the same amount, so that pair is either always written as a doubled letter or never. K4's known plaintext letters contain the pair S,T twice: at letters 24-25, where the sculpture has R,V, and at letters 33-34, where it has S,S, one doubled and one not, which no such device can produce. This rules the device out for every ordering of both rings with the letters in their carved order; no search was needed, and a short script checks the two facts and tests the rule on 4,000 simulated devices."
+repro_command = "PYTHONPATH=src python3 -u handoffs/claude_wh_checks.py"
+repro_note = "Repeated on 2026-12-10 from a clean copy of the public repository, in a sandbox that could see no other project files and had no network: 7 s, all five checks passed. The result is a deduction; the command confirms the two facts it rests on and tests the doubled-letter rule on 4,000 simulated devices."
+assumptions = [
+  "The known plaintext letters sit at their carved positions (EASTNORTHEAST at letters 22-34), so S,T stands at letters 24-25 and at letters 33-34",
+  "The carved letters at those places are R,V and S,S",
+  "The letters are in carved order: neighbouring plaintext letters are enciphered one after the other on the same device",
+  "The same two disks are used, without a reset, from letter 25 to letter 33",
+]
+scope_limitations = [
+  "A transposition after the device (neighbouring letters are then no longer neighbours)",
+  "Disks changed or reset in mid-message between letters 25 and 33",
+  "A wrong position for the known words",
+]
+
+[elimination.E-RB]
+title = "Ragbaby-type cipher (shift by word number and place in the word), any alphabet"
+category = "substitution"
+subcategory = "mixed-alphabet"
+confidence_tier = 2
+no_score = true
+verdict = "ELIMINATED"
+description = "K4 in carved order as a Ragbaby-type cipher on ONE mixed alphabet W of 26 letters, any of the 26! orderings: place_W(C) = place_W(P) + a*w + b*k + c (mod 26) for letter k of word w, a and b each 0 to 25 (a = b = 1 is the Ragbaby rule; the deciphering direction and backward steps are included), a free constant for each of the two known word groups, and 648 word divisions (EAST|NORTH|EAST, EAST|NORTHEAST, EASTNORTH|EAST or one word; BERLIN|CLOCK or one word; the first word of each group begun 0 to 8 letters earlier): 26^4 x 648 = 296,120,448 systems. Exact: the 24 known places tie letters of W together; a system is out when a loop of ties does not close or two letters are forced onto one place; survivors would be completed to a full alphabet by exact search. Result: 0 of 296,120,448 systems are free of contradiction, for every alphabet. 20 shuffled texts: 0 each. 400 planted systems: 400 survive."
+plain_summary = "In a Ragbaby cipher one mixed alphabet is used, and each letter is moved along it by an amount that grows with its place in the word and with the number of the word. This test allows any ordering of the 26 letters, any two step sizes, and 648 ways of dividing the known plaintext letters (EASTNORTHEAST at letters 22-34 and BERLINCLOCK at letters 64-74) into words, 296,120,448 combinations in all. The known letters say how far apart certain letters must stand in the secret alphabet, and in every combination those distances contradict each other. So no cipher of this kind, with any of these 648 word divisions, fits K4 with the letters in their carved order, whatever the alphabet; the classical Ragbaby uses a 24-letter alphabet, which cannot apply because K4 contains all 26 letters."
+repro_command = "PYTHONPATH=src python3 -u handoffs/claude_rb.py --selftest --null --run"
+repro_note = "Repeated on 2026-12-10 from a clean copy of the public repository, in a sandbox that could see no other project files and had no network: 7 min 24 s on one core for the self-test, 20 shuffled texts and K4. Every count on this page matched."
+assumptions = [
+  "The known plaintext letters sit at their carved positions (EASTNORTHEAST at letters 22-34, BERLINCLOCK at letters 64-74) and the letters are in carved order",
+  "One 26-letter alphabet is used for plain and cipher letters",
+  "The shift is linear in the word number and in the place within the word",
+  "The words under the known letters are divided in one of the 648 listed ways",
+  "All 24 known letters and the carved letters above them are correct",
+]
+scope_limitations = [
+  "Shifts that are not linear in word number and place in the word",
+  "Two alphabets",
+  "A transposition before or after",
+  "Wrong letters under the known words",
+  "Word divisions other than the 648",
+  "Shuffled copies of K4 also leave 0 systems, so the test is not special to K4: 24 known places on one alphabet leave almost no room for any text not made this way",
+]
+
+[elimination.E-PADGRILLE-01]
+title = "Padding letters deleted from the cipher panel, the panel then laid over the alphabet chart"
+category = "bespoke"
+subcategory = "tableau-methods"
+confidence_tier = 2
+best_score = 7
+verdict = "ELIMINATED"
+description = "Pre-registered test: delete buffer letters from the full K1-K4 cipher panel (8 deletion sets including none: every Q, every X or both, in K1-K3 or in all four sections, or the 8 cells that encrypt plaintext padding in K2 and K3; question marks kept or dropped), reflow it (strict 31-cell rows in six question-mark variants, or the 28 carved lines; 104 distinct layouts), lay it over the tableau (straight, folded, or reflowed with the extra L) or over the unmodified panel, and read K4's additive key from the overlay by four hole rules (three of them as a repeating key at every phase) or from every offset of four letter streams, under 7 tableau conventions. All 416,087 configurations were scored on K4 by matches with the 24 known letters at their carved positions: best 7 of 24, none at 18 or more (the promotion rule) and none at 9 or more (the nomination rule). Against a matched null of 1,000 worlds the family-wise p is 782/1001 = 0.78, and planted exact-model detection was 500 of 500."
+plain_summary = "Tests the idea that the padding in the earlier sections marks holes: delete the letters that stand for padding in K2 and K3, the question marks, or every Q or every X from the whole carved cipher panel, let the text close up, lay the panel over the alphabet chart on the other half of the sculpture (or over the panel itself), and read K4's key through the overlay. All 416,087 combinations of layout, overlay and reading rule were scored against the known plaintext letters at letters 22-34 (EASTNORTHEAST) and 64-74 (BERLINCLOCK). The best matched 7 of 24, and 781 of 1,000 matched random versions did at least as well. Other reading orders, other deleted letters and other panel layouts were not tested."
+repro_command = "PYTHONPATH=src python3 -u scripts/grille/e_padgrille_01_pad_removal_overlay.py --mode real --workers 22 --run-id clean_check"
+repro_note = "Repeated on 2026-12-10 from a clean copy of the public repository, in a sandbox that could see no other project files and had no network: 7 s. This command scores the real panel (416,087 combinations, best 7 of 24), and those counts matched. The comparison with 1,000 random versions and the 500 planted checks are a second mode of the same script (--mode calibrate); it was not repeated on that date."
+assumptions = [
+  "The known plaintext sits at its carved positions (letters 22-34 and 64-74)",
+  "The overlay supplies an additive key (a running key, or a short sequence repeated) under one of the 7 tableau conventions",
+  "Panel layout is either strict 31-cell rows (the K1/K2 working-chart rule extended to K3 and K4, an assumption) or the 28 carved lines (line breaks in the K3 region come from a transcription and were not checked against photographs)",
+  "K1-K3 ciphertext and plaintext as verified by the runner's self-test (kryptosbot/panel_cribs.py)",
+]
+scope_limitations = [
+  "Other hole rules or reading orders (columns, boustrophedon, spirals, diagonals)",
+  "The sectioned working-chart layout (K1 overflow letter, K2 starting a new row, displaced letters boxed in the margin)",
+  "The Antipodes layout",
+  "Overlays offset by anything other than the deletions",
+  "Vertical flips or wrapping on a cylinder",
+  "Deleting other letters (W, the misspellings, the Q of IQLUSION)",
+  "Non-additive keys",
+  "A keyword used to build a mixed alphabet rather than as a key",
+  "Any K4 with filler letters or a transposition (known plaintext not at its carved positions)",
+  "Variants that delete K4's own Q's can score at most 22 of 24, because the two Q's at letters 26 and 27 encrypt N and O of EASTNORTHEAST",
+  "The p value has a resolution of 0.001 (1,000 worlds)",
+]
+
+[elimination.E-PTAK]
+title = "Self-keying cipher (plaintext autokey) with a secret plaintext alphabet"
+category = "key-models"
+subcategory = "autokey"
+confidence_tier = 3
+no_score = true
+verdict = "INCONCLUSIVE"
+description = "Model num(C_i) = pi(P_i) + s*pi(P_(i-L)) + a*i + c at carved positions: pi any one-to-one numbering of the plaintext alphabet (the same numbering for the plaintext letter and the key letter), lag L 1-23 with a free primer, sign s +/-1, slope a 0-25, constant c 0-25, cipher letters numbered A-Z or KRYPTOS-first. The crib equations were solved exactly for every combination of lag, numbering, sign and slope: 97,712,790,556 solutions enumerated, 2,724,512,023 one-to-one solutions scored with a quadgram statistic T over 94 windows; none reached the pass threshold at any lag that has one. Lags 1-10 and 22 admit no one-to-one alphabet (exact; also lag 11 on A-Z and lag 12 on KRYPTOS-first); at lags 11-17, 19 and 20 the best T is below the frozen threshold by 5.65 (lag 19) to 42.73 (lag 12); lags 18, 21 and 23 could not be decided (planted English was not separated from chance by the required margin of 3.0) and stay open."
+plain_summary = "Tests a self-keying cipher (autokey) in which each letter's key is the plaintext letter a fixed number of places earlier (1 to 23 places), looked up through a secret alphabet, with every letter in its carved place. For gaps of 1 to 10 and 22 places, no secret alphabet of this kind can produce the known plaintext letters (EASTNORTHEAST at letters 22-34, BERLINCLOCK at letters 64-74). For gaps of 11 to 17, 19 and 20, every alphabet that fits was scored for English and none reached the pass mark. Gaps of 18, 21 and 23 could not be decided by this test and remain open."
+repro_command = "PYTHONPATH=src python3 -u handoffs/claude_ptak.py --run --workers 22"
+repro_note = "Repeated on 2026-12-10 from a clean copy of the public repository, in a sandbox that could see no other project files and had no network: 58 s on 22 cores. The command recomputes the whole K4 search (97,712,790,556 solutions, 2,724,512,023 of them one-to-one), so it reproduces the exact result for gaps 1 to 10 and 22 and K4's best English score at every gap. The pass marks those scores are compared with, and the finding that gaps 18, 21 and 23 cannot be decided, are read from a stored calibration file. That file was built from two book texts that are not in the public repository, so the calibration cannot be rebuilt from the public files."
+assumptions = [
+  "Letters are in carved order: no transposition, no filler letters, no insertion.",
+  "EASTNORTHEAST at letters 22-34 and BERLINCLOCK at letters 64-74 are correct plaintext at those carved positions.",
+  "The key letter is the plaintext letter L places earlier, passed through the SAME secret numbering as the plaintext letter; the first L key letters (primer) are free.",
+  "Cipher letters are numbered A-Z or KRYPTOS-first.",
+  "For lags 11-17, 19, 20: the plaintext is at least as English-like as the weakest planted passage (threshold frozen before the K4 run).",
+]
+scope_limitations = [
+  "Lags 18, 21 and 23: no power (not decided, open).",
+  "Lags 24 and above.",
+  "A key letter passed through a different numbering from the plaintext letter.",
+  "A secret cipher alphabet (covered by a separate test).",
+  "Both alphabets secret.",
+  "Any transposition, filler letters or insertion.",
+  "Residual: plaintext much less English-like than the weakest planted passage could score below the threshold at lags 11-17, 19 and 20.",
+  "Lag 19 counts as decided only under a rule change that was written after the calibration result for lag 19 had been seen, but before the threshold was frozen and before any K4 text was decoded. The first wording also required the planted key to be the single best solution in all 24 planted texts; at lag 19 it was in 17 of 24. The change is recorded with the frozen files.",
+]
+
+[elimination.E-FM]
+title = "Fractionated Morse with any secret alphabet, over 9,312 reading orders"
+category = "fractionation"
+confidence_tier = 2
+no_score = true
+verdict = "ELIMINATED"
+description = "Standard Fractionated Morse (International Morse, one separator after each letter inside a word, two between words, 0 to 2 closing separators; the 291 marks of the 97 letters read three at a time) with ANY one-to-one assignment of the 26 trios to letters, under 9,312 reading orders of the carved text (start at any of the 97 letters, stride 1-96). Exact test of whether EASTNORTHEAST (4 word-gap forms) and BERLINCLOCK (2 forms) can stand anywhere in the message: 13,995,936 single placements decide all 3,192,116,352 placement pairs. K4: 1,930 placements fit EASTNORTHEAST alone, 0 fit BERLINCLOCK alone, 0 fit both. Two separately written recounts give the identical list of 1,930 rows."
+plain_summary = "The Kryptos installation includes passages in Morse code, so this test asks whether K4 is a Fractionated Morse message: the text is turned into dots, dashes and gaps, these are taken three at a time, and each group of three is swapped for a letter using a secret alphabet. Every possible secret alphabet is covered at once, for 9,312 ways of reading the carved letters (from any starting letter, taking every 1st to 96th letter). This cipher changes the length of the text, so the known plaintext words EASTNORTHEAST and BERLINCLOCK were allowed to stand anywhere in the message. No alphabet lets BERLINCLOCK appear anywhere, so, if BERLINCLOCK is part of the message, the standard form of this method does not fit K4 under these reading orders. Other spellings of the known words, non-standard Morse conventions and other scramblings were not tested."
+repro_command = "PYTHONPATH=src python3 -u handoffs/claude_fm_audit.py --workers 11"
+repro_note = "Repeated on 2026-12-10 from a clean copy of the public repository, in a sandbox that could see no other project files and had no network: 2 s on 11 cores. The command is the recount: in plain Python it goes through all 9,312 reading orders of K4 again and reproduces the 1,930 fits of EASTNORTHEAST, the absence of any fit of BERLINCLOCK and of any joint fit, and the checksum of the stored list. The self-test and the calibration on planted messages, decoys and shuffled copies of K4 used an English text and a language table that are not in the public repository and cannot be re-run from it."
+assumptions = [
+  "Both known phrases are in the plaintext, spelled EASTNORTHEAST and BERLINCLOCK, with or without the word gaps EAST NORTH EAST and BERLIN CLOCK; their positions are not assumed (97 trios carry 291 marks, so carved positions cannot be matched one to one with plaintext positions)",
+  "Standard conventions: International Morse, one separator after each letter inside a word, two between words, 0 to 2 closing separators",
+  "One fixed one-to-one alphabet of the 26 trios for the whole message",
+  "The carved letters are read from some start with a fixed stride (97 starts x 96 strides, including plain forward and backward reading)",
+  "Each phrase has a separator before it and after it, unless it starts or ends the stream",
+]
+scope_limitations = [
+  "Other spellings or other word gaps inside the phrases",
+  "A phrase cut off by the end of the message",
+  "Other Morse, separator or padding conventions",
+  "Scramblings other than start and stride",
+  "Morbit and Pollux",
+  "Punctuation codes of the wide Morse table were written from memory; they matter only for the full-message stage, which K4 never reached",
+  "The full-message and language-score stages were not exercised on K4 because nothing passed the first stage; the registered score threshold proved weak (-0.0317 bits per letter) and must not be reused as is",
+  "The first registered control rule failed (the full-message search returned the planted message for 258 of 260 plants, two searches being cut off by a step cap); that part of the plan was amended and registered again before K4 was read. The first-stage test and the falsification rule were unchanged",
+  "The literal reading that the 11 letters carved at letters 64-74 are BERLINCLOCK is impossible in this cipher by counting (11 trios hold 33 marks; the phrase needs 44), which is why the phrases were searched anywhere",
+]
+
+[elimination.F-QIII-OUTER-COLUMNAR-01]
+title = "Columnar transposition, then a K1/K2-style keyword-chart cipher, keys from a word list"
+category = "multi-layer"
+subcategory = "transposition-plus-substitution"
+confidence_tier = 2
+best_score = 7
+verdict = "ELIMINATED"
+description = "Model: ciphertext = Q3(columnar(plaintext)), a keyed columnar transposition followed by one layer of the keyword-alphabet chart cipher used for K1 and K2 (catalogued by solvers as Quagmire III, written Q3 here; alphabet keyword KRYPTOS, PALIMPSEST or ABSCISSA; indicator = first letter of that alphabet), with word keys from a frozen pool (366 period keywords of 4-15 letters, 360 columnar keywords of 5-19 letters): 131,760 configurations per alphabet keyword, plus a stacked arm of two such layers (KRYPTOS and PALIMPSEST) with 174,240 (22 x 22 period words x 360 columnar words). Each decrypt was scored by matches with the 24 known letters at their carved positions: best 7 of 24 in every arm against a frozen escalation rule of 18 or more; planted controls were recovered at 24/24, and the planned 200-replicate matched-keyword null was not run. A later analysis (2026-08-23) found that in the single-layer arms no period key of any spelling at the pool's key lengths can score above 19 of 24 with the pool's column orders at length 97, so those arms could not have contained a solution; the stacked arm is an empirical negative limited to the 22 shortest period words per layer."
+plain_summary = "Tests a two-step method: rearrange the plaintext with a keyed columnar transposition, then encipher it with the kind of keyword-alphabet repeating-key chart used for K1 and K2 (alphabet keyword KRYPTOS, PALIMPSEST or ABSCISSA), with both keys taken from a themed word list (366 words for the repeating key, 360 words of 5 to 19 letters for the column order). A second version stacked two chart layers (KRYPTOS and PALIMPSEST) using only the 22 shortest key words for each. All 395,280 single-layer and 174,240 stacked combinations were decrypted and compared with the known plaintext letters at letters 22-34 (EASTNORTHEAST) and 64-74 (BERLINCLOCK), and the best matched 7 of 24. A later calculation found that in the single-layer version no repeating key of 4 to 15 letters, whatever its spelling, could match more than 19 of the 24 known letters with these column orders, so that part of the search could not have found a solution and its result does not depend on the word list. The stacked version says nothing about keys outside its 22 words per layer. The planned comparison with randomly chosen English words of the same lengths was not run."
+repro_command = "PYTHONPATH=src python3 -u scripts/campaigns/f_quagmire_iii_outer_columnar_inner_2026_06_17.py --full --skip-null --out results/k4_qiii_outer_col_inner"
+repro_note = "Repeated on 2026-12-10 from a clean copy of the public repository, in a sandbox that could see no other project files and had no network: 1 min 37 s. The command re-runs the search itself: 131,760 combinations for each of the three alphabet keywords and 174,240 stacked combinations, best 7 of 24 in each, and the two planted-key recoveries; those matched. The comparison with randomly chosen words was never run. The later finding that no key of 4 to 15 letters could match more than 19 of 24 in the single-layer version comes from a separate public command: PYTHONPATH=src python3 scripts/_infra/attainable_crib_ceiling.py --length 97 --by-period"
+assumptions = [
+  "After full decryption the known plaintext sits at its carved positions (letters 22-34 and 64-74); plaintext length 97; no filler letters",
+  "Transposition first, substitution second (so decryption peels the chart layer, then undoes the columnar)",
+  "The chart layer uses the same keyword-mixed alphabet on both sides with the indicator at that alphabet's first letter",
+  "Every key is a word from the frozen pool; the column order is the alphabetical rank order of the keyword's letters",
+]
+scope_limitations = [
+  "Keys outside the word pool (366 period words, 360 columnar words)",
+  "Alphabet keywords other than KRYPTOS, PALIMPSEST, ABSCISSA",
+  "Columnar widths outside 5-21, and within that range the pool has no keyword of length 17, 20 or 21",
+  "Column orders that are not derived from one of the 360 keywords",
+  "The stacked arm covers only the pair KRYPTOS + PALIMPSEST in one order (the KRYPTOS-alphabet layer applied first, the PALIMPSEST-alphabet layer second) and only the 22 shortest period words per layer (lengths 4 and 5); stacks using the same alphabet twice were excluded",
+  "Other chart arrangements: an indicator letter other than the first letter of the keyword alphabet, and a chart with different keyword alphabets on the plaintext and ciphertext sides (catalogued as Quagmire IV)",
+  "The known words allowed to land anywhere, or a filler-letter mask",
+  "Non-columnar inner transpositions",
+  "Ragged grids or a plaintext length other than 97 with padding",
+  "The planned comparison with randomly chosen English words of the same lengths (200 repeats) was skipped; the verdict rests on the exact count of matching letters (best 7 where a solution needs 24), not on a significance test",
+]
+
+# <<< END generated block: K4 results 2026-09 to 2026-12 <<<

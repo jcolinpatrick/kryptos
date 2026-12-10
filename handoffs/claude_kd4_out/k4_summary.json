@@ -1,0 +1,17 @@
+{
+ "label": "k4",
+ "tasks_done": 11824,
+ "tasks_expected": 11824,
+ "transpositions": 139806976,
+ "systems": 118696122624,
+ "consistent": 2204472584,
+ "consistent_one_layer": 73540,
+ "not_rejected_by_kernel": 73646,
+ "sent_to_reference_engine": 73646,
+ "reference_engine_disagreed_on_consistency": 0,
+ "survivors": 0,
+ "verified_survivors": 0,
+ "kernel_cpu_s": 99187.2,
+ "reference_cpu_s": 5.8,
+ "survivor_records": []
+}

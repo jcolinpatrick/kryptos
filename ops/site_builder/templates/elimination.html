@@ -13,6 +13,17 @@
 
 <h1>{{ e.title }}</h1>
 
+{% if e.withdrawn_note %}
+<div class="record-withdrawn">
+  <strong>Withdrawn.</strong> {{ e.withdrawn_note }}
+</div>
+{% endif %}
+{% if e.correction_note %}
+<div class="record-withdrawn">
+  <strong>Note.</strong> {{ e.correction_note }}
+</div>
+{% endif %}
+
 {% if e.description %}
 <p>{{ e.description }}</p>
 {% endif %}
@@ -20,7 +31,7 @@
 {% if e.plain_summary %}
 <div class="plain-summary">
   <strong>In plain English:</strong> {{ e.plain_summary }}
-  {% if not e.bean_frame_retracted and (e.verdict == "ELIMINATED" or (e.verdict == "NOISE" and e.best_score is not none)) %}
+  {% if not e.bean_frame_retracted and not e.withdrawn_note and (e.verdict == "ELIMINATED" or (e.verdict == "NOISE" and e.best_score is not none)) %}
     <strong>This record is negative within the tested scope.</strong>
   {% endif %}
 </div>
@@ -35,7 +46,7 @@
     {% else %}low, with no sign of a solution.
     {% endif %}
   {% endif %}
-  {% if not e.bean_frame_retracted and (e.verdict == "ELIMINATED" or (e.verdict == "NOISE" and e.best_score is not none)) %}
+  {% if not e.bean_frame_retracted and not e.withdrawn_note and (e.verdict == "ELIMINATED" or (e.verdict == "NOISE" and e.best_score is not none)) %}
     <strong>This record is negative within the tested scope.</strong>
   {% endif %}
 </div>
@@ -138,7 +149,7 @@
   {% endif %}
 
   <dt>Confidence</dt>
-  <dd>
+  <dd><span>
     {% if e.confidence_tier == 1 %}
       <strong>Tier 1</strong>: Mathematical proof. Holds as long as the ciphertext, the known-letter positions and the assumptions listed on this page are correct.
     {% elif e.confidence_tier == 2 %}
@@ -150,6 +161,7 @@
     {% else %}
       Not classified.
     {% endif %}
+  </span>
   </dd>
 
   {% if e.truth_tag %}
@@ -170,7 +182,7 @@
 
 {% if e.scope_limitations %}
 <h2>Scope Limitations</h2>
-<p>This elimination does <strong>not</strong> rule out:</p>
+<p>This record does <strong>not</strong> rule out:</p>
 <ul>
   {% for s in e.scope_limitations %}
   <li>{{ s }}</li>
@@ -199,11 +211,18 @@
 {% if e.repro_command %}
 <h2>Reproduce</h2>
 <pre><code>{{ e.repro_command }}</code></pre>
+{% if e.repro_note %}
+<p>{{ e.repro_note }}</p>
+{% endif %}
 <p><small>
-  Requires the <a href="https://github.com/jcolinpatrick/kryptos">kryptos repo</a>,
-  Python 3.11+, PYTHONPATH=src. Some recent scripts may not be in the public
-  repository yet.
+  Run it from a copy of the <a href="https://github.com/jcolinpatrick/kryptos">kryptos repository</a>
+  with Python 3.11 or later. Commands that use numpy or other packages need
+  <code>pip install -r requirements.txt</code> first.
 </small></p>
+{% elif not e.withdrawn_note %}
+<h2>Reproduce</h2>
+<p><small>No reproduction command is recorded for this result. The record above is what was
+stored when it ran.</small></p>
 {% endif %}
 
 <hr>

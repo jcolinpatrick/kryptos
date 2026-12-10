@@ -12,12 +12,17 @@ Test the bearing angles, distances, and angular differences as:
   - Combined with thematic keywords
 
 Key bearings:
-  LOOMIS→LODESTONE: 74.5° (ENE!)
-  LOOMIS→KRYPTOS: 56.5°
+  LOOMIS→LODESTONE: 171.2° (5.0 m)
+  LOOMIS→KRYPTOS: 54.2°
   KRYPTOS→K2: 162.3°
   KRYPTOS→LODESTONE: 231.8°
   LODESTONE→KRYPTOS: 51.8°
-  Triangle angle at LOOMIS: 18.0°
+  Triangle angle at LOOMIS: 117.0°
+
+Datum fix (2026-10-06): the LOOMIS values above were 74.5°, 56.5° and 18.0°,
+computed from LOOMIS's NAD 27 position against WGS84 imagery points (~28 m error).
+The ENE reading of LOOMIS→LODESTONE was an artifact of that mix. All LOOMIS-derived
+constants below now use NAD 83(1993) (NGS HV4826); see reports/geometry_analysis.md.
 
 Cipher: geometry-params
 Family: substitution
@@ -93,40 +98,39 @@ def rotate(ct, offset):
 # === GEOMETRIC VALUES ===
 # All bearing angles (rounded to integers for mod operations)
 BEARINGS = {
-    75: "LOOMIS→LODESTONE (74.5° ENE)",
-    57: "LOOMIS→KRYPTOS (56.5°)",
-    81: "LOOMIS→K2 (80.5°)",
+    171: "LOOMIS→LODESTONE (171.2°)",
+    54: "LOOMIS→KRYPTOS (54.2°)",
+    85: "LOOMIS→K2 (85.0°)",
     52: "LODESTONE→KRYPTOS (51.8°)",
     82: "LODESTONE→K2 (82.2°)",
     162: "KRYPTOS→K2 (162.3°)",
     232: "KRYPTOS→LODESTONE (231.8°)",
-    237: "KRYPTOS→LOOMIS (236.5°)",
+    234: "KRYPTOS→LOOMIS (234.2°)",
     342: "K2→KRYPTOS (342.3°)",
-    255: "LODESTONE→LOOMIS (254.5°)",
+    351: "LODESTONE→LOOMIS (351.2°)",
 }
 
 # Triangle angles
 ANGLES = {
-    18: "angle at LOOMIS",
-    157: "angle at LODESTONE",
-    5: "angle at KRYPTOS (4.7°)",
+    117: "angle at LOOMIS (117.0°)",
+    61: "angle at LODESTONE (60.6°)",
+    2: "angle at KRYPTOS (2.4°)",
 }
 
 # Distances in meters (rounded)
 DISTANCES_M = {
-    28: "LOOMIS→LODESTONE (27.7m)",
-    131: "LOOMIS→KRYPTOS (130.8m)",
-    127: "LOOMIS→K2 (127.1m)",
+    5: "LOOMIS→LODESTONE (5.0m)",
+    102: "LOOMIS→KRYPTOS (102.5m)",
     105: "LODESTONE→KRYPTOS (104.9m)",
-    100: "LODESTONE→K2 (99.7m)",
+    100: "LOOMIS→K2 (99.9m) and LODESTONE→K2 (99.7m)",
     54: "KRYPTOS→K2 (53.8m)",
 }
 
 # Distances in feet (rounded)
 DISTANCES_FT = {
-    91: "LOOMIS→LODESTONE (90.8ft)",
-    429: "LOOMIS→KRYPTOS (429.3ft)",
-    417: "LOOMIS→K2 (417.1ft)",
+    16: "LOOMIS→LODESTONE (16.4ft)",
+    336: "LOOMIS→KRYPTOS (336.3ft)",
+    328: "LOOMIS→K2 (327.6ft)",
     344: "LODESTONE→KRYPTOS (344.0ft)",
     327: "LODESTONE→K2 (327.0ft)",
     177: "KRYPTOS→K2 (176.6ft)",
@@ -134,21 +138,20 @@ DISTANCES_FT = {
 
 # Angular differences (between bearings from same point)
 BEARING_DIFFS = {
-    24: "LOOMIS: bearing to KRYPTOS minus bearing to LODESTONE (56.5-74.5=18→no, |74.5-56.5|=18)",
-    # Recompute
-    6: "LOOMIS: |KRYPTOS - K2| = |56.5-80.5| = 24... wait",
+    117: "LOOMIS: |KRYPTOS - LODESTONE| = |54.2-171.2| = 117.0",
+    31: "LOOMIS: |KRYPTOS - K2| = |54.2-85.0| = 30.8",
 }
 # Let me compute properly
 import math
 bearing_pairs = [
-    ("LOOMIS: LODESTONE vs KRYPTOS", 74.5, 56.5),
-    ("LOOMIS: LODESTONE vs K2", 74.5, 80.5),
-    ("LOOMIS: KRYPTOS vs K2", 56.5, 80.5),
+    ("LOOMIS: LODESTONE vs KRYPTOS", 171.2, 54.2),
+    ("LOOMIS: LODESTONE vs K2", 171.2, 85.0),
+    ("LOOMIS: KRYPTOS vs K2", 54.2, 85.0),
     ("LODESTONE: KRYPTOS vs K2", 51.8, 82.2),
-    ("LODESTONE: KRYPTOS vs LOOMIS", 51.8, 254.5),
+    ("LODESTONE: KRYPTOS vs LOOMIS", 51.8, 351.2),
     ("KRYPTOS: K2 vs LODESTONE", 162.3, 231.8),
-    ("KRYPTOS: K2 vs LOOMIS", 162.3, 236.5),
-    ("KRYPTOS: LODESTONE vs LOOMIS", 231.8, 236.5),
+    ("KRYPTOS: K2 vs LOOMIS", 162.3, 234.2),
+    ("KRYPTOS: LODESTONE vs LOOMIS", 231.8, 234.2),
 ]
 
 KEYWORDS = ["KRYPTOS", "PALIMPSEST", "ABSCISSA", "DEFECTOR", "KOMPASS",
@@ -212,15 +215,15 @@ for mask_name, null_pos in [("raw97", []), ("defector73", DEFECTOR_NULLS)]:
     # 3. Bearing angles as Gronsfeld digits
     print("[3] Bearing digit sequences as Gronsfeld keys...")
     gronsfeld_keys = [
-        ([7,4,5], "LOOMIS→LODESTONE 74.5°"),
-        ([5,6,5], "LOOMIS→KRYPTOS 56.5°"),
+        ([1,7,1,2], "LOOMIS→LODESTONE 171.2°"),
+        ([5,4,2], "LOOMIS→KRYPTOS 54.2°"),
         ([1,6,2,3], "KRYPTOS→K2 162.3°"),
         ([5,1,8], "LODESTONE→KRYPTOS 51.8°"),
         ([2,3,1,8], "KRYPTOS→LODESTONE 231.8°"),
-        ([7,4,5,6,5], "LOOMIS bearings combined"),
-        ([1,8], "triangle angle at LOOMIS"),
-        ([7,4,5,1,8], "ENE bearing 74.5 + angle 18"),
-        ([5,6,5,1,8], "56.5° + 18° angle"),
+        ([1,7,1,2,5,4,2], "LOOMIS bearings combined"),
+        ([1,1,7], "triangle angle at LOOMIS"),
+        ([1,7,1,2,1,1,7], "LOOMIS→LODESTONE 171.2 + angle 117"),
+        ([5,4,2,1,1,7], "54.2° + 117° angle"),
         ([1,6,2,2,3,2], "KRYPTOS bearings: 162, 232"),
     ]
     for digits, desc in gronsfeld_keys:
@@ -277,12 +280,12 @@ for mask_name, null_pos in [("raw97", []), ("defector73", DEFECTOR_NULLS)]:
     # 6. Distance-derived primers for autokey
     print("[6] Distance-derived autokey primers...")
     dist_primers = [
-        ("ENE", "LOOMIS→LODESTONE = ENE bearing"),
+        ("S", "LOOMIS→LODESTONE = S bearing (171.2°)"),
         ("NE", "LODESTONE→KRYPTOS = NE bearing"),
         ("SSE", "KRYPTOS→K2 = SSE"),
-        ("WSW", "KRYPTOS→LOOMIS = WSW"),
+        ("SW", "KRYPTOS→LOOMIS = SW (234.2°)"),
         ("E", "LODESTONE→K2 = E"),
-        ("ENESEW", "all bearings from LOOMIS/LODESTONE"),
+        ("SNESSESWE", "all bearings above, concatenated"),
     ]
     for primer, desc in dist_primers:
         for trans_name, trans_fn in [("none", lambda ct: ct), ("col7", lambda ct: col_undo(ct, 7))]:

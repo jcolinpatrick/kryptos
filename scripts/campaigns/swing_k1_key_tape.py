@@ -34,8 +34,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--max-configs", type=int, default=None)
     p.add_argument("--only-m1", action="store_true",
                    help="Restrict to M1 control-arm configs (6 total). For instrumentation.")
+    p.add_argument("--only-alphabet", choices=("AZ", "KA"), default=None,
+                   help="Restrict to one alphabet arm of the preregistered universe.")
     p.add_argument("--n-workers", type=int, default=24)
     p.add_argument("--per-task-timeout-sec", type=float, default=60.0)
+    p.add_argument(
+        "--allow-partial-corpus", action="store_true",
+        help="Proceed even if some manifested running-key sources are missing. "
+             "Off by default: the corpus IS the search space, so a null result "
+             "over a partial corpus would overclaim. Results from a partial run "
+             "carry a distinct corpus hash.")
     args = p.parse_args(argv)
 
     from kryptosbot.swing_k1_runner import run_parallel, run_serial
@@ -45,6 +53,8 @@ def main(argv: list[str] | None = None) -> int:
             out_dir=args.out_dir,
             max_configs=args.max_configs,
             only_m1=args.only_m1,
+            allow_partial_corpus=args.allow_partial_corpus,
+            only_alphabet=args.only_alphabet,
         )
     else:
         summary = run_parallel(
@@ -53,6 +63,8 @@ def main(argv: list[str] | None = None) -> int:
             only_m1=args.only_m1,
             n_workers=args.n_workers,
             per_task_timeout_sec=args.per_task_timeout_sec,
+            allow_partial_corpus=args.allow_partial_corpus,
+            only_alphabet=args.only_alphabet,
         )
     print(f"Swing K-1 complete. Summary:")
     for k, v in summary.items():

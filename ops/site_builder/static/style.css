@@ -2349,6 +2349,17 @@ main section + section {
 .bean-withdrawn .bean-na { display: block; margin-bottom: .35rem;
   color: var(--text-muted, #8a8a8a); font-weight: 700; letter-spacing: .02em; }
 .bean-withdrawn small { display: block; line-height: 1.55; max-width: 62ch; }
+/* Whole-record withdrawal notice, shown under the title. Uses the red rule so
+   it is not mistaken for the neutral "In plain English" box below it. */
+.record-withdrawn {
+  margin: var(--sp-5) 0;
+  padding: var(--sp-4) var(--sp-5);
+  border-left: 3px solid var(--red);
+  background: var(--bg-surface);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  line-height: 1.6;
+  max-width: 72ch;
+}
 
 
 /* ============================================================

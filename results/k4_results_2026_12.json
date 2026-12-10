@@ -1,0 +1,95 @@
+[
+ {
+  "experiment": "E-CRIB-73",
+  "description": "Tableau ciphers with any mixed alphabet: which small settings can fit the known letters",
+  "verdict": "INCONCLUSIVE",
+  "timestamp": "2026-11-30T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 -u scripts/crib_analysis/e_crib_73_anyalphabet_cpsat_closures.py --families all --workers 22",
+  "exhaustion_key": "e_crib_73_anyalphabet_cpsat_closures"
+ },
+ {
+  "experiment": "E-CRIB-74",
+  "description": "Gromark-type ciphers with a number key grown from a short primer, decided exactly",
+  "verdict": "INCONCLUSIVE",
+  "timestamp": "2026-11-30T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 -u scripts/crib_analysis/e_crib_74_gromark_generalized_exact.py --phase all --workers 22",
+  "configs_tested": 36203781,
+  "exhaustion_key": "e_crib_74_gromark_generalized_exact"
+ },
+ {
+  "experiment": "E-CRIB-75",
+  "description": "Running keys taken from the sculpture's own texts, on verified transcriptions",
+  "verdict": "ELIMINATED",
+  "timestamp": "2026-11-30T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 -u scripts/crib_analysis/e_crib_75_sculpture_running_key_verified.py --workers 22",
+  "configs_tested": 34970624,
+  "exhaustion_key": "e_crib_75_sculpture_running_key_verified"
+ },
+ {
+  "experiment": "E-CRIB-77",
+  "description": "K4 read from behind the cut-through copper, each carved row right to left",
+  "verdict": "NOISE",
+  "timestamp": "2026-12-02T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 -u scripts/crib_analysis/e_crib_77_from_behind_reading.py --all",
+  "exhaustion_key": "e_crib_77_from_behind_reading"
+ },
+ {
+  "experiment": "E-M94-01",
+  "description": "Cipher cylinders and strip devices (M-94, Bazeries, Jefferson wheel) at carved positions",
+  "verdict": "ELIMINATED",
+  "timestamp": "2026-12-09T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 -u scripts/polyalphabetic/e_m94_01_cylinder_strip_devices.py --run --out results/e_m94_01",
+  "exhaustion_key": "e_m94_01_cylinder_strip_devices"
+ },
+ {
+  "experiment": "E-WH",
+  "description": "Wheatstone cryptograph with any pair of disks",
+  "verdict": "ELIMINATED",
+  "timestamp": "2026-12-07T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 -u handoffs/claude_wh_checks.py",
+  "exhaustion_key": "e_wh_wheatstone_cryptograph_any_disks_derived_exclusion"
+ },
+ {
+  "experiment": "E-RB",
+  "description": "Ragbaby-type cipher (shift by word number and place in the word), any alphabet",
+  "verdict": "ELIMINATED",
+  "timestamp": "2026-12-07T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 -u handoffs/claude_rb.py --selftest --null --run",
+  "configs_tested": 296120448,
+  "exhaustion_key": "e_rb_ragbaby_type_word_progressive_shift_any_alphabet_derived_exclusion"
+ },
+ {
+  "experiment": "E-PADGRILLE-01",
+  "description": "Padding letters deleted from the cipher panel, the panel then laid over the alphabet chart",
+  "verdict": "ELIMINATED",
+  "timestamp": "2026-10-04T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 -u scripts/grille/e_padgrille_01_pad_removal_overlay.py --mode real --workers 22 --run-id clean_check",
+  "configs_tested": 416087,
+  "exhaustion_key": "e_padgrille_01_pad_removal_overlay"
+ },
+ {
+  "experiment": "E-PTAK",
+  "description": "Self-keying cipher (plaintext autokey) with a secret plaintext alphabet",
+  "verdict": "INCONCLUSIVE",
+  "timestamp": "2026-12-05T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 -u handoffs/claude_ptak.py --run --workers 22",
+  "exhaustion_key": "e_ptak_plaintext_autokey_secret_plaintext_alphabet"
+ },
+ {
+  "experiment": "E-FM",
+  "description": "Fractionated Morse with any secret alphabet, over 9,312 reading orders",
+  "verdict": "ELIMINATED",
+  "timestamp": "2026-12-09T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 -u handoffs/claude_fm_audit.py --workers 11",
+  "exhaustion_key": "claude_fm_any_alphabet_053"
+ },
+ {
+  "experiment": "F-QIII-OUTER-COLUMNAR-01",
+  "description": "Columnar transposition, then a K1/K2-style keyword-chart cipher, keys from a word list",
+  "verdict": "ELIMINATED",
+  "timestamp": "2026-06-17T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 -u scripts/campaigns/f_quagmire_iii_outer_columnar_inner_2026_06_17.py --full --skip-null --out results/k4_qiii_outer_col_inner",
+  "configs_tested": 569520,
+  "exhaustion_key": "f_quagmire_iii_outer_columnar_inner_2026_06_17"
+ }
+]

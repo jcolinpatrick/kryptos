@@ -9,7 +9,7 @@ how much resolving them would shrink the remaining search space.
 
 ### RQ-1: What is the cipher TYPE?
 
-**Current state**: (updated 2026-09-29) Unknown. In the standard letter-for-letter reading, no repeating key of any length from 1 to 26 fits the known letters, with either the standard alphabet or the KRYPTOS alphabet, and the key is not produced by any of the simple step-by-step formulas we tested (linear recurrences of order 1 to 8) on those alphabets. With one keyword-scrambled alphabet used on both sides (the way K1 and K2 used theirs), repeating keys of length 1 to 22, 24 and 25 are also ruled out, whatever that alphabet is; lengths 23 and 26 are not. Versions that use two different scrambled alphabets, or a Gromark cipher with keyed alphabets, are not yet ruled out in our published record. The 2026 program extended the negatives beyond the letter-for-letter reading: campaigns that first undo a rearrangement, or let the known words land anywhere (millions of configurations, each campaign checked against a chance baseline built the same way), found nothing. For the simple substitution + rearrangement + running-key family, the strongest detector we built could not tell real text from shuffled text at 97 letters (0 of 6 planted test cases detected), so that family stays open as a limit on what can be detected. [HYPOTHESIS] It may be position-dependent (not state-dependent) based on the K5 shared-positions inference, but this inference is unproven. (see `docs/kryptos_ground_truth.md` C5)
+**Current state**: (updated 2026-12-10) Unknown. In the standard letter-for-letter reading, no repeating key of any length from 1 to 26 fits the known letters, with either the standard alphabet or the KRYPTOS alphabet, and the key is not produced by any of the simple step-by-step formulas we tested (linear recurrences of order 1 to 8) on those alphabets. With one keyword-scrambled alphabet used on both sides (the way K1 and K2 used theirs), repeating keys of length 1 to 22, 24 and 25 are also ruled out, whatever that alphabet is; lengths 23 and 26 are not. With two different scrambled alphabets, 18 of the key lengths 1 to 26 (1 to 7, 9 to 12, 14, 15, 17, 18, 21, 22 and 25) are ruled out whatever the two alphabets; the other eight are not. A Gromark cipher (729 rule variants tested) is ruled out when one alphabet of any kind is used on both sides, and when one alphabet is the standard or KRYPTOS alphabet and the other is one of about 1.5 million keyword alphabets; it remains possible only with two different scrambled alphabets outside the lists tested. The 2026 program extended the negatives beyond the letter-for-letter reading: campaigns that first undo a rearrangement, or let the known words land anywhere (millions of configurations, each campaign checked against a chance baseline built the same way), found nothing. For the simple substitution + rearrangement + running-key family, the strongest detector we built could not tell real text from shuffled text at 97 letters (0 of 6 planted test cases detected), so that family stays open as a limit on what can be detected. [HYPOTHESIS] Sanborn is reported to have said that a fifth passage, K5, shares some coded words with K4 at the same positions. If so, the cipher may depend on position and not on earlier letters, but that inference is unproven. (see `docs/kryptos_ground_truth.md` C5)
 
 **What's been eliminated**:
 - Standard Vigenere with periodic key
@@ -109,7 +109,7 @@ how much resolving them would shrink the remaining search space.
 
 ## Tier 2: High Leverage (significant constraint on remaining space)
 
-### RQ-4: What is the role of "the point"?
+### RQ-4: In his August 2025 open letter Sanborn wrote "(CLUE) what's the point?" What is the role of "the point"?
 
 **Sanborn's clue**: "What's the point?" is deliberately embedded.
 
@@ -127,7 +127,7 @@ how much resolving them would shrink the remaining search space.
 
 ---
 
-### RQ-5: How do Sanborn's 1986 Egypt trip and the 1989 fall of the Berlin Wall figure in the solution?
+### RQ-5: Sanborn is reported to have said that K4's solution relates to two events, one tied to Egypt in 1986 and one to the fall of the Berlin Wall in 1989. How?
 
 **Sanborn's clue**: Two events are embedded in the solution.
 
@@ -144,7 +144,7 @@ how much resolving them would shrink the remaining search space.
 
 ---
 
-### RQ-6: What does "delivering a message" mean?
+### RQ-6: Sanborn is reported to have said that K4's theme involves "delivering a message". What does that mean?
 
 **Sanborn**: Codes are about "delivering a message."
 
@@ -178,7 +178,7 @@ how much resolving them would shrink the remaining search space.
 
 ## Tier 3: Moderate Leverage
 
-### RQ-8: Is the "change in methodology" from K3→K4 a specific technique?
+### RQ-8: How does K4's method differ from K3's?
 
 **Scheidt**: Intentional change, difficulty 9/10.
 
@@ -194,7 +194,7 @@ how much resolving them would shrink the remaining search space.
 
 ---
 
-### RQ-9: What is K5 and how does it relate to K4?
+### RQ-9: Sanborn is reported to have said that a fifth passage, K5, exists. How does it relate to K4?
 
 **Reported** (2025 reporting attributed to Sanborn; his August 2025 open letter says K4's riddle "will persist as K5"): K5 is 97 characters and shares some coded words at the same positions as K4.
 [HYPOTHESIS] This may suggest a position-dependent cipher, but it does not prove one, and it cannot be used to eliminate state-dependent ciphers (`docs/kryptos_ground_truth.md` C5).

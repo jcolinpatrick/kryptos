@@ -93,7 +93,7 @@ def test_bean_wrapper_passes_for_known_valid_keystream():
     """
     from kryptosbot.swing_k1_recovery import bean_filter, derive_keystream_ct97
     implied = derive_keystream_ct97(variant="vigenere", alphabet="AZ", null_positions=frozenset())
-    verdict = bean_filter(implied)
+    verdict = bean_filter(implied, "AZ")
     assert verdict.passed is True
 
 
@@ -101,14 +101,14 @@ def test_bean_wrapper_rejects_random_keystream():
     from kryptosbot.swing_k1_recovery import bean_filter
     # Crib positions populated with deliberately wrong values: all zeros
     implied = {p: 0 for p in range(21, 34)}
-    verdict = bean_filter(implied)
+    verdict = bean_filter(implied, "AZ")
     assert verdict.passed is False
 
 
 def test_bean_wrapper_returns_structured_verdict():
     from kryptosbot.swing_k1_recovery import bean_filter, BeanVerdict, derive_keystream_ct97
     implied = derive_keystream_ct97(variant="vigenere", alphabet="AZ", null_positions=frozenset())
-    verdict = bean_filter(implied)
+    verdict = bean_filter(implied, "AZ")
     assert isinstance(verdict, BeanVerdict)
     # All required positions populated, so the eq constraint MUST be checked.
     assert verdict.eq_checked >= 1
@@ -128,7 +128,7 @@ def test_bean_admission_rate_for_random_implied_is_low():
     crib_keys = list(range(21, 34)) + list(range(63, 74))
     for _ in range(trials):
         implied = {p: random.randint(0, 25) for p in crib_keys}
-        if bean_filter(implied).passed:
+        if bean_filter(implied, "AZ").passed:
             admits += 1
     # With 5000 random trials and admit rate ~1.7e-32, we expect zero admits.
     assert admits == 0

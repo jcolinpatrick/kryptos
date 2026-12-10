@@ -1,9 +1,23 @@
 {
   "schema_version": 1,
   "generated_on": "2026-06-09",
-  "purpose": "Canonical structured registry of major project claims. Seed set only — not every observation. Authoritative over informal prose in reports/ and historical snapshots. If a claim in this file conflicts with prose elsewhere in the repo, this file wins until a newer audit supersedes it.",
-  "classes": ["public_fact", "derived_fact", "internal_result", "hypothesis", "policy", "retired_claim", "historical_snapshot"],
-  "statuses": ["live", "provisional", "superseded", "retired", "disputed"],
+  "purpose": "Canonical structured registry of major project claims. Seed set only \u2014 not every observation. Authoritative over informal prose in reports/ and historical snapshots. If a claim in this file conflicts with prose elsewhere in the repo, this file wins until a newer audit supersedes it.",
+  "classes": [
+    "public_fact",
+    "derived_fact",
+    "internal_result",
+    "hypothesis",
+    "policy",
+    "retired_claim",
+    "historical_snapshot"
+  ],
+  "statuses": [
+    "live",
+    "provisional",
+    "superseded",
+    "retired",
+    "disputed"
+  ],
   "claims": [
     {
       "claim_id": "C-STATE-01",
@@ -11,7 +25,11 @@
       "class": "policy",
       "status": "live",
       "scope": "project-wide posture",
-      "depends_on": ["C-COMP-01", "C-BEAN-01", "C-PALETTE-01"],
+      "depends_on": [
+        "C-COMP-01",
+        "C-BEAN-01",
+        "C-PALETTE-01"
+      ],
       "supersedes": [],
       "superseded_by": [],
       "artifact": "MEMORY.md",
@@ -26,7 +44,9 @@
       "class": "internal_result",
       "status": "live",
       "scope": "carved CT, 97 chars, direct-positional crib mapping",
-      "depends_on": ["C-COMP-01"],
+      "depends_on": [
+        "C-COMP-01"
+      ],
       "supersedes": [],
       "superseded_by": [],
       "artifact": "reports/composition_campaign_v1.md, reports/composition_campaign_v2.md, reports/composition_campaign_v3.md",
@@ -52,14 +72,16 @@
     },
     {
       "claim_id": "C-BEAN-01",
-      "statement": "Within the analyzed cipher class — columnar widths {4,6,8,9} × {Vigenère, Beaufort, Variant Beaufort}, applied to the carved 97-character CT under direct positional crib mapping — the full 242-inequality Bean constraint is violated by every (column-ordering, variant) pair. As a consequence, the elimination is running-key-source-independent within that class: no running-key source text can produce a solution in that class, because the Bean pre-filter empties before any source is consulted.",
+      "statement": "[DISPUTED 2026-08-24 - Bean frame error] Within the analyzed cipher class \u2014 columnar widths {4,6,8,9} \u00d7 {Vigen\u00e8re, Beaufort, Variant Beaufort}, applied to the carved 97-character CT under direct positional crib mapping \u2014 the full 242-inequality Bean constraint is violated by every (column-ordering, variant) pair. As a consequence, the elimination is running-key-source-independent within that class: no running-key source text can produce a solution in that class, because the Bean pre-filter empties before any source is consulted.",
       "class": "internal_result",
-      "status": "live",
-      "scope": "columnar w∈{4,6,8,9} × additive Vig/Beau/VarBeau, carved CT, direct positional crib mapping. Does NOT cover: composed ciphers with an outer layer preceding the columnar step, non-additive keystreams, cipher classes that break direct positional crib mapping, or columnar widths outside {4,6,8,9}.",
+      "status": "disputed",
+      "scope": "columnar w\u2208{4,6,8,9} \u00d7 additive Vig/Beau/VarBeau, carved CT, direct positional crib mapping. Does NOT cover: composed ciphers with an outer layer preceding the columnar step, non-additive keystreams, cipher classes that break direct positional crib mapping, or columnar widths outside {4,6,8,9}. || RETRACTION: the 242-inequality pre-filter that empties this class was applied across a transposition, where the frozen sets do not hold. Measured: f_final_checklist_c1_c2 scanned 0 offsets; f_archive_col_notation_v1 w4 gives 72/72 PASS when Bean is re-derived, against a recorded 0/72.",
       "depends_on": [],
-      "supersedes": ["E-FRAC-49"],
+      "supersedes": [
+        "E-FRAC-49"
+      ],
       "superseded_by": [],
-      "artifact": "docs/elimination_tiers.md (Tier 1 rows for w4, w6/8/9, scope-corrected 2026-04-09); docs/exhaustion_certificate_2026_04_08.md §4-5 (scope-corrected 2026-04-09)",
+      "artifact": "docs/elimination_tiers.md (Tier 1 rows for w4, w6/8/9, scope-corrected 2026-04-09); docs/exhaustion_certificate_2026_04_08.md \u00a74-5 (scope-corrected 2026-04-09)",
       "repro_reference": "scripts/campaigns/f_final_checklist_c1_c2.py",
       "owner_doc": "docs/elimination_tiers.md",
       "red_team_status": "independently re-verified 2026-04-09 from fresh interpreter; wording scope-corrected 2026-04-09 to close AUDIT-1",
@@ -71,7 +93,9 @@
       "class": "policy",
       "status": "live",
       "scope": "project priority, not a cryptanalytic statement",
-      "depends_on": ["C-BEAN-01"],
+      "depends_on": [
+        "C-BEAN-01"
+      ],
       "supersedes": [],
       "superseded_by": [],
       "artifact": "docs/exhaustion_audit_2026_04_08.md, feedback_red_team_before_swings.md",
@@ -97,9 +121,9 @@
     },
     {
       "claim_id": "C-AUTOKEY-01",
-      "statement": "All autokey variants (Vigenère-autokey, Beaufort-autokey, CT-autokey-Vigenère, CT-autokey-Beaufort, Quagmire-II-autokey) are structurally impossible on K4 under the direct-positional crib mapping.",
-      "class": "internal_result",
-      "status": "live",
+      "statement": "The unbounded direct-position autokey exclusion is retired. A finite negative requires explicit primer bounds, alphabet and update rule; the old blanket DO NOT re-test instruction is withdrawn.",
+      "class": "retired_claim",
+      "status": "retired",
       "scope": "single-layer autokey under direct-positional crib mapping",
       "depends_on": [],
       "supersedes": [],
@@ -108,16 +132,19 @@
       "repro_reference": "crib-feedback contradiction proof",
       "owner_doc": "docs/elimination_tiers.md",
       "red_team_status": "accepted",
-      "notes": "Does not eliminate autokey as one layer of a multi-layer construction. DO NOT re-test under the direct-positional mapping."
+      "notes": "Corrected 2026-12-02; see docs/audits/k4_evidence_corrections_20261202.md. Prior scope/ceilings were superseded in prose on 2026-08-25.",
+      "historical_statement": "All autokey variants (Vigen\u00e8re-autokey, Beaufort-autokey, CT-autokey-Vigen\u00e8re, CT-autokey-Beaufort, Quagmire-II-autokey) are structurally impossible on K4 under the direct-positional crib mapping."
     },
     {
       "claim_id": "C-EFRAC54-01",
-      "statement": "The E-FRAC-54 joint detector (mono→trans→running-key) uses a quadgram-based score that is provably unable to beat FM-1 (Markov-3 adversarial null) at n=97. Therefore no search over this scorer can clear FM-1 regardless of search engineering.",
+      "statement": "The E-FRAC-54 joint detector (mono\u2192trans\u2192running-key) uses a quadgram-based score that is provably unable to beat FM-1 (Markov-3 adversarial null) at n=97. Therefore no search over this scorer can clear FM-1 regardless of search engineering.",
       "class": "internal_result",
       "status": "live",
       "scope": "E-FRAC-54 detector + any search built on top of its _score_nats",
       "depends_on": [],
-      "supersedes": ["E-FRAC-54 search_fn engineering proposal"],
+      "supersedes": [
+        "E-FRAC-54 search_fn engineering proposal"
+      ],
       "superseded_by": [],
       "artifact": "src/kryptos/detectors/efrac54_joint.py; tests/test_efrac54_detector.py (FM-1 certification); results/efrac54_joint_gonogo_2026_06_06.json; results/efrac54_joint_coldstart_gonogo_2026_06_06.json; docs/campaigns/mono_trans_runkey_detector_2026_06_06.md",
       "repro_reference": "tests/test_efrac54_detector.py (FM-1 certification)",
@@ -142,7 +169,7 @@
     },
     {
       "claim_id": "C-RED-01",
-      "statement": "Any Opus-compute swing of estimated cost ≥$25 must be red-teamed before pitching. Pattern-matching plausibility is not tractability analysis.",
+      "statement": "Any Opus-compute swing of estimated cost \u2265$25 must be red-teamed before pitching. Pattern-matching plausibility is not tractability analysis.",
       "class": "policy",
       "status": "live",
       "scope": "compute budget discipline",
@@ -163,7 +190,10 @@
       "scope": "historical strategy narratives",
       "depends_on": [],
       "supersedes": [],
-      "superseded_by": ["C-STATE-01", "C-STATE-02"],
+      "superseded_by": [
+        "C-STATE-01",
+        "C-STATE-02"
+      ],
       "artifact": "reports/final_synthesis.md, docs/history/status_report_2026_03_22.md",
       "repro_reference": null,
       "owner_doc": "docs/history/README.md",
@@ -172,11 +202,16 @@
     },
     {
       "claim_id": "C-BRIDGE-01",
-      "statement": "Real-K4 LLM↔HCC interpretive bridge campaign 001 (Team-of-Rivals, 31 packs, 1730 specs) closed null_level on 2026-04-30. Max crib 5/24, expected null max 5.35, p(max>=5)=0.965, no top-20 candidate passed Bean or had ngram>0. Tested seven hypothesis families (F1 public-crib geometry, F2 Sanborn/Scheidt two-systems, F3 Stehle anomaly, F4 BCL Beaufort, F5 width-21 bigrams, F6 NDYAHR/YAR shifts, F7 K2/K3 analogy); no signal under campaign_001 encoding for any family.",
+      "statement": "Real-K4 LLM\u2194HCC interpretive bridge campaign 001 (Team-of-Rivals, 31 packs, 1730 specs) closed null_level on 2026-04-30. Max crib 5/24, expected null max 5.35, p(max>=5)=0.965, no top-20 candidate passed Bean or had ngram>0. Tested seven hypothesis families (F1 public-crib geometry, F2 Sanborn/Scheidt two-systems, F3 Stehle anomaly, F4 BCL Beaufort, F5 width-21 bigrams, F6 NDYAHR/YAR shifts, F7 K2/K3 analogy); no signal under campaign_001 encoding for any family.",
       "class": "internal_result",
       "status": "live",
       "scope": "real-K4 interpretive bridge audit, raw 97-char carved CT, direct-positional crib mapping, the seven family encodings authored in campaign_001",
-      "depends_on": ["C-STATE-01", "C-STATE-02", "C-COMP-01", "C-SANBORN-01"],
+      "depends_on": [
+        "C-STATE-01",
+        "C-STATE-02",
+        "C-COMP-01",
+        "C-SANBORN-01"
+      ],
       "supersedes": [],
       "superseded_by": [],
       "artifact": "data/real_k4_pseudo_clue_packs/campaign_001_team_of_rivals/CLOSURE.md, data/real_k4_pseudo_clue_packs/campaign_001_team_of_rivals/README.md, results/real_k4_hcc_bridge_audit/campaign_001_team_of_rivals.json",
@@ -185,13 +220,76 @@
       "red_team_status": "campaign closure self-audit; no rival panel commissioned (closure is a null result, not a positive promotion)",
       "notes": "The bridge pipeline is validated. The seven family encodings produced no signal at this search breadth. This rejects the encodings, NOT the families. Future packs must meet the stricter admission standard at docs/REAL_K4_PSEUDO_CLUE_PACK_ADMISSION.md. Per-family rollup table lives in CLOSURE.md.",
       "per_family_rollup": [
-        {"family": "F1", "name": "public crib geometry (BERLIN/CLOCK, EAST/NORTHEAST as keys)", "n_packs": 5, "n_specs": 204, "max_crib": 4, "bean_pass_any": false, "ngram_gt_zero_any": false, "disposition": "no signal under campaign_001 encoding"},
-        {"family": "F2", "name": "Sanborn/Scheidt two-systems / masked-English (Tier-3 hearsay)", "n_packs": 5, "n_specs": 630, "max_crib": 4, "bean_pass_any": false, "ngram_gt_zero_any": false, "disposition": "no signal under campaign_001 encoding"},
-        {"family": "F3", "name": "Stehle anomaly (+5 / spacing-4)", "n_packs": 4, "n_specs": 103, "max_crib": 3, "bean_pass_any": false, "ngram_gt_zero_any": false, "disposition": "no signal under campaign_001 encoding"},
-        {"family": "F4", "name": "BCL Beaufort (post-retired-palette policy)", "n_packs": 4, "n_specs": 60, "max_crib": 3, "bean_pass_any": false, "ngram_gt_zero_any": false, "disposition": "no signal under campaign_001 encoding"},
-        {"family": "F5", "name": "width-21 vertical bigrams (and post-null w10/w17)", "n_packs": 5, "n_specs": 252, "max_crib": 4, "bean_pass_any": false, "ngram_gt_zero_any": false, "disposition": "no signal under campaign_001 encoding"},
-        {"family": "F6", "name": "NDYAHR / YAR shifted-letter", "n_packs": 4, "n_specs": 391, "max_crib": 3, "bean_pass_any": false, "ngram_gt_zero_any": false, "disposition": "no signal under campaign_001 encoding"},
-        {"family": "F7", "name": "K2/K3 provenance analogy (PALIMPSEST/ABSCISSA/KRYPTOS, K3 widths)", "n_packs": 4, "n_specs": 90, "max_crib": 5, "bean_pass_any": false, "ngram_gt_zero_any": false, "disposition": "no signal under campaign_001 encoding"}
+        {
+          "family": "F1",
+          "name": "public crib geometry (BERLIN/CLOCK, EAST/NORTHEAST as keys)",
+          "n_packs": 5,
+          "n_specs": 204,
+          "max_crib": 4,
+          "bean_pass_any": false,
+          "ngram_gt_zero_any": false,
+          "disposition": "no signal under campaign_001 encoding"
+        },
+        {
+          "family": "F2",
+          "name": "Sanborn/Scheidt two-systems / masked-English (Tier-3 hearsay)",
+          "n_packs": 5,
+          "n_specs": 630,
+          "max_crib": 4,
+          "bean_pass_any": false,
+          "ngram_gt_zero_any": false,
+          "disposition": "no signal under campaign_001 encoding"
+        },
+        {
+          "family": "F3",
+          "name": "Stehle anomaly (+5 / spacing-4)",
+          "n_packs": 4,
+          "n_specs": 103,
+          "max_crib": 3,
+          "bean_pass_any": false,
+          "ngram_gt_zero_any": false,
+          "disposition": "no signal under campaign_001 encoding"
+        },
+        {
+          "family": "F4",
+          "name": "BCL Beaufort (post-retired-palette policy)",
+          "n_packs": 4,
+          "n_specs": 60,
+          "max_crib": 3,
+          "bean_pass_any": false,
+          "ngram_gt_zero_any": false,
+          "disposition": "no signal under campaign_001 encoding"
+        },
+        {
+          "family": "F5",
+          "name": "width-21 vertical bigrams (and post-null w10/w17)",
+          "n_packs": 5,
+          "n_specs": 252,
+          "max_crib": 4,
+          "bean_pass_any": false,
+          "ngram_gt_zero_any": false,
+          "disposition": "no signal under campaign_001 encoding"
+        },
+        {
+          "family": "F6",
+          "name": "NDYAHR / YAR shifted-letter",
+          "n_packs": 4,
+          "n_specs": 391,
+          "max_crib": 3,
+          "bean_pass_any": false,
+          "ngram_gt_zero_any": false,
+          "disposition": "no signal under campaign_001 encoding"
+        },
+        {
+          "family": "F7",
+          "name": "K2/K3 provenance analogy (PALIMPSEST/ABSCISSA/KRYPTOS, K3 widths)",
+          "n_packs": 4,
+          "n_specs": 90,
+          "max_crib": 5,
+          "bean_pass_any": false,
+          "ngram_gt_zero_any": false,
+          "disposition": "no signal under campaign_001 encoding"
+        }
       ]
     },
     {
@@ -200,7 +298,11 @@
       "class": "internal_result",
       "status": "live",
       "scope": "real-K4 interpretive bridge audit, raw 97-char carved CT, direct-positional crib mapping, three admission-gated tightened encodings",
-      "depends_on": ["C-BRIDGE-01", "C-STATE-01", "C-COMP-01"],
+      "depends_on": [
+        "C-BRIDGE-01",
+        "C-STATE-01",
+        "C-COMP-01"
+      ],
       "supersedes": [],
       "superseded_by": [],
       "artifact": "data/real_k4_pseudo_clue_packs/campaign_002_admission_gated_micro/CLOSURE.md, data/real_k4_pseudo_clue_packs/campaign_002_admission_gated_micro/README.md, results/real_k4_hcc_bridge_audit/campaign_002_admission_gated_micro.json",
@@ -209,9 +311,36 @@
       "red_team_status": "campaign closure self-audit; admission validator (scripts/_infra/validate_pseudo_clue_pack_admission.py) cleared all three packs before dispatch",
       "notes": "First campaign run under the admission standard at docs/REAL_K4_PSEUDO_CLUE_PACK_ADMISSION.md. The admission-gated micro-campaign approach is validated end-to-end: 30 specs in 0.2s, clean null with zero false-promotion risk. The unfired side-effect predictions are preserved for any future tighter pack that produces a candidate above the activation gate. Rejects the encodings, NOT the families.",
       "per_pack_rollup": [
-        {"pack_id": "tor-002-01-stehle-lesson019-tightened", "tightens": "F3-31", "provenance": "E0a Stehle + BERLIN crib", "mechanism": "LESSON-019 (caesar+columnar+route_boustrophedon), shift=5 width=4 keyword=BERLIN", "n_specs": 12, "max_crib": 1, "side_effect_predicted": "bean_passed=True at crib_score>=12", "side_effect_outcome": "unfired"},
-        {"pack_id": "tor-002-02-width21-route-boustrophedon-tightened", "tightens": "F5-51", "provenance": "E0e width-21 + BERLIN crib", "mechanism": "route_boustrophedon + vigenere, width=21 keyword=BERLIN", "n_specs": 12, "max_crib": 1, "side_effect_predicted": "ngram_score>=-8 at crib_score>=12", "side_effect_outcome": "unfired"},
-        {"pack_id": "tor-002-03-bcl-variant-beaufort-kryptos-tightened", "tightens": "F4-43", "provenance": "E0b KRYPTOS-distance + KRYPTOS keyword", "mechanism": "columnar + variant_beaufort, single keyword KRYPTOS", "n_specs": 6, "max_crib": 1, "side_effect_predicted": "bean_passed=True at crib_score>=12", "side_effect_outcome": "unfired"}
+        {
+          "pack_id": "tor-002-01-stehle-lesson019-tightened",
+          "tightens": "F3-31",
+          "provenance": "E0a Stehle + BERLIN crib",
+          "mechanism": "LESSON-019 (caesar+columnar+route_boustrophedon), shift=5 width=4 keyword=BERLIN",
+          "n_specs": 12,
+          "max_crib": 1,
+          "side_effect_predicted": "bean_passed=True at crib_score>=12",
+          "side_effect_outcome": "unfired"
+        },
+        {
+          "pack_id": "tor-002-02-width21-route-boustrophedon-tightened",
+          "tightens": "F5-51",
+          "provenance": "E0e width-21 + BERLIN crib",
+          "mechanism": "route_boustrophedon + vigenere, width=21 keyword=BERLIN",
+          "n_specs": 12,
+          "max_crib": 1,
+          "side_effect_predicted": "ngram_score>=-8 at crib_score>=12",
+          "side_effect_outcome": "unfired"
+        },
+        {
+          "pack_id": "tor-002-03-bcl-variant-beaufort-kryptos-tightened",
+          "tightens": "F4-43",
+          "provenance": "E0b KRYPTOS-distance + KRYPTOS keyword",
+          "mechanism": "columnar + variant_beaufort, single keyword KRYPTOS",
+          "n_specs": 6,
+          "max_crib": 1,
+          "side_effect_predicted": "bean_passed=True at crib_score>=12",
+          "side_effect_outcome": "unfired"
+        }
       ]
     },
     {
@@ -220,7 +349,11 @@
       "class": "internal_result",
       "status": "live",
       "scope": "current research state of the real-K4 interpretive bridge campaign line; not a project-wide policy",
-      "depends_on": ["C-BRIDGE-01", "C-BRIDGE-02", "C-STATE-01"],
+      "depends_on": [
+        "C-BRIDGE-01",
+        "C-BRIDGE-02",
+        "C-STATE-01"
+      ],
       "supersedes": [],
       "superseded_by": [],
       "artifact": "docs/REAL_K4_EVIDENCE_GAP_REGISTER.md, docs/REAL_K4_PSEUDO_CLUE_PACK_ADMISSION.md",
@@ -235,7 +368,11 @@
       "class": "internal_result",
       "status": "live",
       "scope": "research governance for the real-K4 interpretive bridge campaign line; not a project-wide policy",
-      "depends_on": ["C-SANBORN-01", "C-BRIDGE-01", "C-BRIDGE-02"],
+      "depends_on": [
+        "C-SANBORN-01",
+        "C-BRIDGE-01",
+        "C-BRIDGE-02"
+      ],
       "supersedes": [],
       "superseded_by": [],
       "artifact": "docs/REAL_K4_EVIDENCE_GAP_REGISTER.md, docs/REAL_K4_PSEUDO_CLUE_PACK_ADMISSION.md",
@@ -250,29 +387,38 @@
       "class": "internal_result",
       "status": "live",
       "scope": "5 W-anchored CT-side permutations x 3 additive variants x 2 alphabets x 719 thematic keywords (21,570 configurations) on carved 97-char CT under direct positional crib mapping. Does NOT cover: source-constrained long-key/running-key second layers, non-additive substitution systems (Quagmire, Polybius/fractionation, ADFGVX, autokey), multi-layer constructions, untested W-anchored geometries (sliding windows, asymmetric exchanges, partial reflections without fixed-point preservation), or physical/installation use of W's.",
-      "depends_on": ["C-COMP-01", "C-STATE-01", "C-STATE-02"],
+      "depends_on": [
+        "C-COMP-01",
+        "C-STATE-01",
+        "C-STATE-02"
+      ],
       "supersedes": [],
       "superseded_by": [],
       "artifact": "reports/w_anchor_reversal_bounded_negative_2026_04_30.md, results/w_anchor_reversal_v1/sweep_results.json",
       "repro_reference": "PYTHONPATH=src python3 -u scratch/w_swap_seg_order_thematic_sweep.py",
       "owner_doc": "reports/w_anchor_reversal_bounded_negative_2026_04_30.md",
       "red_team_status": "deterministic rerun on 2026-04-30 reproduced original result exactly (21,570 configs, 0 STORE, best 6/24 = SEG_ORDER_W_LED + FACADE + VIG + AZ); per-cell bests bit-identical",
-      "notes": "Allowed downstream uses: summary, prompt context, duplicate-avoidance / ranking-down feature, bounded elimination basis WITHIN the tested family only. NOT to be used as: hard global constraint, tier-1 elimination, basis to deprioritize the W-as-structural-anchor hypothesis at large. Complementary to project_w_anchor_hypothesis_eliminated_2026_04_29 (memory) which addresses W-as-cipher-event substitution mechanisms — this entry covers W-as-CT-permutation-anchor with simple keyword substitution, a different mechanism family. Do-not-revive policy: arbitrary W-anchored single-keyword additive sweeps and broader keyword-list enlargement (e.g. english.txt) without source provenance are decided no-go until new provenance-grade evidence motivates a specific source corpus. Single residual admissible follow-up: source-constrained long-key/running-key after SEG_ORDER_IMAGE or other W-anchored transform IF the key/source corpus is independently motivated by Sanborn / Kryptos archival provenance."
+      "notes": "Allowed downstream uses: summary, prompt context, duplicate-avoidance / ranking-down feature, bounded elimination basis WITHIN the tested family only. NOT to be used as: hard global constraint, tier-1 elimination, basis to deprioritize the W-as-structural-anchor hypothesis at large. Complementary to project_w_anchor_hypothesis_eliminated_2026_04_29 (memory) which addresses W-as-cipher-event substitution mechanisms \u2014 this entry covers W-as-CT-permutation-anchor with simple keyword substitution, a different mechanism family. Do-not-revive policy: arbitrary W-anchored single-keyword additive sweeps and broader keyword-list enlargement (e.g. english.txt) without source provenance are decided no-go until new provenance-grade evidence motivates a specific source corpus. Single residual admissible follow-up: source-constrained long-key/running-key after SEG_ORDER_IMAGE or other W-anchored transform IF the key/source corpus is independently motivated by Sanborn / Kryptos archival provenance."
     },
     {
       "claim_id": "C-KEYTAPE-M2M5-01",
       "statement": "Swing K-1: the key_tape M2..M5 keystream-recovery campaign on the real K4 cribs closed null_level on 2026-05-11. 30,696 configurations were evaluated across the preregistered tier-1 mask universe (M2..M5 mechanisms x three additive variants {Vigenere, Beaufort, Variant Beaufort} x two alphabets {AZ, KA} x 341 parametric masks), 15,336 were Bean-admitted (~50%, structurally consistent with the AZ alphabet path passing crib-valid keystreams and KA failing), and 0 candidates reached the structure-channel promotion gate (S1 source-text match >=24, S2 keyword expansion >=8, S3 generator strength >=0.95). Tier B exploratory hits: 0. The p<=1e-6 null-calibration threshold was not invoked because no candidate fired the structure gate; null_calibration.json records method=\"not_run_no_promotion_candidates\". Bounded null verdict within the tier-1 universe; NOT a global key_tape elimination.",
       "class": "internal_result",
-      "status": "live",
+      "status": "provisional",
       "scope": "tier_1_masks_only: preregistered tier-1 mask universe (universe_hash e6c61157db433da121113ab82b86e3f3893116e559857a8bc5ba253836f470fe) covering M2..M5 keystream-recovery mechanisms x {Vigenere, Beaufort, Variant Beaufort} x {AZ, KA} x 341 parametric masks on the carved 97-char K4 CT under direct positional crib mapping. Does NOT cover: tier 2 geometry-derived masks, M4/M5 with consume null_rule, alternate PT-length hypotheses (anything other than 73/97), multi-layer constructions wrapping key_tape, non-additive substitution systems, or source-text corpora outside the tier-1 manifest.",
-      "depends_on": ["C-STATE-01", "C-STATE-02", "C-COMP-01", "C-AUTOKEY-01"],
+      "depends_on": [
+        "C-STATE-01",
+        "C-STATE-02",
+        "C-COMP-01",
+        "C-AUTOKEY-01"
+      ],
       "supersedes": [],
       "superseded_by": [],
       "artifact": "analysis_runs/key_tape_m2_m5_2026_05_11/ (manifest.json, configs.jsonl, admitted_keystreams.jsonl, null_calibration.json, verdict.md)",
       "repro_reference": "docs/superpowers/specs/2026-05-11-key-tape-m2-m5-keystream-recovery-design.md; docs/superpowers/plans/2026-05-11-swing-k1-key-tape-m2-m5.md; kernel_commit a300833d8b66182f279d84dfc55ed383dac54366; universe_hash pinned by tests/test_universe_hash_pinned_exact_value (committed at a3aa443)",
       "owner_doc": "docs/superpowers/plans/2026-05-11-swing-k1-key-tape-m2-m5.md",
       "red_team_status": "preregistered design with pinned universe hash and pinned kernel_commit; full sweep completed in 266 seconds on 24 workers; manifest universe_hash matches preregistered pin",
-      "notes": "Evidence: null_at_p_le_1e-6 (vacuous - structure gate never fired, so the p-value threshold was not actually exercised). Non-claim banner: K4 is NOT proven impossible by this verdict. The verdict rejects the preregistered tier-1 mask universe under M2..M5 at the structure-channel promotion gate. Tier 2 geometry-derived masks, M4/M5 with consume null_rule, and PT-length hypotheses other than 73/97 remain untested under this design. Per-configuration summary: total_configs_evaluated=30696, bean_admitted=15336, promotion_eligible=0, tier_b_hits=0, elapsed_seconds=266. The Bean admit rate (~50%) is the AZ-alphabet path passing while KA fails - structurally expected, not a finding.",
+      "notes": "Evidence: null_at_p_le_1e-6 (vacuous - structure gate never fired, so the p-value threshold was not actually exercised). Non-claim banner: K4 is NOT proven impossible by this verdict. The verdict rejects the preregistered tier-1 mask universe under M2..M5 at the structure-channel promotion gate. Tier 2 geometry-derived masks, M4/M5 with consume null_rule, and PT-length hypotheses other than 73/97 remain untested under this design. Per-configuration summary: total_configs_evaluated=30696, bean_admitted=15336, promotion_eligible=0, tier_b_hits=0, elapsed_seconds=266. The Bean admit rate (~50%) is the AZ-alphabet path passing while KA fails - structurally expected, not a finding. AUDIT (2026-09-28, docs/audits/bean_alphabet_audit_2026_09_28.md): (1) Bean ALPHABET defect: the frozen AZ-derived Bean gate rejected all 14,325 KA CT97 configs, so the KA half was untested; fixed at 2ff14ddd (alphabet-aware gate; AZ arm byte-identical, 0 mismatches on 15,348 rows) and the KA arm re-run under the pinned universe hash (/data/kryptos/analysis_runs/key_tape_m2_m5_ka_correction_2026_09_29/): 14,745/15,348 KA admitted (all 603 rejections are M3 CT73-frame artifacts), 3 distinct full keystreams, S1/S2/S3 0 hits, NULL_LEVEL. Corrected universe admission: 29,593/30,696 (AZ 14,848 + KA 14,745); the '15,336 admitted ... KA failing' figure and its 'structurally expected' explanation were artifacts. For correctly framed configs the Bean gate is vacuous. (2) POWER DEFECT (implementer + independent reviewer): every structure channel runs on the gap-collapsed 24-value sequence and ignores the 33->63 positional gap. S1 missed a real direct-frame AZ running key from a Tier A text at 3/3 offsets; S3 detected crib-sampled periodic keys in only 0-2 of 50 trials at p 4-12; S1/S2/S4 are AZ-indexed, so KA running keys/keywords were never tested. This null therefore carries little evidential weight against running keys in either arm. Status lowered live -> provisional pending a structure-suite power fix; Colin to decide whether to mark disputed. Artifact list is stale: the original run dir now holds only manifest.json, configs.jsonl, admitted_keystreams.jsonl.",
       "campaign_summary": {
         "total_configs_evaluated": 30696,
         "bean_admitted": 15336,
@@ -292,7 +438,9 @@
       "class": "retired_claim",
       "status": "live",
       "scope": "Single script and its 2026-03-16 result artifact. Retracts the SIGNAL label only; does NOT eliminate Model B running-key as a hypothesis class.",
-      "depends_on": ["C-EFRAC54-01"],
+      "depends_on": [
+        "C-EFRAC54-01"
+      ],
       "supersedes": [],
       "superseded_by": [],
       "artifact": "results/e_model_b_running_key_sa.json (verdict_history field); scripts/running_key/e_model_b_running_key_sa.py (verdict-emit logic patched 2026-05-15)",
@@ -303,7 +451,7 @@
     },
     {
       "claim_id": "C-AUTOKEY-K4-EMIT-01",
-      "statement": "The BREAKTHROUGH verdict emitted by scripts/grille/e_autokey_k4.py is retracted. Top-10 hits in the 2026-03 result artifact are ten copies of the same primer at primer_len 76..85, with plaintext = 'A' x 21 + 'EASTNORTHEAST' + 'A' x 29 + 'BERLINCLOCK' + 'A' x 24 and bean=False for every hit. The score 24/24 is a degenerate consequence of a primer that hardcodes the crib substrings; no decryption is occurring. Additionally, all autokey variants (Vigenere, Beaufort, Variant Beaufort, ciphertext-autokey) are Tier-1 eliminated on K4 under direct positional crib mapping by structural proof (PT-max 16/24, CT-max 21/24); see CLAUDE.md DO-NOT-TEST list and docs/elimination_tiers.md. The verdict-emit logic was patched 2026-05-15 to require bean_passed=True before BREAKTHROUGH/SIGNAL/INTERESTING labels; high-score non-bean hits now degrade to NOISE_RELABELED.",
+      "statement": "The BREAKTHROUGH verdict emitted by scripts/grille/e_autokey_k4.py is retracted. Top-10 hits in the 2026-03 result artifact are ten copies of the same primer at primer_len 76..85, with plaintext = 'A' x 21 + 'EASTNORTHEAST' + 'A' x 29 + 'BERLINCLOCK' + 'A' x 24 and bean=False for every hit. The score 24/24 is a degenerate consequence of a primer that hardcodes the crib substrings; no decryption is occurring. The unbounded autokey-elimination argument formerly appended here is withdrawn.",
       "class": "retired_claim",
       "status": "live",
       "scope": "Single script and its result artifact. Retracts the BREAKTHROUGH label and patches the verdict-emit gate. Does NOT add a new elimination; the autokey class was already Tier-1 eliminated.",
@@ -314,7 +462,8 @@
       "repro_reference": "Inspect top_10[*].pt in results/e_autokey_k4.json: every entry is 'A'*21 + 'EASTNORTHEAST' + 'A'*29 + 'BERLINCLOCK' + 'A'*24 with bean=False. The primer trivially contains the cribs as substrings; score 24/24 is not decryption.",
       "owner_doc": "docs/claims_registry.json",
       "red_team_status": "self-evident from artifact inspection",
-      "notes": "Two independent reasons the verdict is wrong: (1) the primer encodes the cribs as substrings, so 24/24 is a tautology, not a decrypt; (2) the cipher class is Tier-1 eliminated. A correct script for this hypothesis class would (a) require bean_passed before promotion, (b) reject primers that contain the crib substrings, and (c) acknowledge that any positive result must overturn the existing structural proof."
+      "notes": "The crib-pasted output remains invalid solution evidence. Bean/crib fit is not an independent solve test, and no global autokey exclusion is asserted.",
+      "historical_statement": "The BREAKTHROUGH verdict emitted by scripts/grille/e_autokey_k4.py is retracted. Top-10 hits in the 2026-03 result artifact are ten copies of the same primer at primer_len 76..85, with plaintext = 'A' x 21 + 'EASTNORTHEAST' + 'A' x 29 + 'BERLINCLOCK' + 'A' x 24 and bean=False for every hit. The score 24/24 is a degenerate consequence of a primer that hardcodes the crib substrings; no decryption is occurring. Additionally, all autokey variants (Vigenere, Beaufort, Variant Beaufort, ciphertext-autokey) are Tier-1 eliminated on K4 under direct positional crib mapping by structural proof (PT-max 16/24, CT-max 21/24); see CLAUDE.md DO-NOT-TEST list and docs/elimination_tiers.md. The verdict-emit logic was patched 2026-05-15 to require bean_passed=True before BREAKTHROUGH/SIGNAL/INTERESTING labels; high-score non-bean hits now degrade to NOISE_RELABELED."
     },
     {
       "claim_id": "C-BCLOCK-ROUTE-EMIT-01",
@@ -337,7 +486,9 @@
       "class": "internal_result",
       "status": "live",
       "scope": "kryptosbot dispatcher real-K4 scoring (_score_real_k4_candidate / _evaluate_one) under crib_alignment=post_transposition, plus the trust status of all pre-2026-06-07 bean_passed values for non-direct additive candidates. Does NOT change direct_positional (carved CT IS the correct frame there) or free (Bean stays N/A). Crib-scoring was never affected: free routes to score_candidate_free; post_transposition crib-scoring is anchored after the route is physically undone.",
-      "depends_on": ["C-BEAN-01"],
+      "depends_on": [
+        "C-BEAN-01"
+      ],
       "supersedes": [],
       "superseded_by": [],
       "artifact": "results/bean_frame_fix_audit/ (FINAL.md, PATCHSET_MANIFEST.md, c6_replay.json); kryptosbot/tests/test_post_transposition_bean_frame.py",
@@ -345,6 +496,36 @@
       "owner_doc": "docs/methodological_audits.md (AUDIT-5)",
       "red_team_status": "AUDIT-5 closed 2026-06-07 after fix + contamination audit; 13 known-answer tests including the crux invariant (one candidate PT receives opposite Bean verdicts purely by frame)",
       "notes": "Forward rule: any new non-direct (reordering-bearing) additive campaign must rely on the dispatcher's post_transposition path or recompute Bean with bean_frame_ct; never read Bean off the carved CT for a reordered candidate. The pre-fix statement that crib_alignment=\"free\"/\"post_transposition\" is not honored by the real-K4 scorer (e.g. results/final_k4_goal/FINAL_REPORT.md section 6.1) is STALE; see the AUDIT-5 resolution in docs/methodological_audits.md for the precise current state. Standalone non-direct closures did not gate on the dispatcher Bean (Carter Vol.1 2026-06-05 gates on score_candidate(...).crib_score only; the C6 sweep declared bean_inapplicable_by_construction), so no historical real-K4 closure verdict was affected. The mis-framed Bean never flipped a closure verdict; the repo is safe for future non-direct additive campaigns because a future candidate reaching crib>=18 will now receive a correctly-framed Bean verdict."
+    },
+    {
+      "claim_id": "C-FRAC35-AUDIT-20261201",
+      "statement": "E-FRAC-35 universal exclusion is invalidated: frozen direct-frame Bean constraints do not constrain arbitrary transposition-bearing periodic keys. The legacy executable is disabled in the isolated audit patch.",
+      "class": "retired_claim",
+      "status": "retired",
+      "scope": "Only exclusions supported by E-FRAC-35; independent direct-frame and correctly remapped results are untouched.",
+      "depends_on": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "artifact": "/home/cpatrick/kryptos/analysis_runs/k4_exclusion_audit_20261201/controls.json",
+      "repro_reference": "See analysis_runs/k4_exclusion_audit_20261201/COMMANDS.sh",
+      "owner_doc": "docs/elimination_tiers.md",
+      "red_team_status": "Offline controls; correction applied locally 2026-12-02, not operator attestation.",
+      "notes": "Historical outputs preserved; correction manifest and runtime claims updated 2026-12-02. No target campaign."
+    },
+    {
+      "claim_id": "C-FRAC55-AUDIT-20261201",
+      "statement": "E-FRAC-55 gap-closed exclusion is invalidated: Phase-1 rejects exact planted solutions at every tested width 6/8/9 and period 8/13/16. Historical bounded_null metadata is not sufficient exclusion evidence.",
+      "class": "retired_claim",
+      "status": "retired",
+      "scope": "The Phase-1-discarded column orders at widths 6/8/9 and periods 8/13/16; prior admitted-subset observations are not disproved, but their original run is unbound.",
+      "depends_on": [],
+      "supersedes": [],
+      "superseded_by": [],
+      "artifact": "/home/cpatrick/kryptos/analysis_runs/k4_exclusion_audit_20261201/controls.json",
+      "repro_reference": "See analysis_runs/k4_exclusion_audit_20261201/COMMANDS.sh",
+      "owner_doc": "docs/elimination_tiers.md",
+      "red_team_status": "Offline controls; correction applied locally 2026-12-02, not operator attestation.",
+      "notes": "Historical outputs preserved; correction manifest and runtime claims updated 2026-12-02. No target campaign."
     }
   ]
 }

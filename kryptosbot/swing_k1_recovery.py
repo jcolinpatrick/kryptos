@@ -2,15 +2,23 @@
 
 CT97 path (M2 / M4 / M5): cribs stay at their disclosed positions.
 CT73 path (M3): cribs re-project after null extraction; see derive_keystream_ct73.
+
+The Bean gate is alphabet-aware (fix 2026-09-29): the constraint sets are
+derived with ``derive_bean_constraints(CT, CRIB_DICT, alphabet=...)`` in the
+config's own index space. The frozen kernel ``BEAN_*`` sets are AZ-derived;
+applied to KA-index keystream values they reject the TRUE direct-frame
+keystream (docs/audits/bean_alphabet_audit_2026_09_28.md). The AZ-derived sets
+are tuple-identical to the frozen sets, so AZ verdicts are unchanged.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Dict, FrozenSet, Literal, Tuple
 
 from kryptos.kernel.alphabet import AZ, KA, Alphabet
-from kryptos.kernel.constants import CT, CRIB_DICT, BEAN_EQ, BEAN_INEQ, BEAN_LINEAR
-from kryptos.kernel.constraints.bean import verify_bean_from_implied
+from kryptos.kernel.constants import CT, CRIB_DICT
+from kryptos.kernel.constraints.bean import check_bean, derive_bean_constraints
 
 Variant = Literal["vigenere", "beaufort", "var_beaufort"]
 AlphaName = Literal["AZ", "KA"]
@@ -99,50 +107,57 @@ class BeanVerdict:
     failures: Tuple[str, ...]
 
 
-def _count_checkable(constraints, available_positions):
-    """Count how many constraints have ALL required positions in available_positions."""
-    count = 0
-    for c in constraints:
-        if hasattr(c, "positions"):
-            positions_required = set(c.positions)
-        elif isinstance(c, tuple):
-            # Fallback for tuple-shaped constraints; pull integer fields.
-            positions_required = {x for x in c if isinstance(x, int) and 0 <= x < 97}
-        else:
-            positions_required = set()
-        if positions_required.issubset(available_positions):
-            count += 1
-    return count
+BeanSets = Tuple[
+    Tuple[Tuple[int, int], ...],
+    Tuple[Tuple[int, int], ...],
+    Tuple[Tuple[int, int, int, int], ...],
+]
 
 
-def bean_filter(implied: Dict[int, int]) -> BeanVerdict:
-    """Wrap verify_bean_from_implied with per-constraint accounting.
+@lru_cache(maxsize=None)
+def bean_constraint_sets(alphabet: AlphaName) -> BeanSets:
+    """(EQ, INEQ, LINEAR) Bean sets for the direct CT97 frame in ``alphabet``'s index space.
 
-    The kernel function returns bool (skipping constraints with missing positions).
-    This wrapper additionally counts how many constraints were checkable so the
-    artifact can record per-constraint detail.
+    AZ reproduces the frozen kernel sets exactly (1 / 242 / 101); KA gives
+    1 / 254 / 92. Cached: the sets depend only on CT, the cribs and the alphabet.
     """
-    passed = verify_bean_from_implied(implied)
+    if alphabet not in _ALPHA:
+        raise ValueError(f"unknown alphabet {alphabet!r}; expected one of {sorted(_ALPHA)}")
+    return derive_bean_constraints(CT, CRIB_DICT, alphabet=_ALPHA[alphabet])
+
+
+def _checkable(constraints, available_positions):
+    """Constraints whose required positions are ALL present in available_positions."""
+    return tuple(c for c in constraints if set(c).issubset(available_positions))
+
+
+def bean_filter(implied: Dict[int, int], alphabet: AlphaName) -> BeanVerdict:
+    """Alphabet-aware Bean gate over a sparse implied keystream, with per-constraint accounting.
+
+    ``alphabet`` MUST be the alphabet the implied values were derived in (the
+    config's alphabet). It is required, not defaulted, because a silent AZ
+    default is exactly how the frozen AZ sets came to be applied to KA values.
+
+    Semantics match ``kryptos.kernel.constraints.bean.verify_bean_from_implied``:
+    a constraint is checked only when every position it references is present
+    in ``implied``; the rest are skipped. With ``alphabet="AZ"`` the verdict and
+    the checked counts are identical to the pre-fix frozen-set gate.
+
+    Known limitation (NOT fixed here): for M3 the implied dict is keyed by
+    CT73 indices, but these sets are in the CT97 crib frame, so the M3 gate
+    compares values at mismatched positions (frame defect; see the audit's
+    side findings).
+    """
+    eq, ineq, linear = bean_constraint_sets(alphabet)
     available = set(implied.keys())
-    eq_checked = (
-        _count_checkable(BEAN_EQ, available)
-        if isinstance(BEAN_EQ, (list, tuple))
-        else (1 if 27 in available and 65 in available else 0)
-    )
-    ineq_checked = (
-        _count_checkable(BEAN_INEQ, available)
-        if isinstance(BEAN_INEQ, (list, tuple))
-        else 0
-    )
-    linear_checked = (
-        _count_checkable(BEAN_LINEAR, available)
-        if isinstance(BEAN_LINEAR, (list, tuple))
-        else 0
-    )
+    eq_c = _checkable(eq, available)
+    ineq_c = _checkable(ineq, available)
+    linear_c = _checkable(linear, available)
+    result = check_bean(implied, eq_c, ineq_c, linear_c)
     return BeanVerdict(
-        passed=passed,
-        eq_checked=eq_checked,
-        ineq_checked=ineq_checked,
-        linear_checked=linear_checked,
+        passed=result.passed,
+        eq_checked=len(eq_c),
+        ineq_checked=len(ineq_c),
+        linear_checked=len(linear_c),
         failures=tuple(),  # populated by escalation if/when needed
     )

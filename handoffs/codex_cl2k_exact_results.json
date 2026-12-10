@@ -1,0 +1,330 @@
+{
+ "prereg_sha256": "8c2b5a0845bb5a82364dc9e6a50ad423ca485dca06a1a483ff78fb9cae09a4ee",
+ "dictionary_sha256": "281af278ca1d71f3ce9500426b26c19d152a14852ad17649c540f0df26e6872e",
+ "quadgram_sha256": "fcd82bc26db56042fa1f69899030d99431f33509892f166f37f11d0061ed5372",
+ "cutoff": "-4.969936957446809",
+ "signed_descriptors": 39649820,
+ "controls": {
+  "join": {
+   "cells": 16,
+   "counts": [
+    [
+     30,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     154,
+     154
+    ],
+    [
+     30,
+     0
+    ],
+    [
+     30,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     154,
+     154
+    ],
+    [
+     30,
+     0
+    ]
+   ],
+   "disagreements": 0
+  },
+  "reader": {
+   "instances": 7,
+   "literal_permutations": 6608,
+   "disagreements": 0
+  }
+ },
+ "logs": {
+  "M": "descriptors=19824910 pivot=21,30 inverse=3 quotient_dimensions=10 emitted=4",
+  "D": "descriptors=19824910 pivot=25,26 inverse=1 quotient_dimensions=9 emitted=332"
+ },
+ "cells": {
+  "M_AZ": {
+   "equations": 11,
+   "solutions": 3,
+   "one_keyword": 0,
+   "sha256": "fe803c04db6b89a6bac0020fda8974277e87a383741ba5c87133393e0d981df6",
+   "injective": 0,
+   "missing": [],
+   "extra": [],
+   "injectivity_disagreements": []
+  },
+  "M_KA": {
+   "equations": 11,
+   "solutions": 1,
+   "one_keyword": 0,
+   "sha256": "eb8af90503e553549b98440c1ef51b3988c04f0ca994990a9e409837aa63f963",
+   "injective": 0,
+   "missing": [],
+   "extra": [],
+   "injectivity_disagreements": []
+  },
+  "D_AZ": {
+   "equations": 10,
+   "solutions": 206,
+   "one_keyword": 0,
+   "sha256": "3840bb7a66fe6a9f78b40ae9d725edaa0b129f42db2b190dfb4f38e708464b92",
+   "injective": 2,
+   "missing": [],
+   "extra": [],
+   "injectivity_disagreements": []
+  },
+  "D_KA": {
+   "equations": 10,
+   "solutions": 126,
+   "one_keyword": 0,
+   "sha256": "e7816c468a560ff086c2dcd4706a79fd5ec7858817265c4f1885722f06d9b1dc",
+   "injective": 2,
+   "missing": [],
+   "extra": [],
+   "injectivity_disagreements": []
+  }
+ },
+ "maxima": {
+  "M_AZ": [],
+  "M_KA": [],
+  "D_AZ": [
+   {
+    "best_sum_millionths": -515293324,
+    "root_upper_millionths": -424304186,
+    "permutations": 479001600,
+    "improved_leaves": 3,
+    "pruned_subtrees_by_depth": [
+     0,
+     0,
+     0,
+     0,
+     312,
+     28972,
+     371016,
+     361332,
+     383139,
+     116013,
+     9439,
+     1188,
+     37
+    ],
+    "key": "11|AZ-SIMPLICITARIAN@1|KA+TERPHENOXIDE@9",
+    "free_slots": 12,
+    "exact_Z": "-5.481843872340425531914893617",
+    "promoted": false,
+    "maximizing_plaintext": "AGOSVFONPONYLEGMFGECLEASTNORTHEASTAFFVHSXUUCKXPFLSQRDBERASWJMYGBERLINCLOCKPPNJVPGTPLANACCAFINVIZA",
+    "slot_to_value": [
+     2,
+     15,
+     25,
+     20,
+     22,
+     1,
+     10,
+     11,
+     21,
+     19,
+     6,
+     13,
+     8,
+     3,
+     7,
+     14,
+     12,
+     18,
+     9,
+     5,
+     16,
+     4,
+     0,
+     23,
+     17,
+     24
+    ],
+    "re_encrypted": 97,
+    "climb_sum_millionths": -515293324
+   },
+   {
+    "best_sum_millionths": -503707826,
+    "root_upper_millionths": -429293383,
+    "permutations": 479001600,
+    "improved_leaves": 1,
+    "pruned_subtrees_by_depth": [
+     0,
+     0,
+     0,
+     0,
+     2689,
+     59740,
+     90667,
+     28015,
+     31235,
+     15509,
+     3053,
+     663,
+     16
+    ],
+    "key": "20|AZ-CHAIRSHIPS@7|KA-VANDYKENS@0",
+    "free_slots": 12,
+    "exact_Z": "-5.358593893617021276595744681",
+    "promoted": false,
+    "maximizing_plaintext": "DXCMEDEZIQUARUMBLENTLEASTNORTHEASTVLGPFHABLJILLMYTZEQSMSRHYPETBBERLINCLOCKWGRQJHDNESTGJBEYATIDIAF",
+    "slot_to_value": [
+     2,
+     21,
+     7,
+     19,
+     17,
+     9,
+     14,
+     11,
+     18,
+     10,
+     5,
+     4,
+     12,
+     15,
+     25,
+     24,
+     0,
+     8,
+     16,
+     3,
+     23,
+     13,
+     20,
+     1,
+     22,
+     6
+    ],
+    "re_encrypted": 97,
+    "climb_sum_millionths": -503707826
+   }
+  ],
+  "D_KA": [
+   {
+    "best_sum_millionths": -507507376,
+    "root_upper_millionths": -414368813,
+    "permutations": 479001600,
+    "improved_leaves": 0,
+    "pruned_subtrees_by_depth": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     7604,
+     322325,
+     1410127,
+     1488247,
+     565739,
+     126040,
+     23145,
+     613
+    ],
+    "key": "10|KA+WOBULATING@0|KA-DIDEOXYTHYMIDINE@11",
+    "free_slots": 12,
+    "exact_Z": "-5.399014638297872340425531915",
+    "promoted": false,
+    "maximizing_plaintext": "SHOARNFLDUKPZKIPPILLSEASTNORTHEASTDOUQLTBLNKHLPXQALYULZKIXANVOLBERLINCLOCKONURSTPOURBORTEALMELCPK",
+    "slot_to_value": [
+     6,
+     19,
+     2,
+     1,
+     25,
+     8,
+     20,
+     15,
+     22,
+     4,
+     18,
+     12,
+     0,
+     17,
+     14,
+     24,
+     11,
+     13,
+     7,
+     5,
+     21,
+     16,
+     10,
+     9,
+     3,
+     23
+    ],
+    "re_encrypted": 97,
+    "climb_sum_millionths": -507507376
+   },
+   {
+    "best_sum_millionths": -514178393,
+    "root_upper_millionths": -430321370,
+    "permutations": 479001600,
+    "improved_leaves": 1,
+    "pruned_subtrees_by_depth": [
+     0,
+     0,
+     0,
+     0,
+     96,
+     36530,
+     357035,
+     266401,
+     77626,
+     19408,
+     3216,
+     439,
+     16
+    ],
+    "key": "12|AZ-IODOETHYLENE@4|KA+PHYSIOGNOMONICALLY@15",
+    "free_slots": 12,
+    "exact_Z": "-5.469982904255319148936170213",
+    "promoted": false,
+    "maximizing_plaintext": "KEWUUALVWFHPNZIANNCHLEASTNORTHEASTILHHQSTABTTWCVZVKHMAMPERFAOMABERLINCLOCKMLUTFANDERNQFZRISAPPYHK",
+    "slot_to_value": [
+     24,
+     21,
+     23,
+     0,
+     9,
+     18,
+     12,
+     15,
+     1,
+     19,
+     16,
+     22,
+     6,
+     25,
+     13,
+     2,
+     3,
+     10,
+     11,
+     14,
+     20,
+     8,
+     17,
+     4,
+     7,
+     5
+    ],
+    "re_encrypted": 97,
+    "climb_sum_millionths": -514178393
+   }
+  ]
+ }
+}

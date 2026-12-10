@@ -1,0 +1,68 @@
+{
+ "time": "2026-12-09 22:16:32 UTC",
+ "env": {
+  "python": "3.12.3",
+  "numpy": "2.4.3",
+  "cpus": 28,
+  "avx512": true,
+  "avx2": true,
+  "native_threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  }
+ },
+ "pool_args": {
+  "workers": 22,
+  "affinity": "none"
+ },
+ "batch_size": 388,
+ "orders": 9312,
+ "single_placements": 13995936,
+ "placement_pairs": 3192116352,
+ "single_fits_phrase1": 1930,
+ "single_fits_phrase2": 0,
+ "pairs_of_single_fits_apart": 0,
+ "level1_fits": 0,
+ "overflow": 0,
+ "listed": 0,
+ "list_capped": false,
+ "fits": [],
+ "single_fits_rows": 1930,
+ "single_fits_sha256": "b57cd52760f9dfc34ae6a09d099a69a828dffd2ef0b0e5ca7abff62271286bf8",
+ "level2_fits": 0,
+ "readings": 0,
+ "level2_capped": 0,
+ "reenc_bad": 0,
+ "best_reading": -99.0,
+ "best_text": "",
+ "T": -0.0317,
+ "candidates": [],
+ "rows": [],
+ "rule": {
+  "shuffled_with_fit": 0,
+  "k4_level1_fits": 0,
+  "possible_level1": false,
+  "k4_single": [
+   1930,
+   0
+  ],
+  "shuffled_single_max": [
+   3774,
+   164
+  ],
+  "shuffled_single_min": [
+   1433,
+   0
+  ],
+  "rank_single1": 171,
+  "rank_single2": 200,
+  "possible_single": false,
+  "candidate": false
+ },
+ "scan_seconds": 0.18,
+ "seconds_since_first_stage": 1551.4,
+ "stage_seconds_before_run": 1183.1,
+ "level2_truncated": 0,
+ "ct_sha256": "eea813570c7f1fd3b34674e47b5c3da8948026f5cefee612a0b38ffaa515ceab"
+}

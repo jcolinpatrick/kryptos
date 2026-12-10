@@ -1,0 +1,17 @@
+{
+ "label": "null",
+ "tasks_done": 11920,
+ "tasks_expected": 11920,
+ "transpositions": 140942080,
+ "systems": 119659825920,
+ "consistent": 2217485021,
+ "consistent_one_layer": 67715,
+ "not_rejected_by_kernel": 67900,
+ "sent_to_reference_engine": 67900,
+ "reference_engine_disagreed_on_consistency": 0,
+ "survivors": 0,
+ "verified_survivors": 0,
+ "kernel_cpu_s": 100230.1,
+ "reference_cpu_s": 5.8,
+ "survivor_records": []
+}

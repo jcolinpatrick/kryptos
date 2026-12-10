@@ -12,6 +12,13 @@
 #   4. copy/                      — retired snapshot that contained
 #      flattened agent definitions
 #
+# CONTEST-SCOPED FIFTH CLASS (added 2026-08-25, lift when the contest ends):
+#   5. kryptosbot/paradigm/, scratch_solve/, oracle_probe/
+#      Paradigm CTF material. challenges/pk{1,2,3,4,6}.json carry
+#      known_plaintext + verified_method, i.e. the contest answers.
+#      Publishing them would breach contest rules. This is a BACKSTOP:
+#      the primary control is that main must not carry these commits.
+#
 # To install: git config core.hooksPath .githooks
 # To verify:  git config core.hooksPath  (should print '.githooks')
 #
@@ -42,7 +49,7 @@ if [ "${ALLOW_PRIVATE_PATHS:-0}" = "1" ] || [ "${PUBLISH_KRYPTOSBOT:-0}" = "1" ]
 fi
 
 # Forbidden paths: directory prefixes, plus .env / SKILL.md at any depth.
-FORBIDDEN_REGEX='^(\.claude/|copy/|reference/|archive/|analysis_runs/)|(^|/)\.env$|(^|/)SKILL\.md$'
+FORBIDDEN_REGEX='^(\.claude/|copy/|reference/|archive/|analysis_runs/|kryptosbot/paradigm/|scratch_solve/|oracle_probe/)|(^|/)\.env$|(^|/)SKILL\.md$'
 
 violations=0
 zero_sha=0000000000000000000000000000000000000000
@@ -108,6 +115,7 @@ fi
 # path check above is.
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 SCANNER="$REPO_ROOT/ops/publish/scan_content.sh"
+LOCAL_PATTERNS="$REPO_ROOT/ops/publish/forbidden_content.local.txt"
 if [ -x "$SCANNER" ]; then
   content_violations=0
   while read -r local_ref local_sha remote_ref remote_sha; do
@@ -119,6 +127,17 @@ if [ -x "$SCANNER" ]; then
     fi
     if ! "$SCANNER" --commits $range; then
       content_violations=$((content_violations + 1))
+    fi
+    # Second pass against the PRIVATE pattern list, when present. Fingerprints of
+    # third-party material shared in confidence cannot live in the tracked
+    # forbidden_content.txt, because that file is itself pushed and would publish
+    # the very strings it protects. forbidden_content.local.txt is gitignored and
+    # holds them instead. Absent on a fresh checkout, which is fine: the public
+    # patterns still run.
+    if [ -f "$LOCAL_PATTERNS" ]; then
+      if ! PATTERNS_FILE="$LOCAL_PATTERNS" "$SCANNER" --commits $range; then
+        content_violations=$((content_violations + 1))
+      fi
     fi
   done
   if [ "$content_violations" -gt 0 ]; then

@@ -421,3 +421,156 @@ def test_live_claude_null_palette_surfaces_are_quarantined():
 
     combined = "\n".join((repo / rel).read_text(errors="replace") for rel in live_files)
     assert "strongest statistical signal linking" not in combined
+
+
+# ---------------------------------------------------------------------------
+# Terminal-status vocabulary for full-coverage harness runs
+#
+# h_pretransposition_layer_harness was corrected (2026-08-24) to stop applying
+# the frozen canonical Bean sets to keystreams derived after a transposition
+# moved a crib coordinate: those sets were derived from CT[orig_pos] paired with
+# CRIB_DICT[orig_pos], so applying them across a moved frame is a frame error
+# that yields FALSE ELIMINATIONS. A full run of the general pre-transposition
+# branch is therefore UNINFORMATIVE, not ELIMINATED.
+#
+# The audit's allowlist predates that correction. These tests pin the corrected
+# contract WITHOUT weakening the guarantee the audit exists to provide.
+# ---------------------------------------------------------------------------
+
+def _doc(status: str, tested: int, total: int) -> dict:
+    return {"status": status, "coverage": {"tested": tested, "total": total}}
+
+
+def test_uninformative_is_a_valid_terminal_status_at_full_coverage():
+    """Full coverage that cannot discriminate is UNINFORMATIVE, not a failure."""
+    from scripts.audit import audit_elimination_harness_accounting as audit
+
+    assert audit._status_ok_for_coverage(_doc("UNINFORMATIVE", 72, 72)) is True
+
+
+def test_uninformative_is_rejected_when_coverage_is_incomplete():
+    """Incomplete coverage must still be INCONCLUSIVE_BUDGET and nothing else.
+    Guards against widening the allowlist into a blanket accept."""
+    from scripts.audit import audit_elimination_harness_accounting as audit
+
+    assert audit._status_ok_for_coverage(_doc("UNINFORMATIVE", 24, 72)) is False
+
+
+def test_eliminated_is_still_rejected_when_coverage_is_incomplete():
+    """The core guarantee of this audit: a partial run may never claim an
+    elimination. Must not regress when the allowlist is extended."""
+    from scripts.audit import audit_elimination_harness_accounting as audit
+
+    assert audit._status_ok_for_coverage(_doc("ELIMINATED", 24, 72)) is False
+
+
+def test_unknown_status_is_rejected_at_full_coverage():
+    """The allowlist stays an allowlist."""
+    from scripts.audit import audit_elimination_harness_accounting as audit
+
+    assert audit._status_ok_for_coverage(_doc("PROBABLY_FINE", 72, 72)) is False
+    assert audit._status_ok_for_coverage(_doc("INCONCLUSIVE_BUDGET", 72, 72)) is False
+
+
+# ---------------------------------------------------------------------------
+# Bean equality does not transfer across a transposition unless p | 38
+# ---------------------------------------------------------------------------
+
+def test_bean_equality_transfers_only_for_periods_dividing_38():
+    """BEAN_EQ is k[27]==k[65]. Under Trans(Sub(PT)) the implied key is
+    k[i] = f(CT[inv_perm[i]], PT[i]), so k[27]==k[65] is forced only when a
+    periodic inner key satisfies key[27%p]==key[65%p], i.e. p | 38."""
+    from scripts.audit import audit_bean_equality_frame_transfer as a
+
+    assert a.GAP == 38
+    assert a.transferring_periods(26) == [1, 2, 19]
+
+
+def test_frozen_bean_equality_gate_rejects_a_true_configuration():
+    """Constructive counterexample: a config that recovers all 24 real cribs is
+    discarded by the frozen gate. A filter that rejects a working configuration
+    is not a structural proof."""
+    from scripts.audit import audit_bean_equality_frame_transfer as a
+
+    ce = a.build_counterexample(width=5, period=7)
+    assert ce["all_24_cribs_recovered"] is True
+    assert ce["period_divides_38"] is False
+    assert ce["gate_admits_true_config"] is False
+
+
+def test_audit_reports_retraction_scope():
+    from scripts.audit import audit_bean_equality_frame_transfer as a
+
+    r = a.run_audit()
+    assert r["gate_is_a_false_filter"] is True
+    assert "not dividing 38" in r["verdict"]
+    # widths 5 and 7 admitted nothing at all, so those searches tested nothing
+    by_w = {d["width"]: d for d in r["gate_survival_on_real_ct"]}
+    assert by_w[5]["gate_passed"] == 0
+    assert by_w[7]["gate_passed"] == 0
+
+
+def test_universal_period_impossibility_claim_is_falsified():
+    """E-FRAC-35 persisted 'ANY transposition + single periodic key eliminated
+    at 17 of 25 periods; universal proof over all 97! permutations', yielding
+    BEAN_SURVIVING = {8,13,16,19,20,23,24,26}. Period 2 is not in that set, yet
+    valid period-2 configurations exist. The universal claim is false."""
+    from scripts.audit import audit_bean_equality_frame_transfer as a
+
+    r = a.falsify_universal_period_claim(period=2)
+    assert r["admissible_key_tuples"] > 0
+    assert r["constructed_config_is_consistent"] is True
+    assert r["period_in_bean_surviving"] is False
+
+
+def test_inequalities_do_not_transfer_either():
+    """The retraction is not limited to BEAN_EQ. The 242 inequalities are also
+    a property of the direct-frame pairing and do the bulk of the pruning."""
+    from scripts.audit import audit_bean_equality_frame_transfer as a
+
+    r = a.run_audit()
+    assert "inequalit" in r["scope_retracted"].lower()
+
+
+# ---------------------------------------------------------------------------
+# SBP-015 (AMSCO / Nihilist / Swapped w8-13) verified with the corrected method
+# ---------------------------------------------------------------------------
+
+def test_sbp015_frozen_bean_check_is_vacuous_not_evidence():
+    """e_frac_48's check_bean applies frozen BEAN_EQ/BEAN_INEQ to keys built in
+    the TRANSPOSED frame. Its 'ZERO Bean passes' output is reproducible but
+    carries no information about K4."""
+    from scripts.audit import audit_sbp015_amsco_recheck as a
+
+    mod = a._load_e_frac_48()
+    perm = a.families(mod)["amsco1"](8, list(range(8)))
+    # reproducible: the discredited check does return False, as recorded
+    assert a.frozen_bean_would_pass(perm, 5) is False
+
+
+def test_sbp015_elimination_survives_on_ceiling_grounds():
+    """The conclusion is UPHELD but the reason changes: the attainable-crib
+    ceiling never reaches the 24/24 a solve requires at any period <= 24."""
+    from scripts.audit import audit_sbp015_amsco_recheck as a
+
+    mod = a._load_e_frac_48()
+    fams = a.families(mod)
+    best = {p: 0 for p in range(1, 27)}
+    for order in ((0, 1, 2, 3, 4, 5, 6, 7), (3, 1, 7, 0, 5, 2, 6, 4)):
+        for fn in fams.values():
+            perm = fn(8, list(order))
+            for variant in ("vig", "beau"):
+                for i, c in enumerate(a.ceiling_profile_for_perm(perm, variant)):
+                    best[i + 1] = max(best[i + 1], c)
+    assert all(best[p] < 24 for p in range(1, 25))
+
+
+def test_ceiling_profile_matches_the_per_period_helper():
+    """The fast profile must agree with the simple per-period computation."""
+    from scripts.audit import audit_sbp015_amsco_recheck as a
+
+    mod = a._load_e_frac_48()
+    perm = a.families(mod)["nihilist"](9, list(range(9)))
+    prof = a.ceiling_profile_for_perm(perm, "vig", 26)
+    for p in range(1, 27):
+        assert prof[p - 1] == a.attainable_ceiling(perm, p, "vig")

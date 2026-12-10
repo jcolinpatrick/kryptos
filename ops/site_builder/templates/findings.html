@@ -18,7 +18,7 @@
     None of the standard single-layer classical ciphers fully tested so far has survived
     against K4 under the project&rsquo;s direct-positional, additive-key test frame; a few,
     such as repeating-key ciphers with two different keyword-mixed alphabets, Gromark with
-    keyed alphabets on both sides, and Trifid, have been only partly tested. Large bounded slices of
+    two different keyed alphabets, and Trifid, have been only partly tested. Large bounded slices of
     two-layer and three-layer classical space are also saturated, and a 2026
     program extended the negatives beyond the standard reading: scoring after
     undoing candidate rearrangements, and letting the known plaintext words land
@@ -38,7 +38,7 @@
     and several earlier &ldquo;signals&rdquo; were retired after stricter controls.
   </p>
   <p class="findings-intro">
-    <strong>Status as of September 29, 2026:</strong> K4 remains unsolved: no
+    <strong>Status as of December 10, 2026:</strong> K4 remains unsolved: no
     verified plaintext has been published. (In September 2025 Jarett Kobek and
     Richard Byrne found scrambled plaintext strips in Sanborn&rsquo;s papers at the
     Smithsonian&rsquo;s Archives of American Art. Sanborn confirmed the find but said
@@ -47,13 +47,13 @@
     checker for K4 guesses without publishing the answer.) An end-to-end audit in
     June 2026 of every candidate answer this project had produced up to then
     (13,302 of them) confirmed zero survive verification, and the searches run
-    since, through September 2026, have also come back empty. Computer searches
-    continue, but the main open leads are physical and archival, such as newly
-    documented circled letters on a tableau in the sculptor&rsquo;s working papers
+    since, through early December 2026, have also come back empty. Computer searches
+    continue, but the main open leads are physical and archival, such as
+    circled letters (documented in June 2026) on a tableau in the sculptor&rsquo;s working papers
     (not yet analyzed; any use for K4 must be preregistered first) and planned
     measurements of the sculpture itself. A longer technical status report is in the
     research repository as <code>docs/REAL_K4_CURRENT_POSITION.md</code>; it is dated
-    June 2026 and does not include the August and September 2026 corrections described below.
+    June 2026 and does not include the corrections from August 2026 onward described below, or later results.
   </p>
 </header>
 
@@ -101,11 +101,10 @@
   <ul class="provenance-list">
     <li>
       <strong>Repeating-key Vigen&egrave;re, Beaufort and Variant Beaufort</strong>, on the
-      standard or the KRYPTOS alphabet, at every key length 1&ndash;26: mathematically impossible
-      within the direct-positional additive-key model. With one keyword-mixed alphabet used the
+      standard or the KRYPTOS alphabet, at every key length 1&ndash;26: ruled out directly by the known letters. With one keyword-mixed alphabet used the
       way K1 and K2 used theirs (the same mixed alphabet for plaintext and ciphertext), key
-      lengths 1&ndash;22, 24 and 25 are ruled out whatever the keyword. Versions with two
-      different mixed alphabets are not fully ruled out.
+      lengths 1&ndash;22, 24 and 25 are ruled out whatever the keyword. With two
+      different mixed alphabets, 18 of the key lengths 1&ndash;26 (1&ndash;7, 9&ndash;12, 14, 15, 17, 18, 21, 22 and 25) are ruled out whatever the two alphabets; the other eight (8, 13, 16, 19, 20, 23, 24 and 26) are not.
     </li>
     <li>
       <strong>Self-keying (autokey) ciphers</strong> (keyed by the plaintext or by the
@@ -118,11 +117,12 @@
     </li>
     <li>
       <strong>Standard fractionation ciphers</strong> (Bifid, Playfair, Two-Square and Four-Square
-      on 5&times;5 squares; ADFGX and ADFGVX): ruled out in their standard forms by simple
+      on 5&times;5 squares; ADFGX and ADFGVX): ruled out in their standard forms, when no later step changes the letters, by simple
       structural facts. A 5&times;5 square holds only 25 letters, and K4 uses all 26; ADFGX and
       ADFGVX always produce an even number of letters, and K4 has 97. Trifid (27 symbols) and
-      Bifid on a 6&times;6 square (36 symbols) are not covered by this argument, and the
-      project&rsquo;s tests of them are not conclusive.
+      Bifid on a 6&times;6 square (36 symbols) are not covered by this argument. A separate
+      contradiction check in our published records rules them out, applied directly, at block
+      lengths 9 to 14 only (6&times;6 Bifid: not 11); other block lengths are not covered there.
     </li>
     <li>
       <strong>Many structured rearrangement + repeating-key combinations</strong>:
@@ -150,13 +150,15 @@
       105,692 two-layer branches (additive &times; transposition, transposition &times;
       repeating-key substitution, 6 stateful families) and 838,350 non-columnar three-layer
       branches, with a best of 7 of 24 known letters on the three-layer set. Later campaigns
-      (May to September 2026) added more than 100 million further multi-layer configurations,
+      (May to October 2026) added more than 100 million further multi-layer configurations,
       such as 17.5 million in May 2026 that combined two rearrangements with a keyword
       substitution. All noise within the families and keyword sets tested.
     </li>
     <li>
-      <strong>Many bespoke or historical systems</strong> (VIC, RS44, Wheatstone,
-      interrupted-key, DRYAD): all noise within tested scope.
+      <strong>Many bespoke or historical systems</strong> (VIC, RS44,
+      interrupted-key, DRYAD): all noise within tested scope. Our earlier Wheatstone search is withdrawn:
+      its model of the device could not be reversed, so it does not count as a test. A December 2026 deduction from the known letters
+      excludes the Wheatstone cryptograph, for any pair of disks, as the cipher applied directly to the carved text.
     </li>
   </ul>
   <p>
@@ -197,8 +199,8 @@
   <div class="finding-plain">
     <h3>The short version</h3>
     <p>
-      Delete the five carved <code>W</code>s at positions 20, 36, 48, 58 and 74 and the old
-      width-21 vertical-bigram anomaly disappears. That looked for a while like an explanation.
+      Write K4 in rows of 21 and eleven vertical letter pairs (a letter and the one directly below it) turn up more than once, more than shuffled text usually gives. Delete the five carved <code>W</code>s at positions 20, 36, 48, 58 and 74 and
+      that oddity disappears. That looked for a while like an explanation.
       A May 2026 audit showed it is not one: replace every <code>W</code> with any one other
       letter, keeping the text 97 characters long, and all eleven repeated bigrams survive intact.
       A September 2026 audit explained why: the count depends only on which positions hold the
@@ -218,7 +220,7 @@
   {{ w_segment_strip(w_delimiter,
      label='The 97 characters, broken at the five Ws',
      caption='Six runs of ' ~ w_delimiter.segments|map(attribute='len')|join(', ') ~ ', totalling
-              ' ~ w_delimiter.total ~ ' once the five delimiters themselves are set aside. The
+              ' ~ w_delimiter.total ~ ' once the five Ws themselves are set aside. The
               tinted cells are the known plaintext. Note where they fall against the run ends:
               only ' ~ w_delimiter.after_ene ~ ' characters separate EASTNORTHEAST from the next W,
               and ' ~ w_delimiter.before_bcl ~ ' separate a W from the start of BERLINCLOCK.') }}
@@ -291,7 +293,7 @@
     <p>
       In one region of K4 (positions 55&ndash;63), every pair of characters four apart differs by
       exactly 5 in the alphabet. This pattern appears nowhere else in the ciphertext. Counting the
-      whole search that found it &mdash; any run this long, at any spacing &mdash; the odds of it
+      whole search that found it (any run this long, at any spacing), the odds of it
       happening by chance are about <strong>1 in 205</strong>. That is a real pattern carrying
       weak evidence, not a discovery.
     </p>
@@ -379,7 +381,7 @@
     <h3>What we know and don&rsquo;t know</h3>
     <p>
       The pattern is real, and it stays unusual (about 1 in 205) even after counting the whole
-      search that found it. However, we have not
+      search that found it. The kind of pattern was itself chosen after looking at the text, so the true odds are less striking than that. However, we have not
       been able to exploit it: no cipher mechanism we&rsquo;ve tested produces this
       pattern as a consequence of its key schedule. It may be a local coincidence
       in the cipher structure, not a clue to the method. It remains a live local
@@ -401,10 +403,9 @@
 
   <div class="finding-plain">
     <p>
-      Science progresses by testing and discarding hypotheses. Several observations
+      Several observations
       initially appeared statistically significant but were retired after more rigorous
-      controls. We document them here because intellectual honesty matters more than
-      looking right.
+      controls.
     </p>
 
     <h3>The Filler-Letter (&ldquo;Null&rdquo;) Palette (retired April 2026)</h3>
@@ -423,8 +424,7 @@
       their dependence on the retired palette or on structural disqualifiers (the
       self-keying family, the VIC family, key lengths too long for the clues to test; the
       self-keying reason has since proved too broad, see below) was identified. We also ran a pre-registered checklist. Its non-columnar three-layer
-      enumeration of 838,350 compositions returned zero candidates under pre-committed
-      conjunctive thresholds. Its other two items, Carter Vol&nbsp;1 and Kahn Codebreakers
+      enumeration of 838,350 compositions returned zero candidates under pass marks fixed in advance, all of which a candidate had to meet. Its other two items, Carter Vol&nbsp;1 and Kahn Codebreakers
       as running-key sources against columnar widths 6/8/9, turned out in August 2026 to
       have tested nothing: the faulty key-consistency check described below discarded every
       arrangement before either text was read. Carter&rsquo;s volume was also tested in other
@@ -434,7 +434,7 @@
       research repository), which is deliberately adversarial about our own claims.
     </p>
 
-    <h3>Our own errors, corrected (August and September 2026)</h3>
+    <h3>Our own errors, corrected (August to December 2026)</h3>
     <p>
       In August 2026 we found that a key-consistency check used across the project (the
       Bean constraints) had been applied in the wrong frame in tests that also rearranged
@@ -449,19 +449,18 @@
       alphabet used for K1 and K2. No recorded elimination is overturned by that, but one
       search had skipped half its cases because of it; that half has since been run, with
       nothing found, though the search&rsquo;s detection tests later proved weak and its result
-      is now marked provisional. The same month, an audit found that 57 older experiment
-      scripts carried copies of the K1 to K3 texts that match the real texts only for a stretch
+      is now marked provisional. The same month, an audit found that 57 older experiment scripts (60 in the public copy of the code, by a December re-count) carried copies of the K1 to K3 texts that match the real texts only for a stretch
       (often the first 20 to 60 letters) and then diverge, often into invented text. Results
       computed from those copies did not test the real texts beyond that point. The main
       conclusion, that the K1 to K3 texts do not work as a running key for K4 read straight
       across, was re-checked on the verified texts and still fails (best 8 of 24 known
-      letters, a chance-level score); that re-check is not yet in the repository. Also in
+      letters, a chance-level score); that re-check is now in the repository (dated 30 November 2026), and results computed from the invented copies are withdrawn as evidence about the real texts. Also in
       September 2026, we found that an older claim, that self-keying (autokey) ciphers cannot fit
       the known letters even when combined with any letter rearrangement, was wrong: an explicit
       rearrangement of the 97 carved letters followed by ciphertext-keyed self-keying decryption
       reproduces all 24 known letters. Self-keying applied directly to the carved text is still
       ruled out for starting keys of up to 25 letters; with a rearrangement it is not ruled out,
-      though that is not a lead.
+      though that is not a lead. In December 2026 a further review withdrew one more of our shortcuts: a blanket argument that had been used to turn away fractionation ideas without testing them (34 ideas had been set aside on it; the narrow 5&times;5-square and ADFGVX facts above still stand).
     </p>
   </div>
 </section>
@@ -475,9 +474,9 @@
       <h3>What we established</h3>
       <ul>
         <li><strong>{{ total_configs_disproven }} configurations evaluated</strong> across recorded experiments, with no solution-grade signal in the bounded classical slices tested so far</li>
-        <li>Most standard single-layer classical ciphers are ruled out within the project&rsquo;s direct-positional additive-key frame; a few are only partly tested</li>
-        <li>A few anomaly surfaces remain live: the Stehle local regularity and the W-delimiter interpretation as a multi-layer-only component after its single-layer construction saturated. The CT-perturbation hypothesis is <strong>demoted, not closed</strong>: the May 2026 search tested every one-letter substitution in the carved text and found nothing, and later single-error searches (August and September 2026) were also empty, which leaves two-character and archive-anchored differences untested</li>
-        <li>Multiple earlier signals were retired when controls failed, and in August and September 2026 we found and corrected errors in some of our own earlier methods (see Retired Claims above)</li>
+        <li>Most standard single-layer classical ciphers are ruled out when each carved letter is read as the plaintext letter in the same position, shifted by a key letter; a few are only partly tested</li>
+        <li>A few unexplained features remain: the Stehle run, the odd-and-even pattern in the known letters (see <a href="/crib-parity/">Crib Parity</a>), and the W positions, which stay available only as one possible ingredient of a multi-step scheme. The CT-perturbation hypothesis is <strong>demoted, not closed</strong>: the May 2026 search tested every one-letter substitution in the carved text and found nothing, and later single-error searches (August and September 2026) were also empty, which leaves two-character and archive-anchored differences untested</li>
+        <li>Multiple earlier signals were retired when controls failed, and between August and December 2026 we found and corrected errors in some of our own earlier methods (see Retired Claims above)</li>
       </ul>
     </div>
     <div class="conclusion-card conclusion-open">
@@ -493,8 +492,8 @@
         <li>Whether K5, archive photographs, or other primary-source evidence would
             reveal new constraints</li>
         <li>Anything we haven&rsquo;t thought of.
-            <a href="/submit/">If you have an idea we haven&rsquo;t tested, tell us</a>
-            &mdash; that is exactly why this site exists.</li>
+            <a href="/submit/">If you have an idea we haven&rsquo;t tested, tell us</a>:
+            that is why this site exists.</li>
       </ul>
     </div>
   </div>

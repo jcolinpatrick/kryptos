@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>An open-source computational analysis of Kryptos K4</strong><br>
-  671 billion+ configurations evaluated across recorded experiments. 1,070+ experiment scripts. Zero verified breakthroughs.
+  55 billion+ configurations evaluated across recorded experiments. 1,190+ experiment scripts. No solution.
 </p>
 
 <p align="center">
@@ -105,17 +105,17 @@ Every candidate decryption is scored against known constraints:
 
 The score is based on crib consistency (do the known plaintext positions produce a valid keystream?), Bean constraints (equality/inequality relationships between key positions), index of coincidence, and n-gram quality.
 
-**After 671 billion+ configurations: no verified solution has emerged within the tested families and parameter ranges.** Many standard bounded classical families have been saturated under direct positional correspondence, but that does not rule out multi-layer, procedural, or differently aligned constructions.
+**After 55 billion+ counted configurations: no verified solution has emerged within the tested families and parameter ranges.** (Earlier versions of this page said 671 billion+. That figure included 667 billion from one planned search, DRAGNET-V4, whose run output was not kept, so it is no longer counted.) Many standard bounded classical families have been saturated under direct positional correspondence, but that does not rule out multi-layer, procedural, or differently aligned constructions.
 
 ## What's been eliminated
 
-The [kryptosbot.com](https://www.kryptosbot.com/browse/) site currently documents 551 recorded eliminations across 7 categories (count as of 2026-10-04; the site rebuilds from the same data in this repo):
+The [kryptosbot.com](https://www.kryptosbot.com/browse/) site currently documents 601 records across 7 categories (count as of 2026-12-10; the site rebuilds from the same data in this repo). A record is a test with its stated scope, not always an elimination; each page gives its verdict:
 
 - **Substitution.** Vigenere, Beaufort, Quagmire, Hill, Caesar, mixed alphabets.
 - **Transposition.** Columnar, double-columnar, AMSCO, Myszkowski, rail fence, route, grille.
-- **Fractionation.** Bifid, Trifid, ADFGVX, Playfair, four-square (structurally eliminated under direct correspondence).
+- **Fractionation.** Bifid, Playfair and four-square on 5x5 squares, ADFGX and ADFGVX (structurally eliminated under direct correspondence); Trifid and 6x6 Bifid at block lengths 9 to 14 only.
 - **Multi-layer.** Substitution + transposition combinations, null extraction, three-layer cascades.
-- **Key models.** Running keys, autokey (structurally eliminated), progressive, Fibonacci, date-derived.
+- **Key models.** Running keys, autokey (ruled out, applied directly, for starting keys of up to 25 letters), progressive, Fibonacci, date-derived.
 - **Bespoke.** RS44, VIC, Wheatstone, Weltzeituhr, DRYAD charts, NATO/COMSEC.
 - **Uncategorized.** Morse-derived, encoding schemes, sculpture-physical hypotheses.
 

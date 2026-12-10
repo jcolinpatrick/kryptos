@@ -1,0 +1,11 @@
+18:07:36 INFO dictionary indexes built in 9.2 s: 1018674 words, 123670399 triple-index entries
+{"python": "3.12.3", "numpy": "2.4.3", "numba": "0.65.0", "cpu_flags_subset": "sse4_2 popcnt avx avx2 bmi2 avx512f avx512bw", "usable_cpus": 28, "workers": 0, "affinity": "none", "native_threads": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1", "NUMBA_NUM_THREADS": "1"}}
+workers 14: 66 tasks, 780,384 transpositions, wall 40.9 s, cpu 527.6 s (7.99 s/task), 16,198,322 systems/s; projected full pass 122.1 min wall, 26.26 CPU-hours; consistent 11,733,069, to reference engine 384, reference seconds 0.27, survivors 0
+workers 20: 66 tasks, 780,384 transpositions, wall 31.9 s, cpu 541.2 s (8.20 s/task), 20,766,618 systems/s; projected full pass 95.3 min wall, 26.93 CPU-hours; consistent 11,733,069, to reference engine 384, reference seconds 0.34, survivors 0
+workers 22: 66 tasks, 780,384 transpositions, wall 27.0 s, cpu 542.7 s (8.22 s/task), 24,511,352 systems/s; projected full pass 80.7 min wall, 27.01 CPU-hours; consistent 11,733,069, to reference engine 384, reference seconds 0.39, survivors 0
+consistency on 4 tasks with full rank accounting: observed 730,427, expected 729,692.5, ratio 1.0010; systems 40,154,304
+fastest: 22 workers
+
+real	2m36.809s
+user	27m28.342s
+sys	0m12.301s

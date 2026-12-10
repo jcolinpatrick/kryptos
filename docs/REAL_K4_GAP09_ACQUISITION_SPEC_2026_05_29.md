@@ -18,6 +18,10 @@ independent observable positions are documented** (YAR is K3-internal; the carve
 `?`-marks and panel line-breaks have no K4-indexed positions recorded; the Stehle
 window and width-21 bigram are K4-internal CT statistics, not independent).
 
+> **UPDATE 2026-12-02.** K4's panel row breaks are now sourced (§6, O1): rows
+> start at K4 indices 4, 35 and 66. They meet I1, I2 and I4, but they **cannot
+> clear the T2 gate on their own** (§6, power note). GAP-09 stays evidence-gated.
+
 Therefore GAP-09 is **evidence-gated, not compute-gated**. The blocking input is a
 physical/archival measurement, and this spec defines it precisely so it can be
 acquired by a party with sculpture/archival access (Colin: TS/SCI, potential AAA
@@ -161,6 +165,10 @@ Acquire in this order (highest information-per-effort first):
    adjudicates the W-as-delimiter independence dispute *from geometry*, promoting
    O5 to an admissible observable. This single measurement is the project's
    highest-leverage acquisition.
+   > **UPDATE 2026-12-02:** the line-break indices are now sourced (§6, O1).
+   > Both hopes above are spent. (a) The observable cannot reach p≤1e-6 by itself
+   > (§6, power note). (b) The breaks do not coincide with the W positions, so the
+   > O1⇒O5 unlock fails and O5 stays inadmissible.
 2. **Carved non-letter marks (O2)** — if any fall within/adjacent to the K4 stream;
    deterministic positions, strong independence (layout/artistic).
 3. **Carving anomalies (O3)** — requires the multi-image persistence pass
@@ -172,6 +180,11 @@ Acquire in this order (highest information-per-effort first):
 If O1 alone is acquired and yields p>1e-6 against the strongest score-free masks,
 that is a real (if narrow) negative: it says the leading layout observable does not
 anchor a stego mask, and GAP-09 stays open pending O2–O4.
+
+> **CORRECTION 2026-12-02:** with the sourced breaks and δ = 0, p > 1e-6 on O1 is
+> guaranteed whatever the mask (best achievable 3.81e-4; §6, power note). A p > 1e-6
+> on O1 is therefore not a negative; the test has no power at that gate. GAP-09
+> stays open pending O2–O4 either way.
 
 ---
 
@@ -185,9 +198,34 @@ linear CT, a plaintext-draft note, or physically outside K4. The bottleneck is
 therefore localized precisely: the missing datum is a **measured K4 panel line/
 carving observable**, not an analytical construct.
 
+> **UPDATE 2026-12-02: headline superseded for row breaks.** The CIA's own
+> transcription (cia.gov/legacy/headquarters/kryptos-sculpture/, the same page
+> `docs/kryptos_ground_truth.md` A6 cites for the 97 letters) sets the cipher
+> panel in rows. They are not a reflow: their lengths vary from 29 to 33, and their
+> row-end letters match a photograph of the carved panel (IMG_1095, see §8). K4
+> occupies `?OBKR` at the end of the row that finishes K3, then three rows of 31.
+> Those rows hold exactly the kernel's 97 letters in order. Per-character
+> **spacing** on the copper is still unmeasured.
+
 | ID | Observable | Documented K4 position(s) | Provenance / class | Independence (I1–I2) | Acquisition status |
 |---|---|---|---|---|---|
-| **O1** | Carved LINE BREAKS (chars per physical row on the copper) | **UNDOCUMENTED** — no primary source records per-character carved line positions for K4 | physical fabrication; Sanborn manuscript (`reference/smithsonian_archive.md`) confirms a scribed row structure existed but gives **no K4 row width/count** | **STRONG if measured** — line-wrap on the S-curved screen is a geometry/letter-width decision, plausibly cipher-independent | **REQUIRES MEASUREMENT** (orthographic photo + glyph count). **Highest-value target.** |
+| **O1** | Carved LINE BREAKS (chars per physical row on the copper) | **SOURCED 2026-12-02** (was UNDOCUMENTED): breaks after K4 indices 3, 34, 65 (rows start at 4, 35, 66). The 65/66 break lies inside the BERLINCLOCK crib (63–73) | [PUBLIC FACT: source record] CIA transcription, corroborated by the carved-panel photo IMG_1095 (row-end letters). Sanborn manuscript (`reference/smithsonian_archive.md`) confirms a scribed row structure | **STRONG**: line-wrap is a geometry/letter-width decision, cipher-independent. Meets I1, I2 and I4 for the row breaks; I3 at freeze | **Row breaks ACQUIRED** (spacing still unmeasured). **Cannot clear T2 alone** (power note below). |
+
+> **Power note (2026-12-02).** K4 has only three internal row breaks, and the one
+> at 65/66 falls inside BERLINCLOCK, where masks cannot go. Best achievable p for a
+> perfect hit by the smallest possible mask, computed with `gap09_t2_colocation_p`:
+>
+> | Encoding of a break | δ = 0 | δ = 1 |
+> |---|---|---|
+> | row starts {4, 35, 66} | 3.81e-4 (2 free targets) | 5.87e-9 |
+> | row ends {3, 34, 65} | 3.81e-4 (2 free targets) | 6.66e-8 |
+> | both sides of each break | 9.19e-7 (4 free targets) | 6.14e-10 |
+>
+> At δ = 0 with either natural encoding, **no mask can reach p≤1e-6**. Both sides
+> at δ = 0 clears the gate only for the mask {3, 4, 34, 35} itself. δ = 1 raises the
+> ceiling but must be declared and justified before the test, and the encoding is a
+> multiplicity choice that must be charged. O1 can corroborate a mask that also
+> passes on other evidence; it cannot close GAP-09 by itself.
 | O2 | Carved `?` / non-letter marks in/adjacent to K4 | **NONE** — 4 total `?` (3 in K2, 1 at end of K3); K1 & K4 have zero | [PUBLIC FACT] canonical CT + AAA stencil photo (`registries.py` `aaa_question_mark_j_stencil`) | n/a (no K4 observable) | **No observable exists.** Do not manufacture one (see Traps). |
 | O3 | Carving anomalies / spacing / depth / corrections at K4 chars | **NONE documented inside K4** (YAR is K3-internal; extra-L is on the tableau panel) | forensic doctrine; never applied to K4 | **STRONG if found** (fabrication artifact, cipher-independent) | **REQUIRES forensic K4-specific photo survey**, ≥2 independent images for (I4). 2nd-highest target. |
 | O4 | AAA working-paper carved-CT K4 layout with marked positions | **NONE found**; the "3 Lines 93" / "10.8″ 4 rows" yellow-pad notes are **K4 PLAINTEXT-DRAFT** layout, not carved CT (numbers don't reconcile: 8×12≈96≠97) | AAA photos, Sanborn's hand (`reference/kryptosfan_findings.md`) | would be strong if carved-CT, but none is | REQUIRES review of the ~380 unreviewed AAA images (`reference/Pictures/aaa_image_index.md`); may not exist |
@@ -202,6 +240,11 @@ positions, that geometry evidence establishes the W-as-row-delimiter reading
 *without* assuming it — promoting O5 from inadmissible to admissible. So the
 single measurement (O1) can both supply an anchor and adjudicate O5. This is the
 highest-leverage acquisition in the project.
+
+> **RESOLVED NEGATIVE 2026-12-02.** Sourced rows start at K4 indices 4, 35 and 66;
+> the W positions are 20, 36, 48, 58 and 74. No break coincides with a W (nearest:
+> the 34/35 break, two places before the W at 36). The geometry gives no support to
+> W as a row delimiter, so **O5 stays INADMISSIBLE**.
 
 ### Traps / inadmissible "observables" (do NOT use)
 
@@ -278,6 +321,22 @@ highest-leverage acquisition in the project.
   Antipodes line layout may differ from the main Kryptos sculpture, so it is a
   related/corroborating observable, not necessarily the canonical one). Route to
   archivist-historian. `Smithsonian/` (18 AAA scans) and `Lingua/` not yet swept.
+- **2026-12-02: K4 row breaks sourced (in-session).**
+  - CIA transcription (fetched 2026-12-02): the cipher panel is set in
+    `<br/>`-separated rows. K4's part reads `…HW?OBKR` /
+    `UOXOGHULBSOLIFBBWFLRVQQPRNGKSSO` / `TWTQSJQSSEKZZWATJKLUDIAWINFBNYP` /
+    `VTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR`. The letters equal `kernel.constants.CT`
+    exactly and in order. The layout is identical to
+    `scripts/grille/e_grille_08_reconstruction.py:25-54`.
+  - IMG_1095 re-read for row ends: the carved rows visibly end `…CTAYCR`, `…ERLB`,
+    `…NRTI`, `…WFEB`, `…FEUHE`, `…HW?OBKR`, `…NGKSSO` and `…NYP` (the last one
+    faint). All match the CIA rows. The 2026-05-29 entry above is right that
+    per-character positions are not extractable from this oblique print, but the
+    row-end letters, which fix the break indices, are legible. The VTTMZ… row is
+    out of frame.
+  - Net: the row breaks have two independent sources (an archival transcription
+    and a photograph), so they meet I4. Spacing stays unmeasured. See §6 for the
+    power note and the O1⇒O5 result.
 
 ## 7. What this spec does NOT claim
 
@@ -286,4 +345,7 @@ highest-leverage acquisition in the project.
 - It does not assert any specific line-break or `?`-mark K4 position as fact — §6
   records only what primary sources document; undocumented positions are flagged
   as requiring physical measurement, which is itself the actionable finding.
+  **Amended 2026-12-02:** the K4 row breaks (rows start at 4, 35, 66) are now
+  recorded as [PUBLIC FACT: source record] in §6. Per-character spacing and `?`-mark
+  positions are still not asserted.
 - It does not weaken the p≤1e-6 gate or the side-effect requirement.

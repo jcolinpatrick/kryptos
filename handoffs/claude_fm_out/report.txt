@@ -1,0 +1,9 @@
+selftest: PASS (13 checks)
+benchmark: 14 workers none: 1.81 s, 38,845,927,930 placement pairs/s, same output True
+benchmark: 20 workers none: 1.35 s, 52,070,727,767 placement pairs/s, same output True
+benchmark: 22 workers none: 1.26 s, 55,798,999,698 placement pairs/s, same output True
+benchmark: 22 workers pin: 1.24 s, 56,798,784,177 placement pairs/s, same output True
+benchmark: 22 workers none: 1.25 s, 56,290,696,174 placement pairs/s, same output True
+calib: gates {'plants_level1': True, 'plants_member': True, 'plants_listed_when_complete': True, 'decoys': True, 'shuffled_below_T': True, 'no_overflow': True, 'reencipher': True, 'all': True}; T -0.0317; plants 257/260; decoys with fit 2/40; shuffled with fit 0/200; shuffled single fits 1433..3774 and 0..164; 27.5 s
+K4: orders 9,312; placement pairs 3,192,116,352; single fits 1,930 and 0; pairs of single fits apart 0; Level 1 fits 0; Level 2 readings 0; candidates 0; rule {'shuffled_with_fit': 0, 'k4_level1_fits': 0, 'possible_level1': False, 'k4_single': [1930, 0], 'shuffled_single_max': [3774, 164], 'shuffled_single_min': [1433, 0], 'rank_single1': 171, 'rank_single2': 200, 'possible_single': False, 'candidate': False}; scan 0.18 s; since first stage 1551.4 s
+audit: agree True; single fits 1,930; pairs 0; Level 1 fits 0; 1.1 s

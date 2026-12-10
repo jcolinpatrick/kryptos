@@ -135,23 +135,23 @@
 </p>
 <h3>What Has Been Tested</h3>
 <p>
-  Over <strong>{{ total_experiments }} experiments</strong> spanning
+  <strong>{{ total_experiments }} recorded experiments</strong> spanning
   <strong>{{ total_configs }} individual hypothesis evaluations</strong>
   have been run (with overlaps across experiments). Each result below holds only within
   its stated scope:
 </p>
 <ul>
-  <li><strong>Repeating-key ciphers</strong> (Vigen&egrave;re, Beaufort and Variant Beaufort, standard and KRYPTOS alphabets, keys of up to 26 letters): proven impossible under direct positional correspondence and additive-key assumptions (Level A). With one keyword-mixed alphabet used the way K1 and K2 used theirs, key lengths 1 to 22, 24 and 25 are ruled out whatever the keyword; versions with two different mixed alphabets are not fully ruled out.</li>
+  <li><strong>Repeating-key ciphers</strong> (Vigen&egrave;re, Beaufort and Variant Beaufort, standard and KRYPTOS alphabets, keys of up to 26 letters): proven impossible under direct positional correspondence and additive-key assumptions (Level A). With one keyword-mixed alphabet used the way K1 and K2 used theirs, key lengths 1 to 22, 24 and 25 are ruled out whatever the keyword; with two different mixed alphabets, 18 of the 26 key lengths are ruled out whatever the alphabets (8, 13, 16, 19, 20, 23, 24 and 26 are open).</li>
   <li><strong>Self-keying ciphers</strong> (every variant, both alphabets, starting keys of up to 25 letters): proven impossible under direct positional correspondence and additive-key assumptions (Level A). Some starting keys of 27 letters or more can fit the known letters, so the proof does not cover longer keys, and self-keying combined with a letter-rearrangement layer is not ruled out.</li>
   <li><strong>Many structured substitution + rearrangement combinations</strong>: many rearrangement families, each searched only within bounded settings, with no solution</li>
   <li><strong>VIC-family ciphers</strong> (a Cold War Soviet hand cipher): extensively tested across multiple variants</li>
   <li><strong>Letter-pair ciphers</strong> (Four-Square, Playfair, Two-Square): the standard forms need a 25-letter alphabet, but K4 uses all 26 letters; apparent high scores in other tests were overfitting artifacts</li>
-  <li><strong>Specialized ciphers</strong>: Feistel, Gronsfeld, Porta, and more. Gromark is only partly ruled out: its standard form (an unscrambled plaintext alphabet, key digits 0 to 9) cannot fit the known letters in place, but the form with scrambled alphabets on both sides is still open in our records, because earlier sweeps used fixed alphabets.</li>
+  <li><strong>Specialized ciphers</strong>: Feistel, Gronsfeld, Porta, and more. Gromark is only partly ruled out. Its standard form (an unscrambled plaintext alphabet, key digits 0 to 9) cannot fit the known letters in place. A November 2026 exact test of 729 Gromark-type key rules, also with the letters in place, found no fit with one mixed alphabet (any at all) used on both sides, with the standard or KRYPTOS alphabet on one side and a keyword alphabet from our lists on the other, or with two keyword alphabets when one comes from our list of theme words. Other pairs of different mixed alphabets are not ruled out.</li>
   <li><strong>Running key from 60,000+ public English texts</strong> (106 billion position checks, about half of them on 73-letter versions of the text with suspected filler letters removed): no candidate. A narrower April 2026 result, that a column-rearrangement layer at widths 6, 8 or 9 blocks every running key regardless of source text, has been disputed since August 2026 and is not relied on: it applied the Bean constraints across a transposition, where they do not hold.</li>
   <li><strong>Two-layer compositions tested</strong> (105,692 branches): additive &times; transposition, transposition &times; repeating-key substitution, 6 stateful families: max crib score 6/24 within the registered layer families and default keyword sets. Some of the transposition &times; repeating-key branches ran on an 80-letter text made by removing the 17 letters of the retired filler pattern (see below).</li>
-  <li><strong>Three-layer non-columnar compositions tested</strong> (838,350 branches, April 2026): {additive, Vig, Beau} &times; {myszkowski, rail fence, route, block transposition} &times; {additive, Vig, Beau} &mdash; max crib score 7/24. This covers the enumerated layer registry with default parameter generators; non-registered outer families (e.g., homophonic, bifid, four-square as composition outer) are not included.</li>
+  <li><strong>Three-layer non-columnar compositions tested</strong> (838,350 branches, April 2026): {additive, Vigen&egrave;re, Beaufort} &times; {Myszkowski, rail fence, route, block transposition} &times; {additive, Vigen&egrave;re, Beaufort}: max crib score 7/24. This covers the enumerated layer registry with default parameter generators; non-registered outer families (e.g., homophonic, bifid, four-square as composition outer) are not included.</li>
   <li><strong>Rearrangements of a 73-character text</strong>: about 4.5 million structured rearrangements tested with each cipher variant, but on a text built from a filler pattern that has since been retired (see below), so this result carries little weight</li>
-  <li><strong>Sculpture reading paths as keys</strong>: 10,777 paths tested, all noise. The search used a copy of K3&rsquo;s plaintext that goes wrong after its first 205 letters, so paths reading the rest of K3 did not test the real text (found in a September 2026 audit).</li>
+  <li><strong>Sculpture reading paths as keys</strong>: 10,777 paths tested, all noise. The search used a copy of K3&rsquo;s plaintext that goes wrong after its first 205 letters, so its results for paths that read the rest of K3&rsquo;s plaintext are withdrawn (audit opened September 2026, closed November 2026).</li>
   <li><strong>Grid-position-based keys</strong>: key derived from position on the grid, tested only on a 73-letter version of the text under one filler model, no signal (best 5 of 24 known letters)</li>
   <li><strong>Morse code hypotheses</strong>: multiple Morse-based encoding schemes, all noise</li>
 </ul>
@@ -167,7 +167,10 @@
   was retired in April 2026. The cleaner live structural observation is that the five
   carved <code>W</code>s create a bounded segmentation hypothesis. Even that does not prove
   the letters are filler. The 73-character idea remains open, but it currently lacks independent,
-  model-neutral quantitative support.
+  model-neutral quantitative support. It also runs against what people who have seen the plaintext
+  have said: Sanborn has described the solution as &ldquo;a 97-character phrase&rdquo; (NPR, January 2020), and
+  Jarett Kobek, one of the two writers who found the plaintext strips in 2025, has said the text is
+  &ldquo;exactly the right length&rdquo;. Those are statements, not something we can check.
 </p>
 <p>
   <em>Note: The number 24 also appears in other K4 contexts (24 crib characters,
@@ -217,7 +220,7 @@
   what <em>we</em> have tested under our specific assumptions, not a claim about
   K4 as a mathematical object. Full audit and record are in the
   internal status audit (<code>docs/exhaustion_audit_2026_04_08.md</code> in the
-  research repository). Later audits, in August and September 2026, withdrew or narrowed
+  research repository). Later audits, from August to December 2026, withdrew or narrowed
   several earlier results; open audits are tracked in
   <code>docs/methodological_audits.md</code>.
 </p>

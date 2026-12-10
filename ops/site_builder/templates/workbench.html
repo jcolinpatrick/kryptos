@@ -37,7 +37,7 @@
       crack the last unsolved message at CIA headquarters. That&rsquo;s cryptanalysis.
     </p>
     <p class="wb-odds-kicker">
-      Over {{ total_configs_disproven }} configs have been evaluated by this project.
+      {{ total_configs_disproven }} configurations have been evaluated by this project.
       Most of the remaining space is not honestly enumerable.
     </p>
   </div>
@@ -60,7 +60,7 @@
       <li>Repeating-key substitution on the raw 97 characters (Vigen&egrave;re, Beaufort and Variant Beaufort, key lengths 1&ndash;26, on both the A&ndash;Z and the KRYPTOS alphabet)</li>
       <li>Pure transposition (CT has 2 E&rsquo;s, cribs need 3)</li>
       <li>Filler letters removed (any 24 of the 97, none of them known-plaintext letters) + repeating-key substitution on the 73 letters left (key lengths 1&ndash;23, standard or KRYPTOS alphabet)</li>
-      <li>Self-keying (autokey), plaintext- and ciphertext-keyed, on the raw 97 characters with a starting key of up to 25 letters. With an unrestricted rearrangement layer added, it is not ruled out.</li>
+      <li>Self-keying (autokey), plaintext- and ciphertext-keyed, on the raw 97 characters with a starting key of up to 25 letters, on the A&ndash;Z or KRYPTOS alphabet. With an unrestricted rearrangement layer added, it is not ruled out.</li>
     </ul>
     <p class="wb-mb2"><strong>Eliminated</strong> <span class="verdict verdict-eliminated">tested exhaustively</span></p>
     <ul>
@@ -69,7 +69,7 @@
     </ul>
     <p class="wb-mb2"><strong>Open territory</strong> <span class="verdict verdict-survived">viable</span></p>
     <ul>
-      <li>Non-standard transpositions (serpentine, spiral, Myszkowski) with a longer or non-repeating key (with repeating keys of length 2 to 7 they were tested, no signal)</li>
+      <li>Non-standard transpositions (serpentine, spiral, Myszkowski) with a long or non-repeating key (with repeating keys of length 2 to 7 they were tested, no signal)</li>
       <li>Self-keying (autokey) or running key after undoing a rearrangement</li>
       <li>Custom tableaux, including repeating keys that use a different alphabet for plaintext than for ciphertext (for example two different keyword-mixed alphabets), or one keyword-mixed alphabet used the K1/K2 way with a key of 23 letters or of 26 or more</li>
       <li>Filler-letter hypotheses (for example 24 fillers leaving 73 letters) with a non-repeating key: not ruled out, but no independent evidence supports them</li>
@@ -112,11 +112,11 @@
     <h4>Columnar w=7 + Vig</h4>
     <p>Columns + repeating key <span class="verdict verdict-eliminated wb-verdict-inline">eliminated</span></p>
   </div>
-  <div class="preset-card" data-preset="rail-beau" title="Rail fence depth 7 + Beaufort. Rail fence depths 2-20 were tested with repeating keys of length 2-7: no signal above chance. Longer or non-repeating keys remain open.">
+  <div class="preset-card" data-preset="rail-beau" title="Rail fence depth 7 + Beaufort. Rail fence depths 2-20 were tested with repeating keys of length 2-7: no signal above chance. That test did not cover longer or non-repeating keys.">
     <h4>Rail fence + Beaufort</h4>
     <p>Short keys tested <span class="verdict verdict-noise wb-verdict-inline">no signal</span></p>
   </div>
-  <div class="preset-card" data-preset="serpentine-vig" title="Serpentine reading + Vigen&egrave;re. Serpentine grids of width 6-13 were tested with repeating keys of length 2-7: no signal above chance. Longer or non-repeating keys remain open.">
+  <div class="preset-card" data-preset="serpentine-vig" title="Serpentine reading + Vigen&egrave;re. Serpentine grids of width 6-13 were tested with repeating keys of length 2-7: no signal above chance. That test did not cover longer or non-repeating keys.">
     <h4>Serpentine + Vig</h4>
     <p>Short keys tested <span class="verdict verdict-noise wb-verdict-inline">no signal</span></p>
   </div>

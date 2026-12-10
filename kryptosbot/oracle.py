@@ -8,6 +8,9 @@ from __future__ import annotations
 
 import json
 import logging
+import os
+import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -346,12 +349,104 @@ def test_key_source(source: dict) -> dict:
 # Script execution
 # ---------------------------------------------------------------------------
 
+# Only these may be set as `NAME=value` prefixes on a command.
+_ALLOWED_ENV_VARS = frozenset({"PYTHONPATH"})
+
+# Characters that only mean something to a shell. Their presence signals the
+# author expected shell interpretation, which we never provide.
+_SHELL_METACHARS = frozenset(";&|<>`$()\n*?!~{}[]")
+
+_ENV_ASSIGN_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
+
+
+class CommandRejected(ValueError):
+    """A test_command failed the argv contract and was not executed."""
+
+
+def _parse_script_command(cmd: str, root: Path = _ROOT) -> tuple[list[str], dict[str, str]]:
+    """Parse ``PYTHONPATH=src python3 [-flags] <script.py> [args]`` into argv.
+
+    Returns ``(argv, env_overrides)`` for a ``shell=False`` subprocess call.
+    Raises :class:`CommandRejected` for anything outside that grammar; the
+    caller must not fall back to a shell.
+
+    Hardening contract (see tests/test_kryptosbot_oracle_hardening.py):
+      * no shell is ever invoked, so metacharacters cannot chain commands;
+      * only PYTHONPATH may be assigned, and it is passed via ``env``;
+      * the interpreter is forced to ``sys.executable`` (the venv Python);
+      * ``-c`` / ``-m`` are refused as arbitrary execution;
+      * the script must be an existing ``.py`` file resolving inside ``root``.
+    """
+    try:
+        tokens = shlex.split(cmd)
+    except ValueError as exc:
+        raise CommandRejected(f"unparseable command: {exc}") from exc
+    if not tokens:
+        raise CommandRejected("empty command")
+
+    env_overrides: dict[str, str] = {}
+    while tokens and _ENV_ASSIGN_RE.match(tokens[0]):
+        var, _, value = tokens.pop(0).partition("=")
+        if var not in _ALLOWED_ENV_VARS:
+            raise CommandRejected(f"env assignment not permitted: {var}")
+        env_overrides[var] = value
+
+    if not tokens:
+        raise CommandRejected("no executable in command")
+
+    for tok in tokens:
+        bad = _SHELL_METACHARS.intersection(tok)
+        if bad:
+            raise CommandRejected(
+                f"shell metacharacter{'s' if len(bad) > 1 else ''} "
+                f"{''.join(sorted(bad))!r} in argument {tok!r}"
+            )
+
+    exe = tokens.pop(0)
+    if Path(exe).name not in {"python", "python3"}:
+        raise CommandRejected(f"executable not permitted: {exe!r}")
+
+    argv = [sys.executable]
+    script_seen = False
+    for tok in tokens:
+        if tok.startswith("-"):
+            if not tok.startswith("--") and set(tok[1:]) & {"c", "m"}:
+                raise CommandRejected(
+                    f"inline execution flag not permitted: {tok!r}"
+                )
+            argv.append(tok)
+            continue
+        if not script_seen:
+            candidate = Path(tok)
+            resolved = (candidate if candidate.is_absolute() else root / candidate).resolve()
+            if not resolved.is_relative_to(root):
+                raise CommandRejected(f"script escapes repo root: {tok!r}")
+            if resolved.suffix != ".py" or not resolved.is_file():
+                raise CommandRejected(f"not an existing .py script: {tok!r}")
+            argv.append(str(resolved))
+            script_seen = True
+            continue
+        argv.append(tok)
+
+    if not script_seen:
+        raise CommandRejected("no script path in command")
+    return argv, env_overrides
+
+
 def _run_script_command(cmd: str, name: str, timeout: int = 300) -> dict:
-    """Run a shell command and parse results."""
+    """Run a repo script and parse results. Never uses a shell."""
+    try:
+        argv, env_overrides = _parse_script_command(cmd)
+    except CommandRejected as exc:
+        logger.warning("rejected test_command for %s: %s", name, exc)
+        return {
+            "type": "script_execution", "name": name, "command": cmd[:200],
+            "error": f"Command rejected: {exc}", "verdict": "REJECTED",
+        }
     try:
         result = subprocess.run(
-            cmd, shell=True, capture_output=True, text=True,
-            timeout=timeout, cwd=str(_ROOT),
+            argv, capture_output=True, text=True,
+            timeout=timeout, cwd=str(_ROOT), env={**os.environ, **env_overrides},
         )
         output = result.stdout[-2000:] if result.stdout else ""
         stderr = result.stderr[-500:] if result.stderr else ""

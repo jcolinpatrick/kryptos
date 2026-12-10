@@ -1,3 +1,5 @@
+> **Current correction — 2026-12-02:** FRAC-35/55 cannot support their old universal/gap-closure conclusions. The blanket E-FRAC-21 fractionation exclusion and unbounded autokey/columnar registry claims are retired. See [applied evidence corrections](audits/k4_evidence_corrections_20261202.md), including 34 recorded rejected proposals and the explicit campaign correction overlay. Historical rows below are preserved; read them together with these corrections. CryptoLab E1 independently reports coverage of FRAC-55’s specific scope, but remains UNATTESTED.
+
 # Elimination Confidence Tiers
 
 > ## ⚠ RETRACTION BANNER — 2026-08-24 — BEAN FRAME ERROR

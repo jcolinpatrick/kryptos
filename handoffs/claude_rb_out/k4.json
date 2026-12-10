@@ -1,0 +1,30 @@
+{
+ "passed_ties": 0,
+ "survivors": [],
+ "seconds": 27.8,
+ "systems": 296120448,
+ "null_survivors": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "script": "7d25fa37195e65ee0a2cd77a5e0c6e67f877c4394ca8311ebb365cf3b4306a9b",
+ "time": "2026-12-07 23:18:33 EST"
+}

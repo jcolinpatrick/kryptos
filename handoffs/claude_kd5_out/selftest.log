@@ -1,0 +1,16 @@
+  [PASS] frozen preregistration block hashes to the committed value 
+09:24:40 INFO indexes built in 72.3 s: 1018674 words, 4 reference indexes, 2 x 123670399 triple-index and 2 x 265575852 quadruple-index entries
+  [PASS] stage-by-stage model == kernel Vigenere / Beaufort / variant Beaufort and == kernel Quagmire I-IV shapes 300 texts x 7 oracles, mismatches=0
+  [PASS] stage-by-stage model decrypts K1 with PALIMPSEST and K2 with ABSCISSA K1 63/63 K2 369/369 letters equal to the repo plaintexts
+  [PASS] stage-by-stage model == reference encrypt_model for the turn 11 convention, 200 random routes mismatches=0
+  [PASS] class 0 consistent counts and (KA+, KA+) not-rejected counts == turn 11 kernel on 3 whole tasks cells compared=15282 mismatches=0
+  [PASS] kernel consistent counts == reference engine on relabelled text, 8 classes x 4 cells (cell, system) compared=14688 mismatches=0 reference survivors=0
+  [PASS] variant rejection never drops a pair the reference keeps (6,000 reduced-crib systems, all variant pairs) consistent=6000 variant pairs=84008 reference-pass=53222 unsound=0 cross-checked against _layer_candidates=49
+  [PASS] where both layers have a 3-letter group, kernel verdict == reference, per variant pair compared=42884 mismatches=0
+  [PASS] kernel-rejected variant pairs: the reference engine agrees they are consistent and finds no word pair rejected pairs=4809424 re-decided=6720 wrong=0 (18 s)
+  [PASS] two-dictionary join == brute force on toy dictionaries, and == screen_two when both variants agree cases=240 word pairs found=18604 mismatches=0
+  [PASS] every named convention planted, recovered with the right words, rotations, variants, T and all 97 letters 96/96 fails=[] redrawn for a twin system=5
+  [PASS] plants cover every category {'1 keyword': 24, '2 keyword': 72, 'T != 0': 93, 'rotated key': 94, 'period 3 or 4': 18, 'placement before': 56, 'placement between': 59, 'placement after': 53}
+  [PASS] same task twice gives identical counts transpositions per task=11824
+SELFTEST PASS
+exit 0

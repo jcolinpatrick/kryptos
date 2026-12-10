@@ -50,41 +50,41 @@
     "none:varbeaufort":  { severity: "proven", msg: "Single-layer Variant Beaufort on raw 97 chars is mathematically eliminated (key conflicts at all periods 1\u201326)." },
     "none:autokey-vig":  { severity: "proven", msg: "Autokey Vigen\u00e8re on raw 97 chars: no starting key of up to 25 letters fits all 24 known letters, on either alphabet (checked directly from the known letters). Trials of 156 single-letter and 1M dictionary keys also found no fit. Some starting keys of 27 letters or more can fit, so longer keys are not all ruled out." },
     "none:autokey-beau": { severity: "proven", msg: "Autokey Beaufort on raw 97 chars: no starting key of up to 25 letters fits all 24 known letters, on either alphabet (checked directly from the known letters). Some starting keys of 27 letters or more can fit, so longer keys are not all ruled out." },
-    "none:caesar":       { severity: "proven", msg: "Caesar (monoalphabetic shift) is a special case of Vigen\u00e8re period 1 \u2014 mathematically eliminated." },
-    "none:atbash":       { severity: "proven", msg: "Atbash is a fixed monoalphabetic substitution \u2014 mathematically eliminated." },
+    "none:caesar":       { severity: "proven", msg: "Caesar (monoalphabetic shift) is a special case of Vigen\u00e8re period 1: mathematically eliminated on the raw 97 characters." },
+    "none:atbash":       { severity: "proven", msg: "Atbash is a fixed monoalphabetic substitution: mathematically eliminated on the raw 97 characters." },
     "columnar:vigenere":   { severity: "exhausted", msg: "Columnar \u00d7 repeating-key Vigen\u00e8re (A\u2013Z alphabet): widths 4\u20139 with every column order and key lengths 1\u201324 were tested exhaustively (re-run August 2026); no combination fits all 24 known letters. Wider grids were sampled, not exhausted." },
     "columnar:beaufort":   { severity: "exhausted", msg: "Columnar \u00d7 repeating-key Beaufort (A\u2013Z alphabet): widths 4\u20139, every column order, key lengths 1\u201324: no combination fits (exhaustive re-run, August 2026)." },
     "columnar:varbeaufort": { severity: "exhausted", msg: "Columnar \u00d7 repeating-key Variant Beaufort (A\u2013Z alphabet): widths 4\u20139, every column order, key lengths 1\u201324: no combination fits (exhaustive re-run, August 2026)." },
     "columnar:autokey-vig":  { severity: "open", msg: "Columnar + autokey Vigen\u00e8re: partially tested but a large keyspace remains. Not ruled out." },
     "columnar:autokey-beau": { severity: "open", msg: "Columnar + autokey Beaufort: partially tested. Not ruled out." },
-    "railfence:vigenere":    { severity: "open", msg: "Rail fence + Vigen\u00e8re: depths 2\u201320 tested with repeating keys of length 2\u20137, no signal above chance. Longer or non-repeating keys remain open." },
-    "railfence:beaufort":    { severity: "open", msg: "Rail fence + Beaufort: depths 2–20 tested with repeating keys of length 2–7, no signal above chance. Longer or non-repeating keys remain open." },
-    "serpentine:vigenere":   { severity: "open", msg: "Serpentine + Vigen\u00e8re: grid widths 6\u201313 tested with repeating keys of length 2\u20137, no signal above chance. Longer or non-repeating keys remain open." },
-    "serpentine:beaufort":   { severity: "open", msg: "Serpentine + Beaufort: grid widths 6–13 tested with repeating keys of length 2–7, no signal above chance. Longer or non-repeating keys remain open." },
-    "spiral:vigenere":       { severity: "open", msg: "Spiral + Vigen\u00e8re: clockwise spirals on grid widths 6\u201313 tested with repeating keys of length 2\u20137, no signal above chance. Other spirals and longer or non-repeating keys remain open." },
-    "spiral:beaufort":       { severity: "open", msg: "Spiral + Beaufort: clockwise spirals on grid widths 6–13 tested with repeating keys of length 2–7, no signal above chance. Other spirals and longer or non-repeating keys remain open." },
-    "myszkowski:vigenere":   { severity: "open", msg: "Myszkowski + Vigen\u00e8re: widths 5\u201313 tested with repeating keys of length 2\u20137 (exhaustive at widths 5\u20137, sampled above), no signal above chance. Longer or non-repeating keys remain open." },
-    "myszkowski:beaufort":   { severity: "open", msg: "Myszkowski + Beaufort: widths 5–13 tested with repeating keys of length 2–7 (exhaustive at widths 5–7, sampled above), no signal above chance. Longer or non-repeating keys remain open." },
+    "railfence:vigenere":    { severity: "open", msg: "Rail fence + Vigen\u00e8re: depths 2\u201320 tested with repeating keys of length 2\u20137, no signal above chance. That test did not cover longer or non-repeating keys." },
+    "railfence:beaufort":    { severity: "open", msg: "Rail fence + Beaufort: depths 2\u201320 tested with repeating keys of length 2\u20137, no signal above chance. That test did not cover longer or non-repeating keys." },
+    "serpentine:vigenere":   { severity: "open", msg: "Serpentine + Vigen\u00e8re: grid widths 6\u201313 tested with repeating keys of length 2\u20137, no signal above chance. That test did not cover longer or non-repeating keys." },
+    "serpentine:beaufort":   { severity: "open", msg: "Serpentine + Beaufort: grid widths 6\u201313 tested with repeating keys of length 2\u20137, no signal above chance. That test did not cover longer or non-repeating keys." },
+    "spiral:vigenere":       { severity: "open", msg: "Spiral + Vigen\u00e8re: clockwise spirals on grid widths 6\u201313 tested with repeating keys of length 2\u20137, no signal above chance. That test did not cover other spirals or longer or non-repeating keys." },
+    "spiral:beaufort":       { severity: "open", msg: "Spiral + Beaufort: clockwise spirals on grid widths 6\u201313 tested with repeating keys of length 2\u20137, no signal above chance. That test did not cover other spirals or longer or non-repeating keys." },
+    "myszkowski:vigenere":   { severity: "open", msg: "Myszkowski + Vigen\u00e8re: widths 5\u201313 tested with repeating keys of length 2\u20137 (exhaustive at widths 5\u20137, sampled above), no signal above chance. That test did not cover longer or non-repeating keys." },
+    "myszkowski:beaufort":   { severity: "open", msg: "Myszkowski + Beaufort: widths 5\u201313 tested with repeating keys of length 2\u20137 (exhaustive at widths 5\u20137, sampled above), no signal above chance. That test did not cover longer or non-repeating keys." },
     "none:quagmire-ii":      { severity: "exhausted", msg: "Quagmire II (sculpture tableau), as this tool implements it, on raw 97: every key length from 1 to 26 is ruled out by conflicts at the known plaintext positions. Some longer keys (27 to 29 letters, or 53 or more) are not ruled out this way." },
     "none:quagmire-ii-autokey": { severity: "proven", msg: "Quagmire II autokey, as this tool implements it, on raw 97: no starting key of up to 25 letters fits all 24 known letters, for any indicator (checked directly from the known letters). Some starting keys of 27 letters or more can fit, so longer keys are not all ruled out. An earlier trial of 390 indicator, keyword and variant settings (March 2026) also found no fit." },
-    "columnar:quagmire-ii":  { severity: "open", msg: "Columnar + Q2: KOMPASS:vig+col7 reached 14/24. Below DEFECTOR:AZ_beau+col7 (15/24). Partially explored." },
+    "columnar:quagmire-ii":  { severity: "open", msg: "Columnar + Quagmire II: partially explored. Not ruled out." },
     "columnar:quagmire-ii-autokey": { severity: "open", msg: "Columnar + Q2 autokey: open territory." },
     "none:four-square":      { severity: "proven", msg: "Four-Square on raw 97: ruled out in its standard form, because its 5\u00d75 squares hold only 25 letters and K4's ciphertext uses all 26. Earlier computer searches reached at most 23 of 24 known letters, never 24; high scores like that are overfitting artifacts." },
     "columnar:four-square":  { severity: "open", msg: "Columnar + Four-Square: open territory." },
     "none:porta":            { severity: "proven", msg: "Porta cipher: eliminated analytically (2026-03-13). Key conflicts at all periods." },
     "none:gronsfeld":        { severity: "proven", msg: "Gronsfeld: eliminated analytically (2026-03-13). Special case of Vigen\u00e8re with digits 0\u20139." },
     "none:affine":           { severity: "proven", msg: "Affine cipher: a fixed one-for-one letter substitution, so the known plaintext rules out all 312 valid (a,b) keys (the two adjacent carved Qs, at positions 25 and 26 counting from 0, would have to decrypt to both N and O)." },
-    "none:rot13":            { severity: "proven", msg: "ROT13: special case of Caesar shift 13 \u2014 mathematically eliminated." },
+    "none:rot13":            { severity: "proven", msg: "ROT13: special case of Caesar shift 13, mathematically eliminated on the raw 97 characters." },
     "none:ct-autokey-vig":   { severity: "proven", msg: "CT-Autokey Vigen\u00e8re on raw 97: ruled out for starting keys of up to 25 letters, on either alphabet. After the starting key, each key letter is a carved letter, so the known plaintext can be checked directly, and no such key fits more than 6 of the 24 known letters." },
     "none:ct-autokey-beau":  { severity: "proven", msg: "CT-Autokey Beaufort on raw 97: ruled out for starting keys of up to 25 letters, on either alphabet. After the starting key, each key letter is a carved letter, so the known plaintext can be checked directly, and no such key fits more than 6 of the 24 known letters." },
     "none:running-key-vig":  { severity: "exhausted", msg: "Running-key Vigen\u00e8re on raw 97 with the Carter books or the K1\u2013K3 plaintexts as the key: no match, best scores at chance level. (An earlier K1\u2013K3 run used faulty copies of those texts; a September 2026 re-check on the verified texts also found nothing.) Other source texts remain possible." },
     "none:running-key-beau": { severity: "exhausted", msg: "Running-key Beaufort on raw 97 with the Carter books or the K1–K3 plaintexts as the key: no match, best scores at chance level. (An earlier K1–K3 run used faulty copies of those texts; a September 2026 re-check on the verified texts also found nothing.) Other source texts remain possible." },
     "none:gromark":          { severity: "open", msg: "Gromark on raw 97: not ruled out in general. This tool uses the plain A–Z alphabet on both sides, and in that form no base-10 key can fit the known plaintext. With mixed alphabets, Bean (2021) found 39 five-digit base-10 primers that could fit it, but no convincing plaintext has been found." },
     "none:bifid":            { severity: "proven", msg: "Bifid on raw 97: all 26 letters present in K4 CT, but Bifid requires 5\u00d75 grid (I/J merged = 25 letters). Structurally incompatible." },
-    "columnar:ct-autokey-vig":   { severity: "open", msg: "Columnar + CT-Autokey Vigen\u00e8re: open territory." },
-    "columnar:ct-autokey-beau":  { severity: "open", msg: "Columnar + CT-Autokey Beaufort: open territory." },
-    "columnar:running-key-vig":  { severity: "open", msg: "Columnar + Running-key Vigen\u00e8re: open territory." },
-    "columnar:running-key-beau": { severity: "open", msg: "Columnar + Running-key Beaufort: open territory." },
+    "columnar:ct-autokey-vig":   { severity: "open", msg: "Columnar + CT-Autokey Vigen\u00e8re: not ruled out." },
+    "columnar:ct-autokey-beau":  { severity: "open", msg: "Columnar + CT-Autokey Beaufort: not ruled out." },
+    "columnar:running-key-vig":  { severity: "open", msg: "Columnar + Running-key Vigen\u00e8re: not ruled out." },
+    "columnar:running-key-beau": { severity: "open", msg: "Columnar + Running-key Beaufort: not ruled out." },
     "columnar:gromark":          { severity: "open", msg: "Columnar + Gromark: open territory." }
   };
 
@@ -1737,7 +1737,7 @@
     var heroCard = document.getElementById("score-hero");
     if (heroNum) heroNum.textContent = cribResult.total + "/24";
     if (heroBadge) {
-      heroBadge.textContent = cls;
+      heroBadge.textContent = cls === "breakthrough" ? "full match" : (cls === "store" ? "interesting" : cls);
       heroBadge.className = "score-badge score-badge-" + cls;
     }
     if (heroCard) {

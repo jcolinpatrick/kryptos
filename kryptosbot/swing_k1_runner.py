@@ -33,6 +33,11 @@ def _git_head() -> str:
         return "UNKNOWN"
 
 
+def _check_only_alphabet(only_alphabet: Optional[str]) -> None:
+    if only_alphabet not in (None, "AZ", "KA"):
+        raise ValueError(f"only_alphabet must be None, 'AZ' or 'KA', got {only_alphabet!r}")
+
+
 def _evaluate_config(config: Config, prepared_tier_a, prepared_tier_b) -> dict:
     """Single-config evaluation. Returns a row dict ready for configs.jsonl.
 
@@ -54,7 +59,8 @@ def _evaluate_config(config: Config, prepared_tier_a, prepared_tier_b) -> dict:
             alphabet=config.alphabet,
             null_positions=config.null_positions,
         )
-    bean = bean_filter(implied)
+    # Alphabet-aware gate: Bean sets derived in the config's own index space.
+    bean = bean_filter(implied, config.alphabet)
     row = {
         "spec_hash": config.spec_hash,
         "model_variant": config.model_variant,
@@ -103,11 +109,24 @@ def run_serial(
     out_dir: Path,
     max_configs: Optional[int] = None,
     only_m1: bool = False,
+    allow_partial_corpus: bool = False,
+    only_alphabet: Optional[str] = None,
 ) -> dict:
+    """Serial Swing K-1 run.
+
+    ``allow_partial_corpus`` is forwarded to the corpus loaders. It defaults to
+    False so a research run refuses to proceed over a corpus that is not the one
+    its manifest describes; see ``swing_k1_corpus.CorpusUnavailable``.
+
+    ``only_alphabet`` ("AZ" or "KA") restricts the run to one alphabet arm of
+    the preregistered universe (used for the 2026-09-29 KA correction run).
+    The manifest's universe_hash is still the full preregistered universe hash.
+    """
+    _check_only_alphabet(only_alphabet)
     out_dir.mkdir(parents=True, exist_ok=True)
     configs_path = out_dir / "configs.jsonl"
-    tier_a = load_tier_a()
-    tier_b = load_tier_b()
+    tier_a = load_tier_a(allow_partial=allow_partial_corpus)
+    tier_b = load_tier_b(allow_partial=allow_partial_corpus)
     # Prepare corpora ONCE — bytes.find against precomputed idx_bytes is the
     # critical S1 perf fix (legacy scan_source_text was ~300x slower).
     prepared_tier_a = prepare_corpus(tier_a.entries)
@@ -131,6 +150,8 @@ def run_serial(
     total = 0
     for config in enumerate_universe():
         if only_m1 and config.model_variant != "M1":
+            continue
+        if only_alphabet is not None and config.alphabet != only_alphabet:
             continue
         if max_configs is not None and total >= max_configs:
             break
@@ -189,13 +210,15 @@ def _worker(payload: dict) -> dict:
         segment_boundaries=tuple(payload["segment_boundaries"]) if payload["segment_boundaries"] else None,
         control_arm=payload["control_arm"],
     )
-    prepared_tier_a = prepare_corpus(load_tier_a().entries)
-    prepared_tier_b = prepare_corpus(load_tier_b().entries)
+    allow_partial = payload.get("allow_partial_corpus", False)
+    prepared_tier_a = prepare_corpus(load_tier_a(allow_partial=allow_partial).entries)
+    prepared_tier_b = prepare_corpus(load_tier_b(allow_partial=allow_partial).entries)
     return _evaluate_config(config, prepared_tier_a, prepared_tier_b)
 
 
-def _config_to_payload(c: Config) -> dict:
+def _config_to_payload(c: Config, allow_partial_corpus: bool = False) -> dict:
     return {
+        "allow_partial_corpus": allow_partial_corpus,
         "spec_hash": c.spec_hash,
         "model_variant": c.model_variant,
         "variant": c.variant,
@@ -215,6 +238,8 @@ def run_parallel(
     only_m1: bool = False,
     n_workers: int = 24,
     per_task_timeout_sec: float = 60.0,
+    allow_partial_corpus: bool = False,
+    only_alphabet: Optional[str] = None,
 ) -> dict:
     """Parallel-pool variant of run_serial.
 
@@ -223,6 +248,7 @@ def run_parallel(
     `feedback_pool_worker_no_per_task_timeout.md` for the cycle-245 deadlock
     that motivates the per-future timeout pattern.
     """
+    _check_only_alphabet(only_alphabet)
     out_dir.mkdir(parents=True, exist_ok=True)
     configs_path = out_dir / "configs.jsonl"
     universe_hash = compute_universe_hash()
@@ -246,13 +272,15 @@ def run_parallel(
     iter_configs: Iterable[Config] = enumerate_universe()
     if only_m1:
         iter_configs = (c for c in iter_configs if c.model_variant == "M1")
+    if only_alphabet is not None:
+        iter_configs = (c for c in iter_configs if c.alphabet == only_alphabet)
     if max_configs is not None:
         iter_configs = islice(iter_configs, max_configs)
     ctx = mp.get_context("spawn")
     with ctx.Pool(processes=n_workers) as pool:
         async_results = []
         for config in iter_configs:
-            payload = _config_to_payload(config)
+            payload = _config_to_payload(config, allow_partial_corpus)
             ar = pool.apply_async(_worker, (payload,))
             async_results.append((config, ar))
         for config, ar in async_results:

@@ -7,16 +7,53 @@
 
 ---
 
+## Datum correction (2026-10-06)
+
+**[DERIVED FACT]** This analysis used LOOMIS's **NAD 27** position (38°57'05.82"N 77°08'49.22"W) alongside
+KRYPTOS, LODESTONE and K2_TARGET positions in **WGS84** (imagery estimates and the raw K2 text). The NGS NCAT
+tool gives a NAD 27 to NAD 83 shift here of +0.396" lat and +1.067" lon, about 12 m N and 26 m E, so every
+number involving LOOMIS carried a ~28 m error. LOOMIS's adjusted **NAD 83(1993)** position from NGS datasheet
+HV4826 is 38°57'06.22007"N 77°08'48.14192"W. That matches WGS84 to about 1 m and is now used in both scripts.
+
+| Quantity | As published (mixed datums) | Corrected (one datum) |
+|---|---|---|
+| LOOMIS to KRYPTOS | 130.8 m @ 56.46° | 102.5 m @ 54.22° |
+| LOOMIS to LODESTONE | 27.7 m @ 74.46° | 5.0 m @ 171.18° |
+| LOOMIS to K2_TARGET | 127.1 m @ 80.49° | 99.9 m @ 85.03° |
+| Angle at LOOMIS (KRYPTOS, K2_TARGET) | 24.03° | 30.81° |
+| Angle at LOOMIS (KRYPTOS, LODESTONE) | 18.00° | 116.96° |
+
+**Claims retracted as datum artifacts:** Top Finding 2 (24-degree angle), Top Finding 5 (LOOMIS distance
+mod 31 = 7), the LOOMIS-LODESTONE "position 74" bearing, the LODESTONE polar product 24, and summary items
+3 (LOOMIS half), 4 and 5. Section 5 triangle counts and the Appendix are recomputed below. Claims that do
+not involve LOOMIS are unchanged.
+
+**Look-elsewhere note.** The corrected geometry produces new "hits" of the same kind: LOOMIS to K2 is
+99.9 m, and round(99.9) mod 31 = 7; the LOOMIS-LODESTONE bearing 171 mod 97 = 74. With 8 point pairs,
+bearings and distances, and moduli 26/31/97, matches like these are cheap. Neither the old hits nor the
+new ones are evidence of encoding.
+
+**Rerun results.** Both geometry scripts and `scripts/substitution/e_geometry_params.py` were rerun after the
+fix. All cipher-test scores are identical to the pre-fix runs. In `e_geometry_params.py` the best stays 15/24,
+and every 15/24 row is the retired DEFECTOR col7 mask with the bearing only as a label. Its "bearings as
+Caesar shifts" loop computes the shift and never applies it.
+
+Repro: `PYTHONPATH=src python3 -u scripts/geometry/e_comprehensive_geometry_01.py` (~70 s) and
+`PYTHONPATH=src python3 -u scripts/geometry/e_focused_geometry_02.py`. Source and context:
+`analysis_runs/ngs_survey_marks_20261006/network_1984/README.md` (local-only).
+
+---
+
 ## Executive Summary
 
 This analysis explores whether K4's cipher method is fundamentally GEOMETRIC rather than algebraic, examining the Kryptos installation's spatial relationships as potential cipher parameters. The analysis covers seven geometric domains: circle mappings, grid read paths, polar coordinates, symmetry operations, triangulation masks, angular spacing, and compass rose geometry.
 
 **Top Findings:**
 1. **K2 coordinates encode K4 parameters via mod 31** (the grid width): 38 mod 31 = 7 (col7 transposition), 57 mod 31 = 26 (alphabet size), 44 mod 31 = 13 (ENE crib length). This is the likely operational mechanism for the "K2 coordinates encode K4 structure" observation.
-2. **The angle at LOOMIS between KRYPTOS and K2_TARGET is exactly 24.03 degrees** — encoding the number of null positions/crib positions.
+2. ~~**The angle at LOOMIS between KRYPTOS and K2_TARGET is exactly 24.03 degrees** — encoding the number of null positions/crib positions.~~ **RETRACTED 2026-10-06:** datum artifact; the angle is 30.81° in one datum (see Datum correction).
 3. **24 crib positions span exactly 89.07 degrees on the 97-circle** — essentially a right angle (24/97 * 360).
 4. **Lodestone deflection from KRYPTOS = 231.79 degrees, mapping to ~62.5 positions** — essentially position 63, the start of BERLINCLOCK.
-5. **LOOMIS to KRYPTOS distance mod 31 = 7** — another encoding of the col7 parameter.
+5. ~~**LOOMIS to KRYPTOS distance mod 31 = 7** — another encoding of the col7 parameter.~~ **RETRACTED 2026-10-06:** datum artifact; the distance is 102.5 m (mod 31 = 9).
 
 **All geometric null masks tested (sector-based, bearing-based, triangulation-based, compass-based) produce noise-level scores (0-5/24) when combined with keyword substitution.** The geometry encodes STRUCTURAL PARAMETERS, not the cipher key itself.
 
@@ -88,21 +125,25 @@ Convert the four-point installation layout to polar coordinates centered on LOOM
 
 ### Findings
 
-**Polar coordinates from LOOMIS:**
+**Polar coordinates from LOOMIS (corrected 2026-10-06, NAD 83 LOOMIS):**
 | Point | East (m) | North (m) | r (m) | theta (degrees) |
 |-------|----------|-----------|-------|-----------------|
-| KRYPTOS | 109.05 | 72.28 | 130.83 | 56.46 |
-| LODESTONE | 26.66 | 7.41 | 27.67 | 74.46 |
-| K2_TARGET | 125.39 | 21.00 | 127.13 | 80.49 |
+| KRYPTOS | 83.16 | 59.92 | 102.50 | 54.22 |
+| LODESTONE | 0.77 | -4.94 | 5.00 | 171.18 |
+| K2_TARGET | 99.49 | 8.65 | 99.87 | 85.03 |
 
-**Notable polar products:**
-- LODESTONE: r * theta = 27.67 * 74.46 mod 97 = **24** (null count!)
-- K2_TARGET: r * theta = 127.13 * 80.49 mod 97 = **48** (W position!)
+As first published (mixed datums): KRYPTOS (109.05, 72.28, r 130.83, θ 56.46), LODESTONE (26.66, 7.41, r 27.67,
+θ 74.46), K2_TARGET (125.39, 21.00, r 127.13, θ 80.49).
 
-**Angular step sequences:** The angular gaps between sorted bearings from LOOMIS (18.0 degrees, 6.0 degrees, 336.0 degrees) convert to position steps of [5, 2, 91]. Using these as a stepping sequence around the 97-circle does not produce crib matches from any starting position.
+**Polar products (corrected):** r * theta mod 97 = 29 (KRYPTOS), 80 (LODESTONE), 53 (K2_TARGET). The published
+"LODESTONE = **24** (null count!)" and "K2_TARGET = **48** (W position!)" were datum artifacts. **RETRACTED.**
+
+**Angular step sequences (corrected):** The gaps between sorted bearings from LOOMIS are 30.81, 86.15 and
+243.04 degrees, giving position steps [8, 23, 65]. The published [5, 2, 91] came from the mixed-datum bearings.
+The stepping test was not rerun as a separate experiment. The script's rerun shows no crib matches in this section.
 
 ### Assessment
-[INTERNAL RESULT] The polar product r*theta mod 97 = 24 for LODESTONE is striking but may be coincidental (1/97 probability ≈ 1%). No actionable cipher method emerges from polar coordinate analysis. The installation geometry is better understood as encoding structural parameters (Section 7) than as generating position sequences.
+[INTERNAL RESULT] ~~The polar product r*theta mod 97 = 24 for LODESTONE is striking but may be coincidental (1/97 probability ≈ 1%).~~ Retracted with the datum fix. LOOMIS and the LODESTONE estimate are only 5.0 m apart, well inside the uncertainty of the imagery estimate, so any polar angle from LOOMIS to LODESTONE is effectively undetermined. No actionable cipher method emerges from polar coordinate analysis.
 
 ---
 
@@ -138,15 +179,16 @@ Map the installation triangle (KRYPTOS-LODESTONE-K2-LOOMIS) onto the K4 grid reg
 
 ### Findings
 
-**Grid-mapped triangle sizes:**
+**Grid-mapped triangle sizes (corrected 2026-10-06; first-published counts in brackets):**
 | Triangle | Inside | Outside |
 |----------|--------|---------|
-| KRYPTOS-LODESTONE-K2 | 27 | 70 |
-| KRYPTOS-LOOMIS-K2 | 32 | 65 |
-| LODESTONE-LOOMIS-K2 | 1 | 96 |
-| KRYPTOS-LODESTONE-LOOMIS | 5 | 92 |
+| KRYPTOS-LODESTONE-K2 | 32 [27] | 65 [70] |
+| KRYPTOS-LOOMIS-K2 | 34 [32] | 63 [65] |
+| LODESTONE-LOOMIS-K2 | 0 [1] | 97 [96] |
+| KRYPTOS-LODESTONE-LOOMIS | 2 [5] | 95 [92] |
 
-No triangle produces exactly 24 inside or 24 outside positions. The KRYPTOS-LODESTONE-K2 triangle has 27 inside (close to 24 but not exact), and the KRYPTOS-LOOMIS-K2 triangle has 32 inside.
+No triangle produces exactly 24 inside or 24 outside positions, before or after the correction. The script maps
+all four points onto the grid using LOOMIS as the origin, so the KRYPTOS-LODESTONE-K2 count changes too.
 
 ### Assessment
 [DERIVED FACT] The installation triangle does NOT directly define the null mask through geometric inclusion/exclusion on the grid. The four key points span too different a range when projected onto the 4-row K4 grid. The triangulation metaphor (Carter parallel) likely refers to the convergence of MULTIPLE independent encodings of the same parameter values (73, 24, 13, 11) rather than literal geometric selection.
@@ -306,9 +348,7 @@ Test cylinder wrapping, helical reading, zigzag route ciphers, circular rotation
 
 This is the most parsimonious explanation for WHY the grid is 31 columns wide. The grid width is not arbitrary formatting — it is a FUNCTIONAL MODULUS that converts geographic coordinate values into cipher parameters. The operation `38 mod 31 = 7` is trivially hand-executable, consistent with Scheidt's design philosophy of "embarrassingly simple" methods that are "novel in combination."
 
-**Cross-validation with installation geometry:**
-- LOOMIS to KRYPTOS distance = 130.8m, 130.8 mod 31 = **7** (redundant encoding of col7!)
-- This confirms the mod-31 frame through TWO independent channels: the K2 coordinates AND the physical distances.
+**Cross-validation with installation geometry:** ~~LOOMIS to KRYPTOS distance = 130.8m, 130.8 mod 31 = **7** (redundant encoding of col7!). This confirms the mod-31 frame through TWO independent channels.~~ **RETRACTED 2026-10-06:** datum artifact. In one datum the distance is 102.5 m (mod 31 = 9), so there is no second channel.
 
 ### Test Plan
 
@@ -320,14 +360,14 @@ This is the most parsimonious explanation for WHY the grid is 31 columns wide. T
 
 ## Additional Geometric Coincidences
 
-### The 24-Degree Angle at LOOMIS
-**[DERIVED FACT]** The angle at LOOMIS between rays to KRYPTOS and K2_TARGET is **24.03 degrees**, directly encoding the number of null positions (24) and crib positions (24). This angle is the opening of a 24-degree "window" centered on the LODESTONE direction (74.46 degrees), bounded by KRYPTOS (56.46 degrees) and K2 (80.49 degrees).
+### ~~The 24-Degree Angle at LOOMIS~~ (RETRACTED 2026-10-06)
+~~**[DERIVED FACT]** The angle at LOOMIS between rays to KRYPTOS and K2_TARGET is **24.03 degrees**, directly encoding the number of null positions (24) and crib positions (24).~~ Datum artifact. In one datum the angle is **30.81°**, and the LODESTONE direction from LOOMIS (171.18°) does not fall between the other two rays.
 
 ### Lodestone-to-BERLINCLOCK Connection
 **[DERIVED FACT]** The KRYPTOS-to-LODESTONE bearing (231.79 degrees) maps to position ~62.5 on the 97-circle, essentially pointing to position 63 — the start of BERLINCLOCK. The lodestone literally "points to" where Berlin Clock begins in the ciphertext.
 
-### LOOMIS-LODESTONE Bearing = Position 74
-**[DERIVED FACT]** The LOOMIS-to-LODESTONE bearing is 74.46 degrees, corresponding to position 74 — the W immediately after BERLINCLOCK (position 73 = K, last char of "BERLINCLOCK"). Position 74 is a consensus null and a W-delimiter. The lodestone bearing encodes the boundary between crib and non-crib zones.
+### ~~LOOMIS-LODESTONE Bearing = Position 74~~ (RETRACTED 2026-10-06)
+~~**[DERIVED FACT]** The LOOMIS-to-LODESTONE bearing is 74.46 degrees, corresponding to position 74.~~ Datum artifact. In one datum LOOMIS is **5.0 m** from the LODESTONE estimate at 171.18°. At that range the bearing is undetermined by the imagery estimate. The proximity itself is noted in the network_1984 README as a hypothesis about Sanborn's buried marker, not as an encoding.
 
 ### Distance Encoding
 **[DERIVED FACT]** KRYPTOS to LODESTONE distance = 104.9m. 104.9 mod 26 = 1 (B). KRYPTOS to K2 distance = 53.8m. 53.8 mod 26 = 2 (C). K2 to LODESTONE distance = 99.7m. 99.7 mod 26 = 22 (W). The W encoding in the K2-LODESTONE distance may connect to the W-delimiter hypothesis.
@@ -342,11 +382,11 @@ The Kryptos installation operates as a **multi-layered geometric encoding system
 
 2. **Digit arithmetic:** K2 coordinate digits (3, 8, 5, 7, 6, 5) encode message structure through elementary operations: 73 (message length), 24 (null count), 11 (BC length), 63 (BC start).
 
-3. **Bearing encoding:** Installation bearings encode position-level markers: LODESTONE bearing points to BC start (63), LOOMIS-LODESTONE bearing points to post-BC delimiter (74).
+3. **Bearing encoding:** Installation bearings encode position-level markers: LODESTONE bearing points to BC start (63). ~~LOOMIS-LODESTONE bearing points to post-BC delimiter (74).~~ (LOOMIS half retracted 2026-10-06, datum artifact.)
 
-4. **Angular encoding:** The 24-degree KRYPTOS-K2 angle at LOOMIS encodes the null/crib count directly.
+4. ~~**Angular encoding:** The 24-degree KRYPTOS-K2 angle at LOOMIS encodes the null/crib count directly.~~ (Retracted 2026-10-06; the angle is 30.81°.)
 
-5. **Distance encoding:** LOOMIS-KRYPTOS distance mod 31 = 7, providing redundant confirmation of the col7 parameter.
+5. ~~**Distance encoding:** LOOMIS-KRYPTOS distance mod 31 = 7, providing redundant confirmation of the col7 parameter.~~ (Retracted 2026-10-06; 102.5 m, mod 31 = 9.)
 
 The geometry tells us WHAT the cipher parameters are (confirming the DEFECTOR:AZ_beau+col7 model structure) but does NOT directly specify the cipher KEY or the exact null positions. The keyword "DEFECTOR" and the specific 24 null positions must come from a different source — likely the cipher structure itself (inner consistency constraints) or an as-yet-unidentified physical/textual clue.
 
@@ -362,25 +402,29 @@ The geometry tells us WHAT the cipher parameters are (confirming the DEFECTOR:AZ
 
 ## Appendix: Installation Geometry Summary
 
+Corrected 2026-10-06: LOOMIS rows use NAD 83(1993). Mod columns use round(value). Three entries that were
+wrong independent of the datum are also fixed: KRYPTOS-LODESTONE b mod 31 (15, was 14), KRYPTOS-K2
+b mod 26 (6(G), was 4(E)), and LODESTONE-LOOMIS b mod 31 (that row is fully replaced).
+
 | From | To | Bearing | Distance | b mod 26 | d mod 26 | b mod 31 | d mod 31 |
 |------|----|---------|----------|----------|----------|----------|----------|
-| KRYPTOS | LODESTONE | 231.79 | 104.9m | 24(Y) | 1(B) | 14 | 12 |
-| KRYPTOS | LOOMIS | 236.46 | 130.8m | 2(C) | 1(B) | 19 | **7** |
-| KRYPTOS | K2 | 162.33 | 53.8m | 4(E) | 2(C) | 7 | 23 |
-| LODESTONE | LOOMIS | 254.46 | 27.7m | 20(U) | 2(C) | 7 | 28 |
+| KRYPTOS | LODESTONE | 231.79 | 104.9m | 24(Y) | 1(B) | 15 | 12 |
+| KRYPTOS | LOOMIS | 234.22 | 102.5m | 0(A) | 24(Y) | 17 | 9 |
+| KRYPTOS | K2 | 162.33 | 53.8m | 6(G) | 2(C) | 7 | 23 |
+| LODESTONE | LOOMIS | 351.18 | 5.0m | 13(N) | 5(F) | 10 | 5 |
 | LODESTONE | K2 | 82.16 | 99.7m | 4(E) | 22(W) | 20 | 7 |
-| LOOMIS | K2 | 80.49 | 127.1m | 2(C) | 23(X) | 18 | **3** |
-| LOOMIS | KRYPTOS | 56.46 | 130.8m | 4(E) | 1(B) | 25 | **7** |
-| LOOMIS | LODESTONE | 74.46 | 27.7m | 22(W) | 2(C) | 12 | 28 |
+| LOOMIS | K2 | 85.03 | 99.9m | 7(H) | 22(W) | 23 | 7 |
+| LOOMIS | KRYPTOS | 54.22 | 102.5m | 2(C) | 24(Y) | 23 | 9 |
+| LOOMIS | LODESTONE | 171.18 | 5.0m | 15(P) | 5(F) | 16 | 5 |
 
-**Key vertex angles:**
+**Key vertex angles (corrected; first-published value in brackets where LOOMIS is involved):**
 | Vertex | Ray 1 | Ray 2 | Angle |
 |--------|-------|-------|-------|
-| LOOMIS | KRYPTOS | K2_TARGET | **24.03** |
+| LOOMIS | KRYPTOS | K2_TARGET | 30.81 [24.03] |
 | KRYPTOS | LODESTONE | K2_TARGET | 69.46 |
-| KRYPTOS | LOOMIS | K2_TARGET | **74.13** |
-| K2_TARGET | KRYPTOS | LODESTONE | **80.17** |
-| K2_TARGET | KRYPTOS | LOOMIS | **81.84** |
+| KRYPTOS | LOOMIS | K2_TARGET | 71.89 [74.13] |
+| K2_TARGET | KRYPTOS | LODESTONE | 80.17 |
+| K2_TARGET | KRYPTOS | LOOMIS | 77.30 [81.84] |
 | LODESTONE | KRYPTOS | K2_TARGET | 30.37 |
 
-*Last updated: 2026-03-14. Analysis by Geometry Agent.*
+*Last updated: 2026-10-06 (datum correction). Original analysis 2026-03-14 by Geometry Agent.*

@@ -1,0 +1,67 @@
+# Ruff configuration for the kryptos repo.
+#
+# There is deliberately no pyproject.toml at the repo root (see CLAUDE.md:
+# the core package is stdlib-only and `pip install -e .` is not supported),
+# so lint config lives here.
+#
+# Run:  ruff check .
+#
+# Scope rationale: this repo is ~1,700 Python files, but only src/,
+# kryptosbot/, tests/, ops/ and tools/ are maintained code. scripts/ is a
+# write-once experiment archive of ~500 attack scripts whose value is their
+# recorded result, not their style; scratch_solve/ and archive/ are frozen.
+# Excluding vendored and frozen trees is what makes the remaining count
+# mean something.
+
+target-version = "py311"
+line-length = 100
+
+extend-exclude = [
+    "venv",                 # third-party dependency source, not ours
+    "external",             # vendored reference implementations (Bean et al.)
+    "archive",              # frozen bulk archive
+    "kryptosbot/_archive",  # quarantined legacy runners (solve.py, campaign_v2.py)
+    "scratch",
+    "scratch_solve",        # CTF scratch work, frozen after the contest
+    "analysis_runs",
+    "reference",
+    "results",
+    "artifacts",
+    "checkpoints",
+    "logs",
+    "null_baselines",
+    "oracle_probe",
+    ".worktrees",
+]
+
+[lint]
+# Ruff's default rule set (pycodestyle errors + Pyflakes). Deliberately not
+# widening to bugbear/pyupgrade/etc: that would add thousands of findings to
+# a codebase that has not yet cleared the ones it has.
+select = ["E4", "E7", "E9", "F"]
+
+ignore = [
+    # Module-level import not at top of file.
+    #
+    # ARCHITECTURAL, NOT A DEFECT. With no pyproject.toml, every standalone
+    # script and several package modules must run the documented bootstrap
+    #     _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    #     sys.path.insert(0, os.path.join(_ROOT, "src"))
+    # BEFORE importing anything from `kryptos`. E402 is the unavoidable
+    # consequence of that decision and fires ~4,700 times. Revisit only if
+    # the project ever adopts a real package install.
+    "E402",
+]
+
+[lint.per-file-ignores]
+# scripts/ and audits/ are the experiment archive: dense one-liner style is
+# idiomatic there and reformatting it would churn recorded artifacts for no
+# research gain. The bug-shaped rules (F821 undefined-name, F841 unused-var,
+# F811 redefinition) stay ON everywhere -- in a cipher sweep an unused
+# variable can mean a parameter is silently not being tested.
+"scripts/**" = ["E701", "E702", "E703", "E401", "E731", "E741", "F541"]
+"audits/**"  = ["E701", "E702", "E703", "E401", "E731", "E741", "F541"]
+
+# Tests re-import names inside test bodies for locality; that is intentional.
+"tests/**"            = ["F811"]
+"kryptosbot/tests/**" = ["F811"]

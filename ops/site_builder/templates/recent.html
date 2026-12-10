@@ -1,14 +1,17 @@
 {% extends "base.html" %}
 {% block title %}Recent Additions | kryptosbot.com{% endblock %}
 {% block page_path %}/recent/{% endblock %}
-{% block meta_description %}The most recently recorded Kryptos K4 experiments and eliminations.{% endblock %}
+{% block meta_description %}The most recently recorded Kryptos K4 experiments.{% endblock %}
 
 {% block content %}
 <h1>Recent Additions</h1>
 <p>
   The 50 most recent experiment records that carry a test date, newest first.
-  Records without a recorded date, and recent campaigns documented in the
-  project repository but not yet imported into this site, do not appear here.
+  Records without a recorded date do not appear here. Some tests run since
+  September 2026 are not listed yet: a result is added to this site only once
+  its reproduction command runs from the public repository alone, and several
+  still depend on files that are not public, such as book texts and large
+  stored tables.
 </p>
 
 {% if recent_eliminations %}
@@ -26,6 +29,6 @@
 </div>
 {% endfor %}
 {% else %}
-<p>No eliminations recorded yet.</p>
+<p>No records yet.</p>
 {% endif %}
 {% endblock %}
