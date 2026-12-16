@@ -300,3 +300,28 @@ def test_encoding_chart_is_rendered_once_in_build_and_listed_in_sitemap(tmp_path
     build._write_sitemap({"substitution": {}}, str(tmp_path))
     locs = re.findall(r"<loc>([^<]+)</loc>", (tmp_path / "sitemap.xml").read_text())
     assert "https://www.kryptosbot.com/encoding-chart/" in locs
+
+
+def test_bean_notice_needs_the_retraction_marker_not_a_mention(tmp_path, monkeypatch):
+    """Only a log note carrying the 2026-08-24 retraction marker withdraws a
+    record's Bean verdict on the site. A note that merely mentions the Bean
+    frame error (the 2026-12-12 audit's dependence flags do) must not print
+    the stock correction on that record's page."""
+    import json
+
+    from ops.site_builder import build
+
+    log = {
+        "retracted_script": {"notes": "old note || RETRACTED 2026-08-24 (Bean frame error): this result gated on the frozen sets"},
+        "flagged_script": {"notes": "FLAG 2026-12-12 (retraction audit; status left unchanged): [R1] leans on the Bean frame error retracted 2026-08-24"},
+        "plain_script": {"notes": "nothing to see"},
+        "no_notes_script": {},
+    }
+    (tmp_path / "exhaustion_log.json").write_text(json.dumps(log))
+    monkeypatch.setattr(build, "PROJECT_ROOT", str(tmp_path))
+
+    got = build._bean_frame_retracted_scripts()
+
+    assert "retracted_script" in got
+    assert "flagged_script" not in got
+    assert "plain_script" not in got and "no_notes_script" not in got

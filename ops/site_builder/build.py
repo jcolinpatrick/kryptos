@@ -192,6 +192,15 @@ def _newest_result_date() -> str:
     return _dt.date.fromtimestamp(newest).isoformat()
 
 
+# The marker every 2026-08-24 retraction note carries. Only this withdraws a
+# Bean verdict on a page. The test used before ("Bean frame error" anywhere in
+# the notes) also matched the dependence flags of the 2026-12-12 retraction
+# audit ("leans on the Bean frame error retracted 2026-08-24 ... status left
+# unchanged"), and would have printed the stock "Bean check not applicable"
+# notice on records whose own Bean check was not the problem.
+_BEAN_RETRACTION_MARKER = re.compile(r"RETRACTED \d{4}-\d\d-\d\d \(Bean frame error\)")
+
+
 def _bean_frame_retracted_scripts() -> set:
     """Script ids whose Bean verdict was retracted on 2026-08-24.
 
@@ -209,7 +218,7 @@ def _bean_frame_retracted_scripts() -> set:
     try:
         with open(path) as fh:
             for sid, entry in _json.load(fh).items():
-                if "Bean frame error" in str(entry.get("notes", "")):
+                if _BEAN_RETRACTION_MARKER.search(str(entry.get("notes", ""))):
                     out.add(sid)
     except Exception:
         return set()
