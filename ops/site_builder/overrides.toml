@@ -1976,3 +1976,177 @@ scope_limitations = [
 ]
 
 # <<< END generated block: K4 results 2026-09 to 2026-12 <<<
+
+# >>> BEGIN block: hand-checkable arguments found by Codex, 2026-12-15/16 (written by hand) >>>
+# Each was re-derived with independent code before it was added. One command checks all eight:
+#   PYTHONPATH=src python3 scripts/audit/audit_codex_pencil_checks_2026_12_16.py
+# Letters are counted from 1 on these pages (the first O of K4 is letter 1).
+
+[elimination.E-PENCIL-01]
+title = "Any fixed letter table with a repeating key: exactly which key lengths can fit"
+category = "substitution"
+confidence_tier = 1
+no_score = true
+verdict = "ELIMINATED"
+description = "Model: one fixed 26 by 26 table with every letter once in each row and once in each column (the sculpture's chart is one such table; so is any chart made from two mixed alphabets). A key letter picks a row, the message letter picks a column, the cell is the carved letter. The key repeats in order and the letters stay in their carved positions. Result: a key length fits the 24 known letters exactly when it divides none of the seven distances 34, 36, 42, 43, 44, 45 and 50. Five of the distances are direct: at that distance the same row would have to turn one letter into two different letters, or two different letters into the same one (for example letters 25 and 67, 42 apart, turn T and L both into V). The other two come from letters 28 and 66, where R is carved P both times, which forces the same row at both. So key lengths 1 to 7, 9 to 12, 14, 15, 17, 18, 21, 22 and 25 are impossible for every such table, and 8, 13, 16, 19, 20, 23, 24 and 26 can fit. A length-8 key needs at least four different key letters; every other length that fits needs at least three."
+plain_summary = "Takes the most general chart cipher of the K1 and K2 kind: any square table of letters, used with a key word that repeats. Seven pairs of known letters decide the whole question with pencil and paper. Key words of 1 to 7 letters, 9 to 12 letters and 14 letters cannot have produced K4 with the letters where they are carved, whatever table was used. Key words of 8 or 13 letters can fit the 24 known letters, which is not the same as reading the message: fitting 24 letters says nothing about the other 73."
+result_line = "Ruled out for key words of 1 to 7, 9 to 12 and 14 letters, whatever table is used. Key words of 8 or 13 letters can still fit the 24 known letters."
+repro_command = "PYTHONPATH=src python3 scripts/audit/audit_codex_pencil_checks_2026_12_16.py"
+repro_note = "Found by Codex on 2026-12-16 with explicit example tables for every length that fits. Re-derived on 2026-12-16 with separate code that decides each key length exactly (lengths 1 to 200) and counts the fewest key letters; both agree. The 72 example tables Codex saved (lengths 8 to 97) were also read independently: each is a valid table and regenerates all 24 known letters. Clean-copy run: 94 s on one core for the whole command."
+assumptions = [
+  "The letters are in their carved positions: EASTNORTHEAST at letters 22-34 and BERLINCLOCK at letters 64-74",
+  "One table for the whole message, every letter once in each row and once in each column",
+  "The key repeats in order, one key letter per message letter",
+]
+scope_limitations = [
+  "A table that changes during the message, or a key that skips, restarts or is used out of order.",
+  "A rearrangement of the letters before or after the table.",
+  "A table with a repeated letter in a row or column.",
+  "For the lengths that fit, nothing here reads the message or says which table was used.",
+]
+
+[elimination.E-PENCIL-02]
+title = "A repeating key on a fixed letter table, with the same two letters swapped at every repeat"
+category = "substitution"
+confidence_tier = 1
+no_score = true
+verdict = "ELIMINATED"
+description = "Model: the fixed table of the record above, plus one extra move: each time the key word starts again, the same two letters are exchanged, either on the message side or on the carved side (the exchange may also be left out, and the place where the key word starts is free). Result: no key of 1 to 7 letters or of 9 letters can give the 24 known letters, for any table and any pair of exchanged letters. Checked settings in the independent run: 68,460 (key lengths 1 to 14, every starting place, both sides, all 325 pairs and no exchange), each decided exactly. Lengths 8 and 10 to 14 have settings that fit the known letters."
+plain_summary = "Adds one hand move to the repeating-key chart cipher: every time the key word comes round again, swap the same two letters. Short contradictions among the known letters (two Ps, two Fs, two Ns, two Vs) rule this out for key words of 1 to 7 letters and of 9 letters, whatever table and whatever two letters are used."
+result_line = "Ruled out for key words of 1 to 7 letters and of 9 letters, whatever table is used and whichever two letters are swapped."
+repro_command = "PYTHONPATH=src python3 scripts/audit/audit_codex_pencil_checks_2026_12_16.py"
+repro_note = "Found by Codex on 2026-12-16 as a pencil argument. Re-derived on 2026-12-16 with separate code that decides every setting exactly; the impossible lengths among 1 to 14 are exactly 1 to 7 and 9."
+assumptions = [
+  "The letters are in their carved positions",
+  "One fixed table with every letter once in each row and column; the same exchange at every repeat of the key",
+]
+scope_limitations = [
+  "Several exchanges at once, a different exchange each repeat, or exchanges on both sides.",
+  "A key boundary that moves, or a rearrangement of the letters.",
+]
+
+[elimination.E-PENCIL-03]
+title = "Two alphabet strips with a key that steps by a fixed amount at each repeat"
+category = "substitution"
+confidence_tier = 1
+no_score = true
+verdict = "ELIMINATED"
+description = "Model: the message letter is found on one strip and the carved letter on another; the two strips may list the alphabet in any order. A numerical key repeats, and at every repeat the whole key moves on by one fixed amount (zero included). Either sign. Result: impossible for every key length that divides 42 (1, 2, 3, 6, 7, 14, 21, 42), 4 (1, 2, 4) or 9 (1, 3, 9), for any two strips. Letters 25 and 29 are both T, letters 67 and 71 are both L, and each pair is 42 after the other. Letters 25 and 67 are both carved V, so the same four-place step would have to carve the same letter at 29 and 71; the carving has R and Z. In the same way S and T at letters 24, 25 and again at 33, 34 are carved R, V and then S, S. A sum of several such keys fails the same way when each of them has a length dividing 42 or 4, for example a four-letter word added to an unrelated seven-letter word."
+plain_summary = "Two sliding alphabet strips, in any letter order, with a key word that repeats and shifts along by a fixed step each time round. Four known letters are enough to rule it out for key lengths 1, 2, 3, 4, 6, 7, 9, 14, 21 and 42: the same change from T to L happens twice, and the carving answers it two different ways."
+result_line = "Ruled out for key lengths 1, 2, 3, 4, 6, 7, 9, 14, 21 and 42, whatever order the letters are in on the two strips."
+repro_command = "PYTHONPATH=src python3 scripts/audit/audit_codex_pencil_checks_2026_12_16.py"
+repro_note = "Found by Codex on 2026-12-16 as a pencil argument. Checked on 2026-12-16 by building 40,000 random ciphers of this kind, and 40,000 random sums of such keys, with separate code: the four-letter relation the argument relies on held in every one, and K4 breaks it."
+assumptions = [
+  "The letters are in their carved positions",
+  "Each strip holds every letter once; the step added at each repeat is the same every time",
+]
+scope_limitations = [
+  "A step that changes from one repeat to the next, a skipped key position, or a second chart that changes between rows.",
+  "A rearrangement of the letters.",
+  "Key lengths that divide none of 42, 4 and 9 (5, 8, 10, 11, 12, 13 and so on) are not covered by this argument.",
+]
+
+[elimination.E-PENCIL-04]
+title = "Unrelated column alphabets with one rearrangement applied again at every repeat"
+category = "substitution"
+confidence_tier = 1
+no_score = true
+verdict = "ELIMINATED"
+description = "Model: a row of substitution alphabets, one per key position, with no relation between them. At every repeat of the row, one fixed reversible rearrangement of the alphabet is applied once more, either to the message letter before the lookup or to the carved letter after it. Result: rearranging the message side is impossible for every row length that divides 42; rearranging the carved side is impossible for every row length that divides 4 or 9. The letters used are T, T, L, L at 25, 29, 67, 71 (carved V, R, V, Z) and S, T at 24, 25 and 33, 34 (carved R, V and S, S)."
+plain_summary = "Lets every column of a seven-column sheet have its own secret alphabet, and adds a fixed shuffle of the alphabet each time the writer starts a new row. With the shuffle on the message side this cannot produce K4 at any width dividing 42, including 6, 7 and 14; with it on the carved side, not at widths 1, 2, 3, 4 or 9."
+result_line = "Ruled out at every row length that divides 42 (6, 7 and 14 among them) when the shuffle is on the message side, and at row lengths 1, 2, 3, 4 and 9 when it is on the carved side."
+repro_command = "PYTHONPATH=src python3 scripts/audit/audit_codex_pencil_checks_2026_12_16.py"
+repro_note = "Found by Codex on 2026-12-16 as a pencil argument. Checked on 2026-12-16 with 400,000 random ciphers of this kind built by separate code: in all 14,252 that reproduced K4's coincidence (the two Vs, or the two Ss) the equality that K4 lacks was forced."
+assumptions = [
+  "The letters are in their carved positions",
+  "The same rearrangement at every repeat; each column alphabet turns different letters into different letters",
+]
+scope_limitations = [
+  "A rearrangement that changes from repeat to repeat, or one on both sides at once.",
+  "Omitted letters or a rearrangement of the message.",
+]
+
+[elimination.E-PENCIL-05]
+title = "A changing alphabet whose change after the letter S is always the same"
+category = "substitution"
+confidence_tier = 1
+no_score = true
+verdict = "ELIMINATED"
+description = "Model: an alphabet that changes as the message is written. After the message letter S (or after AS, or after EAS) the writer reorders the input slots of the current alphabet in one fixed way. The alphabet itself may be completely different at different places. Result: impossible. EAST occurs twice in the known plaintext, at letters 22-25 and 31-34, carved FLRV and GKSS. The second time S and T are carved alike, which forces the fixed change to bring the old S slot to T; the first time they are carved differently, which forbids exactly that. Two rotating strips whose movement is set by the last message letter are a special case."
+plain_summary = "The word EAST appears twice in the known text. The second time its last two letters, S and T, are carved as the same letter; the first time they are not. That rules out any scheme where the alphabet is reshuffled in a fixed way after each S, however the alphabet started out."
+result_line = "Ruled out. The word EAST is carved two ways, FLRV and GKSS, and no fixed change after S can give both."
+repro_command = "PYTHONPATH=src python3 scripts/audit/audit_codex_pencil_checks_2026_12_16.py"
+repro_note = "Found by Codex on 2026-12-16 as a pencil argument. Checked on 2026-12-16 with 100,000 random instances built by separate code."
+assumptions = [
+  "The letters are in their carved positions",
+  "The change made after S reorders the input side and depends only on the letters just written",
+]
+scope_limitations = [
+  "A change that relabels the carved side instead (Codex gives a worked example that escapes the argument this way).",
+  "A change that depends on the carved letter, on the position on the sheet or on longer history.",
+  "A rearrangement of the letters.",
+]
+
+[elimination.E-PENCIL-06]
+title = "How many different shifts the known letters need on the named charts"
+category = "key-models"
+confidence_tier = 1
+no_score = true
+verdict = "ELIMINATED"
+description = "Model: every key letter stands for one fixed shift, the letters stay in their carved positions, and the key letters may be used in ANY order (a key sheet copied in any order, not only a repeating word). Count: with the ordinary alphabet on both sides the 24 known letters need 14 different shifts by subtraction and 12 by addition. Over the sixteen pairings of the ordinary alphabet and the keyword alphabets KRYPTOS, PALIMPSEST and ABSCISSA, under both rules, the smallest number is 12. So on these charts no key with fewer than 12 different letters can fit, in any order. With one secret alphabet on both sides the bound drops to 4 by subtraction; Codex gives an alphabet that reaches 4, and that alphabet was re-checked. Codex also reports 5 by addition and 3 with two secret alphabets; those two figures were not re-checked."
+plain_summary = "Before trying any arrangement of a key, count how many different shifts the known letters demand. On the ordinary alphabet and the sculpture's own keyword alphabets the answer is never below 12. A key word with fewer than 12 different letters, such as KRYPTOS (7), PALIMPSEST (8) or ABSCISSA (5), therefore cannot work on these charts however its letters are ordered or repeated, as long as the message letters stay where they are carved."
+result_line = "With the letters where they are carved, the known letters need at least 12 different shifts on these charts, so KRYPTOS (7 different letters), PALIMPSEST (8) and ABSCISSA (5) cannot be the whole key in any order."
+repro_command = "PYTHONPATH=src python3 scripts/audit/audit_codex_pencil_checks_2026_12_16.py"
+repro_note = "Found by Codex on 2026-12-16. The table of sixteen chart pairs was recomputed on 2026-12-16 with separate code and matches cell for cell; the constructed four-shift alphabet was checked as well."
+assumptions = [
+  "The letters are in their carved positions",
+  "The same key letter always gives the same shift",
+  "Charts: the ordinary alphabet and the keyword alphabets KRYPTOS, PALIMPSEST, ABSCISSA, on either side",
+]
+scope_limitations = [
+  "A secret alphabet (the bound falls to 4 with one; Codex reports 3 with two).",
+  "A rearrangement of the message letters, or a key letter whose shift depends on where it is used.",
+]
+
+[elimination.E-PENCIL-07]
+title = "Twenty-two short self-keying rules settled by four letter pairs of EASTNORTHEAST"
+category = "key-models"
+confidence_tier = 1
+no_score = true
+verdict = "ELIMINATED"
+description = "Model: after a starting key runs out, the key for each letter is the message letter or the carved letter a fixed number of places back (1 to 11). carved rank = plus or minus message rank, plus or minus earlier rank, plus a constant; each of the three ranks may be read on the ordinary alphabet or on the KRYPTOS alphabet. Result: none of the 22 rules (11 delays, two kinds of feedback) fits, using only letters inside EASTNORTHEAST, so a restart just before letter 22 does not rescue any of them. Four pairs of letters do all the work: 33 and 34, 30 and 31, 30 and 33, 32 and 33. Direct count in the independent run: 704 conventions (22 rules, 8 choices of alphabets, 4 choices of signs), any constant, 0 fits."
+plain_summary = "Self-keying (autokey) ciphers use the message itself, or the cipher text itself, a few letters back as the key. For every delay from 1 to 11, and for both kinds, the last few letters of EASTNORTHEAST already contradict the rule on the ordinary and KRYPTOS alphabets. The simplest case: letters 33 and 34 are both carved S and both have Q seven places back, yet the message letters there are S and T."
+result_line = "None of the 22 rules fits: delays of 1 to 11 letters, with the message or the cipher text as the key, on the ordinary and the KRYPTOS alphabets."
+repro_command = "PYTHONPATH=src python3 scripts/audit/audit_codex_pencil_checks_2026_12_16.py"
+repro_note = "Found by Codex on 2026-12-16. Its table of which delays each pair rules out was recomputed on 2026-12-16 with separate code and matches. The note lists only witnesses that lie inside the word and, for message feedback, avoid the key letter N; without those two restrictions each pair rules out more delays, never fewer."
+assumptions = [
+  "The letters are in their carved positions",
+  "The rule keeps one delay, one set of alphabets and one set of signs from letter 22 to letter 34",
+  "Alphabets: ordinary A to Z and KRYPTOS",
+]
+scope_limitations = [
+  "Delays of 12 or more (only the end letters of the word test delay 12).",
+  "A restart inside the word, other charts, an interrupted count, or letters moved before the feedback.",
+]
+
+[elimination.E-PENCIL-08]
+title = "The letter above as the key, on sheets 42 and 14 letters wide"
+category = "bespoke"
+confidence_tier = 1
+no_score = true
+verdict = "ELIMINATED"
+description = "Idea: K3 was written on a 42-column sheet and then a 14-column sheet, and the two known K4 passages start 42 letters apart, so each letter of BERLINCLOCK has a known letter above it. Rule tested: use the letter directly above as the key on a fixed chart. Width 42: if the key is the decoded letter above, letters 67 and 71 both have key T and message L but are carved V and Z; if the key is the carved letter above, letters 68 and 69 both have key Q and carved letter T but read I and N. No fixed chart can do either, whatever its alphabets. Width 14 on the sculpture's own chart: starting from the known E at letter 22 and stepping down the column through letters 36, 50 and 64 gives N, H, O, where the known letter at 64 is B. All eleven columns give OHEFKQRFWST against BERLINCLOCK (0 of 11); using the carved letter above as key gives FXGVGCBDOSE (1 of 11)."
+plain_summary = "Because the two known passages sit one above the other on a 42-wide sheet, one natural hand rule is to use the letter above as the key. On the 42-wide sheet the known letters contradict that rule outright, for any chart. On the 14-wide sheet with the sculpture's chart, the rule predicts all eleven letters of BERLINCLOCK from EASTNORTHEAST and gets none of them right. Using the carved letter above as the key instead gets one of the eleven right."
+result_line = "Ruled out on the 42-wide sheet for any chart. On the 14-wide sheet with the sculpture's chart the rule gets none of the eleven letters of BERLINCLOCK right with the decoded letter above as the key, and one of the eleven with the carved letter above."
+repro_command = "PYTHONPATH=src python3 scripts/audit/audit_codex_pencil_checks_2026_12_16.py"
+repro_note = "Found by Codex on 2026-12-15. The two contradictions and both eleven-letter predictions were recomputed on 2026-12-16 with separate code and match. Codex's wider search of 8,638,228 word-derived alphabets at width 14 is NOT part of this record: it has not been re-run."
+assumptions = [
+  "The letters are in their carved positions",
+  "Width 42: one fixed reversible chart for the whole message",
+  "Width 14: the sculpture's chart read the way K1 and K2 read it, key taken from the letter directly above",
+]
+scope_limitations = [
+  "A different way of reading the sheet, or a third input.",
+  "Width 14 with other charts (Codex searched a large list; that search is held until it is reproduced).",
+]
+# <<< END block: hand-checkable arguments found by Codex, 2026-12-15/16 <<<

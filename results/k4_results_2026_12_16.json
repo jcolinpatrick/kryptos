@@ -1,0 +1,74 @@
+[
+ {
+  "experiment": "E-PENCIL-01",
+  "description": "Any fixed letter table with a repeating key: exactly which key lengths can fit",
+  "verdict": "ELIMINATED",
+  "timestamp": "2026-12-16T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 scripts/audit/audit_codex_pencil_checks_2026_12_16.py",
+  "found_by": "Codex",
+  "checked_by": "Claude Code, independent code, 2026-12-16"
+ },
+ {
+  "experiment": "E-PENCIL-02",
+  "description": "A repeating key on a fixed letter table, with the same two letters swapped at every repeat",
+  "verdict": "ELIMINATED",
+  "timestamp": "2026-12-16T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 scripts/audit/audit_codex_pencil_checks_2026_12_16.py",
+  "found_by": "Codex",
+  "checked_by": "Claude Code, independent code, 2026-12-16"
+ },
+ {
+  "experiment": "E-PENCIL-03",
+  "description": "Two alphabet strips with a key that steps by a fixed amount at each repeat",
+  "verdict": "ELIMINATED",
+  "timestamp": "2026-12-16T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 scripts/audit/audit_codex_pencil_checks_2026_12_16.py",
+  "found_by": "Codex",
+  "checked_by": "Claude Code, independent code, 2026-12-16"
+ },
+ {
+  "experiment": "E-PENCIL-04",
+  "description": "Unrelated column alphabets with one rearrangement applied again at every repeat",
+  "verdict": "ELIMINATED",
+  "timestamp": "2026-12-16T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 scripts/audit/audit_codex_pencil_checks_2026_12_16.py",
+  "found_by": "Codex",
+  "checked_by": "Claude Code, independent code, 2026-12-16"
+ },
+ {
+  "experiment": "E-PENCIL-05",
+  "description": "A changing alphabet whose change after the letter S is always the same",
+  "verdict": "ELIMINATED",
+  "timestamp": "2026-12-16T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 scripts/audit/audit_codex_pencil_checks_2026_12_16.py",
+  "found_by": "Codex",
+  "checked_by": "Claude Code, independent code, 2026-12-16"
+ },
+ {
+  "experiment": "E-PENCIL-06",
+  "description": "How many different shifts the known letters need on the named charts",
+  "verdict": "ELIMINATED",
+  "timestamp": "2026-12-16T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 scripts/audit/audit_codex_pencil_checks_2026_12_16.py",
+  "found_by": "Codex",
+  "checked_by": "Claude Code, independent code, 2026-12-16"
+ },
+ {
+  "experiment": "E-PENCIL-07",
+  "description": "Twenty-two short self-keying rules settled by four letter pairs of EASTNORTHEAST",
+  "verdict": "ELIMINATED",
+  "timestamp": "2026-12-16T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 scripts/audit/audit_codex_pencil_checks_2026_12_16.py",
+  "found_by": "Codex",
+  "checked_by": "Claude Code, independent code, 2026-12-16"
+ },
+ {
+  "experiment": "E-PENCIL-08",
+  "description": "The letter above as the key, on sheets 42 and 14 letters wide",
+  "verdict": "ELIMINATED",
+  "timestamp": "2026-12-15T00:00:00",
+  "repro_command": "PYTHONPATH=src python3 scripts/audit/audit_codex_pencil_checks_2026_12_16.py",
+  "found_by": "Codex",
+  "checked_by": "Claude Code, independent code, 2026-12-16"
+ }
+]
