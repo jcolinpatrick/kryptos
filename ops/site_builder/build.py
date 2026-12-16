@@ -329,6 +329,52 @@ def build():
 
     env.filters["format_date"] = _format_date
 
+    _MONTHS = ("January", "February", "March", "April", "May", "June", "July",
+               "August", "September", "October", "November", "December")
+
+    def _human_date(val: str, year: bool = True) -> str:
+        """'2026-12-16...' -> '16 Dec 2026' (or '16 Dec'). Unparseable input comes back as given."""
+        try:
+            y, m, d = int(val[:4]), int(val[5:7]), int(val[8:10])
+            return f"{d} {_MONTHS[m - 1][:3]}" + (f" {y}" if year else "")
+        except (ValueError, IndexError, TypeError):
+            return (val or "")[:10]
+
+    def _month_label(val: str) -> str:
+        try:
+            return f"{_MONTHS[int(val[5:7]) - 1]} {int(val[:4])}"
+        except (ValueError, IndexError, TypeError):
+            return "Undated"
+
+    # A full stop after one of these does not end a sentence.
+    _ABBREVIATIONS = {"vol", "vols", "no", "nos", "e.g", "i.e", "etc", "vs", "cf",
+                      "ca", "approx", "fig", "figs", "p", "pp", "st", "dr", "mr",
+                      "mrs", "ms", "jr", "sr", "ed", "eds", "c", "incl", "viz"}
+
+    def _first_sentence(val: str, limit: int = 230) -> str:
+        """First sentence of a summary, for one-line previews on the latest lists.
+
+        A full stop only ends the sentence when a space and a capital letter or
+        digit follow it, so 'K1 and K2' or 'M-94' never cut it short. Anything
+        longer than `limit` is cut at a word and marked with an ellipsis.
+        """
+        text = " ".join(str(val or "").split())
+        if not text:
+            return ""
+        out = text
+        for m in re.finditer(r"[.!?](?=\s+[A-Z0-9(\"'])", text):
+            before = text[: m.start()].rsplit(None, 1)[-1].lstrip("(").lower()
+            if m.group() == "." and before in _ABBREVIATIONS:
+                continue
+            out = text[: m.end()]
+            break
+        if len(out) > limit:
+            out = out[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "\u2026"
+        return out
+
+    env.filters["human_date"] = _human_date
+    env.filters["first_sentence"] = _first_sentence
+
     # K4 ciphertext. Every derived figure below needs it, so it is imported once
     # here at the head of the section rather than beside the page that uses it.
     try:
@@ -613,9 +659,24 @@ def build():
     # 8) Render pages
     pages_built = 0
 
+    # Dated records, newest first. The home page shows the top few and
+    # /recent/ shows fifty, grouped by month.
+    recent = sorted(
+        [e for e in eliminations if e.date_tested],
+        key=lambda e: e.date_tested,
+        reverse=True,
+    )[:50]
+    recent_groups: list[dict] = []
+    for e in recent:
+        label = _month_label(e.date_tested)
+        if not recent_groups or recent_groups[-1]["label"] != label:
+            recent_groups.append({"label": label, "items": []})
+        recent_groups[-1]["items"].append(e)
+
     # Home
     _render(env, "home.html", "index.html", {
         **global_ctx,
+        "latest_eliminations": recent[:4],
         "total_experiments": total_experiments,
         "total_scripts": total_scripts,
         "total_configs": total_configs_disproven,
@@ -712,15 +773,11 @@ def build():
     })
     pages_built += 1
 
-    # Recent
-    recent = sorted(
-        [e for e in eliminations if e.date_tested],
-        key=lambda e: e.date_tested,
-        reverse=True,
-    )[:50]
+    # Recent (the list itself is built above, before the home page)
     _render(env, "recent.html", "recent/index.html", {
         **global_ctx,
         "recent_eliminations": recent,
+        "recent_groups": recent_groups,
     })
     pages_built += 1
 

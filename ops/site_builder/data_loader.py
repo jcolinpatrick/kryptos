@@ -77,6 +77,10 @@ class SiteElimination:
 
     # Plain-English summary for non-technical readers
     plain_summary: str = ""
+    # One sentence saying what the test found, written by hand in an overrides
+    # file. Shown on the home page's latest strip and on /recent/. A record
+    # without one shows the first sentence of plain_summary there instead.
+    result_line: str = ""
 
     # Extra fields from results JSON (unstructured)
     extra: dict[str, Any] = field(default_factory=dict)
@@ -729,7 +733,7 @@ def apply_overrides(
             "period_range", "key_model", "transposition_family", "alphabet",
             "confidence_tier", "scope_limitations", "assumptions",
             "repro_command", "repro_note", "withdrawn_note", "correction_note", "truth_tag", "verdict",
-            "configs_tested", "best_score", "plain_summary",
+            "configs_tested", "best_score", "plain_summary", "result_line",
         ):
             if attr in ovr:
                 value = ovr[attr]

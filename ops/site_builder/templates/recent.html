@@ -1,32 +1,41 @@
 {% extends "base.html" %}
-{% block title %}Recent Additions | kryptosbot.com{% endblock %}
+{% block title %}Latest Results | kryptosbot.com{% endblock %}
 {% block page_path %}/recent/{% endblock %}
-{% block meta_description %}The most recently recorded Kryptos K4 experiments.{% endblock %}
+{% block meta_description %}The newest Kryptos K4 test results on this site, newest first: what was tested, what it ruled out, and a command to check each one.{% endblock %}
 
 {% block content %}
-<h1>Recent Additions</h1>
+<h1>Latest Results</h1>
 <p>
-  The 50 most recent experiment records that carry a test date, newest first.
-  Records without a recorded date do not appear here. Some tests run since
-  September 2026 are not listed yet: a result is added to this site only once
-  its reproduction command runs from the public repository alone, and several
-  still depend on files that are not public, such as book texts and large
-  stored tables.
+  The 50 newest records on this site, newest first by the date of the test.
+  Each links to a page with the full result, its limits and a command you can
+  run to check it. Records without a recorded date do not appear here.
+</p>
+<p class="feed-note">
+  Some tests run since September 2026 are not listed yet: a result is added to
+  this site only once its reproduction command runs from the public repository
+  alone, and several still depend on files that are not public, such as book
+  texts and large stored tables.
 </p>
 
-{% if recent_eliminations %}
-{% for e in recent_eliminations %}
-<div class="feed-item">
-  <div class="feed-date">{{ e.date_tested|format_date if e.date_tested else "N/A" }}</div>
-  <div class="feed-content">
-    <h3><a href="/elimination/{{ e.slug }}/">{{ e.title }}</a></h3>
-    <div class="meta">
-      <span class="verdict verdict-{{ e.verdict|lower if e.verdict else 'noise' }}">{{ e.verdict or "NOISE" }}</span>
-      <span>{% if e.best_score is not none %}{{ e.best_score }}/24{% else %}score N/A{% endif %}</span>
-      <span>{{ "{:,}".format(e.configs_tested) if e.configs_tested else "N/A" }} configs</span>
+{% if recent_groups %}
+{% for g in recent_groups %}
+<section class="feed-group" aria-label="{{ g.label }}">
+  <h2 class="feed-month">{{ g.label }} <span class="feed-count">{{ g["items"]|length }} {{ "record" if g["items"]|length == 1 else "records" }}</span></h2>
+  {% for e in g["items"] %}
+  <div class="feed-item">
+    <div class="feed-date"><time datetime="{{ e.date_tested|format_date }}">{{ e.date_tested|human_date(False) }}</time></div>
+    <div class="feed-content">
+      <h3><a href="/elimination/{{ e.slug }}/">{{ e.title }}</a></h3>
+      {% set line = e.result_line or e.plain_summary|first_sentence %}{% if line %}<p class="feed-summary">{{ line }}</p>{% endif %}
+      <div class="meta">
+        <span class="verdict verdict-{{ e.verdict|lower if e.verdict else 'noise' }}">{{ e.verdict or "NOISE" }}</span>
+        {% if e.best_score is not none %}<span>best {{ e.best_score }} of 24 known letters</span>{% endif %}
+        {% if e.configs_tested %}<span>{{ "{:,}".format(e.configs_tested) }} settings tried</span>{% endif %}
+      </div>
     </div>
   </div>
-</div>
+  {% endfor %}
+</section>
 {% endfor %}
 {% else %}
 <p>No records yet.</p>

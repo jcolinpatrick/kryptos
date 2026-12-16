@@ -180,3 +180,19 @@ def test_humanize_title_truncates_long_colon_suffix():
     elim = SiteElimination(id="E-AK-09", title=f"E-AK-09: {long_human}")
     out = _humanize_title(elim)
     assert len(out) <= 110
+
+
+def test_override_sets_result_line_for_the_latest_lists():
+    """result_line is the hand-written one-sentence outcome shown on the home
+    page's latest strip and on /recent/; an override must be able to set it,
+    and a record without one keeps the empty default (the templates then fall
+    back to the first sentence of plain_summary)."""
+    from ops.site_builder.data_loader import SiteElimination, apply_overrides
+
+    with_line = SiteElimination(id="E-A", plain_summary="Set-up sentence. Result sentence.")
+    without = SiteElimination(id="E-B", plain_summary="Set-up sentence. Result sentence.")
+    apply_overrides([with_line, without], {"E-A": {"result_line": "Ruled out for key lengths 1 to 7."}})
+
+    assert with_line.result_line == "Ruled out for key lengths 1 to 7."
+    assert with_line.plain_summary == "Set-up sentence. Result sentence."
+    assert without.result_line == ""
